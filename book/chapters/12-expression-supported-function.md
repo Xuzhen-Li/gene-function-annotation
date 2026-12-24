@@ -11,6 +11,10 @@ Expression or co-expression used to support a function hypothesis, not as experi
 - *Network building* (alternatives): WGCNA, hdWGCNA, GENIE3. Use WGCNA for bulk data, hdWGCNA for single-cell data, and GENIE3 for TF-to-target links.
 - *Co-expression portals* (complementary): ATTED-II v11, CoNekT. Provide quick guilt-by-association checks without building a network.
 
+![Expression Atlas heatmap](../../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
+
+*Figure. Expression Atlas heatmap of the most specific GTEx v8 marker genes across 40 human tissues. From Madrigal et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

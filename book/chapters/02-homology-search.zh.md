@@ -17,6 +17,26 @@
 
 各条目的单句简介译自英文目录，英文原句见英文版 README。
 
+![Multiple sequence alignment](../../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*图：哺乳动物组蛋白的多序列比对，标出了保守残基。图片：[Histone Alignment.png](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![MMseqs2-GPU runtimes](../../figures/external/mmseqs2gpu2025_fig2_runtimes.jpg)
+
+*图：MMseqs2-GPU 同源搜索与 BLAST、JackHMMER 及 CPU 模式的运行时间比较。引自 Kallenborn et al. 2025，《Nature Methods》，图 2，[doi:10.1038/s41592-025-02819-8](https://doi.org/10.1038/s41592-025-02819-8)，CC BY 4.0，未作修改。*
+
+![David Lipman](../../figures/external/P_lipman_2013.jpg)
+
+*图：戴维·利普曼（David Lipman），BLAST 的作者之一，曾任 NCBI 主任。图片：[Paul Ginsparg and David Lipman (cropped).jpg](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg)，Brian Glanz / Open Science Federation，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Des Higgins](../../figures/external/P_deshiggins_ismb2015.jpg)
+
+*图：德斯·希金斯（Des Higgins），Clustal 多序列比对程序的作者。图片：[Des Higgins ISMB 2015.jpg](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Gene Myers](../../figures/external/P_genemyers_ismb2014.jpg)
+
+*图：吉恩·迈尔斯（Gene Myers），序列比对和基因组组装算法的研究者。图片：[Gene Myers ISMB 2014.jpg](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

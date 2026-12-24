@@ -15,3 +15,7 @@
 | Orthogroup | A group of genes across the compared genomes inferred by OrthoFinder; frame F7 annotates one representative per orthogroup. | `docs/SCENARIOS_FUNCTIONAL.md (frame F7)` |
 | Signal peptide | A short N-terminal sequence that controls protein secretion and translocation. | [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3) |
 | Swiss-Prot | The manually curated part of UniProtKB. | [doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605) |
+
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*

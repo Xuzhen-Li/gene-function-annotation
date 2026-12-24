@@ -11,6 +11,26 @@
 - *细胞器定位*（可替代）：TargetP 2.0、LOCALIZER、DeepLoc 2.1、WoLF PSORT。质体与线粒体定位用 TargetP 2.0；多亚细胞区室判定用 DeepLoc 2.1。
 - *植物分泌组*（按顺序）：SignalP 6.0、ApoplastP。在 SignalP 之后用 ApoplastP 区分质外体蛋白。
 
+![Secretory pathway organelles](../../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
+
+*图：分泌途径涉及的细胞器，许多亚细胞定位预测的背景。图片：[Organelles of the Secretory Pathway.png](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png)，Holly Fischer, University of Michigan，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Signal peptide types](../../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
+
+*图：SignalP 6.0 区分的五类信号肽的区域结构。引自 Teufel et al. 2022，《Nature Biotechnology》，图 1，[doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)，CC BY 4.0，未作修改。*
+
+![Transmembrane topology](../../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
+
+*图：TMEM141 预测的跨膜拓扑，标出胞内和胞外朝向。图片：[TMEM141 Transmembrane Diagram.png](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png)，Doodlendoodle21，CC0，来自 Wikimedia Commons。*
+
+![SignalP 6.0 performance](../../figures/external/signalp6_fig2_performance.jpg)
+
+*图：SignalP 6.0 与 5.0 在信号肽检测和切割位点预测上的比较。引自 Teufel et al. 2022，《Nature Biotechnology》，图 2，[doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)，CC BY 4.0，未作修改。*
+
+![TargetP 2.0 ROC curves](../../figures/external/targetp2_fig3_roc.jpg)
+
+*图：TargetP 2.0 与其他方法识别信号肽以及线粒体、叶绿体和类囊体腔转运肽的 ROC 曲线。引自 Almagro Armenteros et al. 2019，《Life Science Alliance》，图 3，[doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

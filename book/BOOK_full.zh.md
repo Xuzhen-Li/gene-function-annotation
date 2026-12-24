@@ -11,6 +11,14 @@
 - 第 17 章讲可视化，第 18 章讲怎么选框架和加件，第 19 章汇总常见问题和质控，第 20 章用 `examples/plant_sim/01_vitis_s1_s7/` 的葡萄教学例子走一遍。
 - 附录 A 是术语表。
 
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
+
+![Protein domain map](../figures/external/GFA_17_S02_uniprot_calretinin_domain_map.png)
+
+*图：人钙视网膜蛋白（UniProt P22676）的线性结构域图，显示 6 个 EF-hand 结构域。图片：[UniProt-P22676 - Calretinin - protein domain map.svg](https://commons.wikimedia.org/wiki/File:UniProt-P22676_-_Calretinin_-_protein_domain_map.svg)，Unknown author, data from UniProtKB/Swiss-Prot，公有领域，来自 Wikimedia Commons。*
+
 ## 出处与标注
 
 每个说法都引用带 DOI 的论文或本仓库中的文件。标为“作者摘要原句”的引文是工具作者在自己摘要中的说法，不是独立结果；独立结果来自 CAFA3（[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)）和 Quest for Orthologs（[doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)）这类社区评测。权威度和被引次数取自 OpenAlex（2026-11-25 取数）；被引多说明用的人多，不等于最准确。更细的仓库流程中文讲解见 [`docs/zh/`](../docs/zh/README.md)。
@@ -22,9 +30,21 @@
 
 # 第 1 章 概念与原理
 
+![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*图：REVIGO 散点图：去冗余后的 GO 代表条目按语义相似度排布。引自 Supek et al. 2011，《PLoS ONE》，图 2，[doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)，CC BY 4.0，未作修改。*
+
 ## 1.1 功能注释产出什么
 
 功能注释给结构发布版的蛋白加上标签：可读名称、Gene Ontology（GO）条目、KEGG 直系同源和通路、蛋白结构域和家族，以及可选的植物分类，如 MapMan 类别、NLR 或转录因子家族（主页“概述”）。输入是每个基因一条代表序列的 `proteins.faa`，产物是 `merged_function_table.tsv`（主页“蛋白之外还需要的数据”）。找基因和改 GFF 在 gene-structure-annotation 中完成，不在这里。
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*图：弗雷德里克·桑格（Frederick Sanger），蛋白质和 DNA 测序方法的开创者。图片：[Frederick Sanger2.jpg](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg)，Unknown author, U.S. National Library of Medicine，公有领域，来自 Wikimedia Commons。*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*图：克里斯蒂安娜·纽斯林-沃尔哈德（Christiane Nüsslein-Volhard），她在模式生物中的遗传筛选影响了基因研究的方式。图片：[Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg)，OIST，CC BY 2.0，来自 Wikimedia Commons。*
 
 ## 1.2 推断功能的三条路
 
@@ -38,12 +58,24 @@
 
 *图：一条蛋白的三条 F1 证据如何合成 `merged_function_table.tsv` 中的一行：每个 GO 词条都保留给出它的来源，机器预测一律标 IEA。数值取自 `testdata/function_aggregate/expected/merged_function_table.tsv` 中的模拟测试行 FAKE_g0001，不是真实基因；示意图，为本仓库绘制。*
 
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Cytoscape network](../figures/external/GFA_17_S03_cytoscape_yeast_network_visualization.png)
+
+*图：在 Cytoscape 中可视化的酵母网络。图片：[Cytoscape network visualization1.png](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png)，Keiono，CC BY 3.0，来自 Wikimedia Commons。*
+
 ## 1.3 词表与证据
 
 - **GO** 是描述基因功能的资源，定期更新（[doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)）；预测按分子功能、生物过程、细胞组分三个方面分别评测（[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)）。
 - **证据代码。** Evidence and Conclusion Ontology 记录每条注释背后的证据类型，便于追溯来源（[doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)）。本仓库中机器预测的 GO 和 EC 一律保持 IEA（电子注释推断）（主页“通用注意事项”）。
 - **KEGG。** 每个 KEGG Ortholog（KO）是通用基因标识，通路图是由 KO 节点构成的网络（[doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)）。KofamKOALA 用 profile HMM 和预先计算的自适应阈值分配 KO（[doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)）。
 - **MapMan。** MapMan4 是面向植物的蛋白分类框架，配套 Mercator 工具做自动注释（[doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)）。
+
+![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
+
+*图：InterPro 对 UniProtKB 序列的覆盖随时间的变化，以及氨基酸残基按覆盖类型的构成。引自 Blum et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)，CC BY 4.0，未作修改。*
 
 ## 1.4 错误为什么要紧
 
@@ -56,6 +88,10 @@
 ## 1.6 跨基因组的直系同源
 
 直系同源推断方法要在精确率和召回率之间取舍；Quest for Orthologs 服务用 20 个基准评测了 15 种方法（[doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)）。OrthoFinder 3 称直系同源组准确度比上一版相对提高 7%（[doi:10.1101/2025.07.15.664860](https://doi.org/10.1101/2025.07.15.664860)）。对多基因组面板，仓库注释的是直系同源组代表序列（F7 框架），不是每个基因（主页“通用注意事项”）。
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
 
 ## 1.7 定位与拓扑
 
@@ -84,6 +120,222 @@ SignalP 6.0 能识别全部五类信号肽（[doi:10.1038/s41587-021-01156-3](ht
 - *语言模型远缘同源*（可替代）：PLMSearch、pLM-BLAST、Dense Homolog Retriever (DHR)。仅用于经 DIAMOND 和 HMMER 检索后仍无命中的蛋白；结果作为独立证据类别报告。
 
 各条目的单句简介译自英文目录，英文原句见英文版 README。
+
+![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*图：哺乳动物组蛋白的多序列比对，标出了保守残基。图片：[Histone Alignment.png](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![MMseqs2-GPU runtimes](../figures/external/mmseqs2gpu2025_fig2_runtimes.jpg)
+
+*图：MMseqs2-GPU 同源搜索与 BLAST、JackHMMER 及 CPU 模式的运行时间比较。引自 Kallenborn et al. 2025，《Nature Methods》，图 2，[doi:10.1038/s41592-025-02819-8](https://doi.org/10.1038/s41592-025-02819-8)，CC BY 4.0，未作修改。*
+
+![David Lipman](../figures/external/P_lipman_2013.jpg)
+
+*图：戴维·利普曼（David Lipman），BLAST 的作者之一，曾任 NCBI 主任。图片：[Paul Ginsparg and David Lipman (cropped).jpg](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg)，Brian Glanz / Open Science Federation，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Des Higgins](../figures/external/P_deshiggins_ismb2015.jpg)
+
+*图：德斯·希金斯（Des Higgins），Clustal 多序列比对程序的作者。图片：[Des Higgins ISMB 2015.jpg](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Gene Myers](../figures/external/P_genemyers_ismb2014.jpg)
+
+*图：吉恩·迈尔斯（Gene Myers），序列比对和基因组组装算法的研究者。图片：[Gene Myers ISMB 2014.jpg](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
+
+*图：InterPro 对 UniProtKB 序列的覆盖随时间的变化，以及氨基酸残基按覆盖类型的构成。引自 Blum et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)，CC BY 4.0，未作修改。*
+
+![InterPro AI-generated entry](../figures/external/interpro2025_fig2_ai_entry_example.jpg)
+
+*图：由 AI 注释自动生成、后经人工审核的 InterPro 条目页面。引自 Blum et al. 2025，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)，CC BY 4.0，未作修改。*
+
+![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*图：eggNOG v6 与 v7 中功能同源组的 F-score 分布。引自 Hernández-Plaza et al. 2026，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249)，CC BY 4.0，未作修改。*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*图：亚历克斯·贝特曼（Alex Bateman），EMBL-EBI 的 Pfam 和 Rfam 负责人。图片：[Alex Bateman ISMBECCB 2013.jpg](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![David Lipman](../figures/external/P_lipman_2013.jpg)
+
+*图：戴维·利普曼（David Lipman），BLAST 的作者之一，曾任 NCBI 主任。图片：[Paul Ginsparg and David Lipman (cropped).jpg](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg)，Brian Glanz / Open Science Federation，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*图：profile 隐马尔可夫模型的状态：匹配、插入和删除。图片：[Profile Hidden Markov Model.png](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png)，Accelrys，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*图：哺乳动物组蛋白的多序列比对，标出了保守残基。图片：[Histone Alignment.png](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Variant on domain tracks](../figures/external/interpro2025_fig5_variant_domain_tracks.jpg)
+
+*图：人类 PIK3CA 结构域轨道上的 N345K 变异：它在 Pfam C2 结构域之外，但在代表性的 CDD C2 结构域之内。引自 Blum et al. 2025，《Nucleic Acids Research》，图 5，[doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)，CC BY 4.0，未作修改。*
+
+![Pfam and Pfam-N coverage](../figures/external/interpro2025_fig7_pfam_pfamn_coverage.jpg)
+
+*图：Pfam 与 Pfam-N 在多个物种和模式生物中的注释覆盖度。引自 Blum et al. 2025，《Nucleic Acids Research》，图 7，[doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)，CC BY 4.0，未作修改。*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*图：亚历克斯·贝特曼（Alex Bateman），EMBL-EBI 的 Pfam 和 Rfam 负责人。图片：[Alex Bateman ISMBECCB 2013.jpg](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
+
+*图：珍妮特·桑顿（Janet Thornton），蛋白质结构、CATH 分类和生物信息学资源的研究者。图片：[Plos thornton.jpg](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*图：eggNOG v6 与 v7 中功能同源组的 F-score 分布。引自 Hernández-Plaza et al. 2026，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249)，CC BY 4.0，未作修改。*
+
+![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
+
+*图：尤金·库宁（Eugene Koonin），直系同源基因簇（COG）的建立者。图片：[Eugene Koonin.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+![NetGO 3.0 benchmark](../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
+
+*图：NetGO 3.0 与基线方法在三个 GO 分支上的 Fmax 和 Smin。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 1，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
+
+![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*图：一个蛋白的生物过程 GO 有向无环图，标出各方法是否正确预测了每个条目。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 4，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
+
+![DeepKOALA comparison](../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
+
+*图：DeepKOALA 与 KofamScan、GhostKOALA、BlastKOALA 在注释数量和运行时间上的比较。引自 Yu et al. 2026，《Briefings in Bioinformatics》，图 4，[doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445)，CC BY 4.0，未作修改。*
+
+![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*图：plantiSMASH 对植物生物合成基因簇的输出，包括基因簇概览、共表达热图和 hive plot。引自 Kautsar et al. 2017，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305)，CC BY 4.0，未作修改。*
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![OrthoBench comparison](../figures/external/orthofinder2026_fig2_orthobench.webp)
+
+*图：各 orthogroup 推断工具在 OrthoBench 七项指标上的表现及综合排名。引自 Emms et al. 2026，《Nature Methods》，图 2，[doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6)，CC BY 4.0，未作修改。*
+
+![Orthology tool runtime and memory](../figures/external/orthofinder2026_fig4_runtime_memory.webp)
+
+*图：输入蛋白组从 2 个增加到 1,024 个时，各直系同源推断工具的运行时间和峰值内存。引自 Emms et al. 2026，《Nature Methods》，图 4，[doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6)，CC BY 4.0，未作修改。*
+
+![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*图：GENESPACE 在八个禾本科基因组间的同线性图，并给出玉米基因模型在各基因组中缺少同线性直系同源基因的比例。引自 Lovell et al. 2022，《eLife》，图 3，[doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526)，CC BY 4.0，未作修改。*
+
+![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
+
+*图：尤金·库宁（Eugene Koonin），直系同源基因簇（COG）的建立者。图片：[Eugene Koonin.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Des Higgins](../figures/external/P_deshiggins_ismb2015.jpg)
+
+*图：德斯·希金斯（Des Higgins），Clustal 多序列比对程序的作者。图片：[Des Higgins ISMB 2015.jpg](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Secretory pathway organelles](../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
+
+*图：分泌途径涉及的细胞器，许多亚细胞定位预测的背景。图片：[Organelles of the Secretory Pathway.png](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png)，Holly Fischer, University of Michigan，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Signal peptide types](../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
+
+*图：SignalP 6.0 区分的五类信号肽的区域结构。引自 Teufel et al. 2022，《Nature Biotechnology》，图 1，[doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)，CC BY 4.0，未作修改。*
+
+![Transmembrane topology](../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
+
+*图：TMEM141 预测的跨膜拓扑，标出胞内和胞外朝向。图片：[TMEM141 Transmembrane Diagram.png](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png)，Doodlendoodle21，CC0，来自 Wikimedia Commons。*
+
+![SignalP 6.0 performance](../figures/external/signalp6_fig2_performance.jpg)
+
+*图：SignalP 6.0 与 5.0 在信号肽检测和切割位点预测上的比较。引自 Teufel et al. 2022，《Nature Biotechnology》，图 2，[doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)，CC BY 4.0，未作修改。*
+
+![TargetP 2.0 ROC curves](../figures/external/targetp2_fig3_roc.jpg)
+
+*图：TargetP 2.0 与其他方法识别信号肽以及线粒体、叶绿体和类囊体腔转运肽的 ROC 曲线。引自 Almagro Armenteros et al. 2019，《Life Science Alliance》，图 3，[doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429)，CC BY 4.0，未作修改。*
+
+![JASPAR CORE growth](../figures/external/jaspar2026_fig1_core_growth.jpg)
+
+*图：JASPAR CORE 转录因子结合谱从 2004 年到 2026 年版本的增长，按类群分色。引自 Ovek Baydar et al. 2026，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209)，CC BY 4.0，未作修改。*
+
+![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*图：plantiSMASH 对植物生物合成基因簇的输出，包括基因簇概览、共表达热图和 hive plot。引自 Kautsar et al. 2017，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305)，CC BY 4.0，未作修改。*
+
+![Plant NLR domain structures](../figures/external/GFA_10_S03_nlr_subgroups_domain_structures_plants2023_fig1.jpg)
+
+*图：植物 NLR 按结构域组成划分的亚组，显示 LRR、NB-ARC、CC 和 TIR 结构域。引自 Hao et al. 2023，《Plants》，图 1，[doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794)，CC BY 4.0，未作修改。*
+
+![iwa-miRNA report pages](../figures/external/iwamirna2022_fig3_summary_report.jpg)
+
+*图：iwa-miRNA 的汇总页和 ath-MIR156b 的报告页。引自 Zhang et al. 2022，《Genomics》，Proteomics & Bioinformatics，图 3，[doi:10.1016/j.gpb.2021.02.010](https://doi.org/10.1016/j.gpb.2021.02.010)，CC BY 4.0，未作修改。*
+
+![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*图：microRNA 的生成过程及其作用于靶 mRNA 的方式。图片：[MiRNA.svg](https://commons.wikimedia.org/wiki/File:MiRNA.svg)，Kelvinsong，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*图：长链非编码 RNA 按位置分类：基因间、内含子、正义、反义和双向。图片：[Types of long-noncoding.jpg](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg)，Juliane C. R. Fernandes et al., 2019，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*图：Rfam 15 序列库中细胞生物的分类分布。引自 Ontiveros-Palacios et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023)，CC BY 4.0，未作修改。*
+
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Expression Atlas heatmap](../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
+
+*图：Expression Atlas 中 GTEx v8 在 40 个人体组织中特异性最强的标志基因热图。引自 Madrigal et al. 2026，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238)，CC BY 4.0，未作修改。*
+
+![Grapevine gene naming decision tree](../figures/external/GFA_13_S01_grapevine_gene_naming_decision_tree_bmcgenomics2014_fig3.jpg)
+
+*图：葡萄基因命名和重命名规则的决策树。引自 Grimplet et al. 2014，《BMC Genomics》，图 3，[doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077)，CC BY 4.0，未作修改。*
+
+![UniProtKB entry page](../figures/external/GFA_13_S02_uniprot_entry_page_nar2025_fig1.jpg)
+
+*图：UniProtKB 条目页面，包含功能描述、GO 注释、关键词和特征查看器。引自 The UniProt Consortium 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010)，CC BY 4.0，未作修改。*
+
+![Grape Gene Reference Catalogue](../figures/external/GFA_13_S02_grape_gene_reference_catalogue_context_fps2021_fig2.jpg)
+
+*图：葡萄基因参考目录与已发表研究、转录组数据和基因组注释之间的关系。引自 Navarro-Payá et al. 2022，《Frontiers in Plant Science》，图 2，[doi:10.3389/fpls.2021.803977](https://doi.org/10.3389/fpls.2021.803977)，CC BY 4.0，未作修改。*
+
+![Levels of protein structure](../figures/external/SCH_GFA_05_protein_structure_levels.png)
+
+*图：蛋白质结构的四个层次：一级、二级、三级和四级。图片：[Protein structure (full).png](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![AlphaFold on CASP14](../figures/external/alphafold2021_fig1_casp14.jpg)
+
+*图：AlphaFold 在 CASP14 上的精度、预测结构与实验结构的对比，以及模型架构。引自 Jumper et al. 2021，《Nature》，图 1，[doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)，CC BY 4.0，未作修改。*
+
+![Foldseek sensitivity and speed](../figures/external/foldseek2024_fig2_sensitivity_speed.png)
+
+*图：Foldseek 与结构和序列比对工具在灵敏度、精确率-召回率、运行时间和比对质量上的比较。引自 van Kempen et al. 2024，《Nature Biotechnology》，图 2，[doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0)，CC BY 4.0，未作修改。*
+
+![John Jumper](../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
+
+*图：约翰·江珀（John Jumper，Google DeepMind），AlphaFold 研发的领导者。图片：[John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg)，National Academies - Earth and Life Studies，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
+
+*图：珍妮特·桑顿（Janet Thornton），蛋白质结构、CATH 分类和生物信息学资源的研究者。图片：[Plos thornton.jpg](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Enrichment tool comparison](../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
+
+*图：GOATOOLS、DAVID 和 GOstats 在五个基因簇上找到显著 GO 条目相关基因的比例。引自 Klopfenstein et al. 2018，《Scientific Reports》，图 4，[doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z)，CC BY 4.0，未作修改。*
+
+![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*图：REVIGO 散点图：去冗余后的 GO 代表条目按语义相似度排布。引自 Supek et al. 2011，《PLoS ONE》，图 2，[doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)，CC BY 4.0，未作修改。*
+
+![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*图：一个蛋白的生物过程 GO 有向无环图，标出各方法是否正确预测了每个条目。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 4，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
 
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
@@ -673,6 +925,10 @@ SignalP 6.0 能识别全部五类信号肽（[doi:10.1038/s41587-021-01156-3](ht
 - **RNA-seq 富集偏差。** 长基因和高表达基因更容易被判为差异表达，需要校正（[doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)）。
 - **GO 列表冗余。** 应归纳，而不是列出几百个重叠条目（[doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)）。
 
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*图：在模拟了不完整、错误序列、片段化和融合的蛋白组上，OMArk 的评估结果，完整度部分与 BUSCO 对照。引自 Nevers et al. 2025，《Nature Biotechnology》，图 3，[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)，CC BY 4.0，未作修改。*
+
 ## 19.3 质控清单
 
 | 检查 | 工具 | 出问题的表现 | 出处 |
@@ -694,6 +950,10 @@ SignalP 6.0 能识别全部五类信号肽（[doi:10.1038/s41587-021-01156-3](ht
 ## 20.1 框架选择
 
 流程工具选 F1 框架（DIAMOND、eggNOG-mapper 和 InterProScan），加上 F8 处理 NLR 候选，目标等级 F-L1。加件是可选的，不是 F-L1 的门槛。
+
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
 
 ## 20.2 各阶段
 
@@ -732,3 +992,7 @@ SignalP 6.0 能识别全部五类信号肽（[doi:10.1038/s41587-021-01156-3](ht
 | Orthogroup | OrthoFinder 在所比较基因组间推断出的一组基因；F7 框架对每个直系同源组注释一条代表序列。 | `docs/SCENARIOS_FUNCTIONAL.md (frame F7)` |
 | Signal peptide | 控制蛋白分泌和转运的 N 端短序列。 | [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3) |
 | Swiss-Prot | UniProtKB 中人工校对的部分。 | [doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605) |
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*

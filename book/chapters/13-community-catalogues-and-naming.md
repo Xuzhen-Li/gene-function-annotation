@@ -9,6 +9,18 @@ Curated community catalogues and naming sources.
 **Clusters:**
 - *Grape naming* (in order): The grapevine gene nomenclature system, Grapedia Grapevine Reference Gene Catalogue, PN40024 reference annotation (PN_T2T / v5). Map IDs to the current PN_T2T version, then assign symbols from the Grapedia catalogue following the nomenclature rules.
 
+![Grapevine gene naming decision tree](../../figures/external/GFA_13_S01_grapevine_gene_naming_decision_tree_bmcgenomics2014_fig3.jpg)
+
+*Figure. Decision tree of the grapevine gene naming and renaming rules. From Grimplet et al. 2014, BMC Genomics, Fig. 3, [doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077), CC BY 4.0, unchanged.*
+
+![UniProtKB entry page](../../figures/external/GFA_13_S02_uniprot_entry_page_nar2025_fig1.jpg)
+
+*Figure. A UniProtKB entry page with function text, GO annotations, keywords and the feature viewer. From The UniProt Consortium 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010), CC BY 4.0, unchanged.*
+
+![Grape Gene Reference Catalogue](../../figures/external/GFA_13_S02_grape_gene_reference_catalogue_context_fps2021_fig2.jpg)
+
+*Figure. How the Grape Gene Reference Catalogue relates to published studies, transcriptome data and genome annotations. From Navarro-Payá et al. 2022, Frontiers in Plant Science, Fig. 2, [doi:10.3389/fpls.2021.803977](https://doi.org/10.3389/fpls.2021.803977), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

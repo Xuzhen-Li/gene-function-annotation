@@ -13,6 +13,12 @@
 | [drawProteins](https://bioconductor.org/packages/drawProteins/) | 备选 | R/Bioconductor 包，按 UniProt 特征画结构域架构图。 | [F1000Research 2018](https://doi.org/10.12688/f1000research.14541.1) | Paul Brennan (Cardiff University) | 小众 · 66 次 | 无摘要或仓库说明可引；见原文 |
 
 <a id="viz-2"></a>
+
+![Protein domain map](../../figures/external/GFA_17_S02_uniprot_calretinin_domain_map.png)
+
+*图：人钙视网膜蛋白（UniProt P22676）的线性结构域图，显示 6 个 EF-hand 结构域。图片：[UniProt-P22676 - Calretinin - protein domain map.svg](https://commons.wikimedia.org/wiki/File:UniProt-P22676_-_Calretinin_-_protein_domain_map.svg)，Unknown author, data from UniProtKB/Swiss-Prot，公有领域，来自 Wikimedia Commons。*
+
+
 ## GO 与富集图
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
@@ -25,6 +31,12 @@
 | [ClueGO](https://apps.cytoscape.org/apps/cluego) | 备选 | Cytoscape 插件，把富集的 GO 术语和通路分组成网络。（见第 14 节） | [Bioinformatics 2009](https://doi.org/10.1093/bioinformatics/btp101) | Jérôme Galon (Inserm) | 标准 · 6926 次 | 作者摘要原句：“We have developed ClueGO, an easy to use Cytoscape plug-in that strongly improves biological interpretation of large lists of genes.” |
 
 <a id="viz-3"></a>
+
+![REVIGO scatterplot](../../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*图：REVIGO 散点图：去冗余后的 GO 代表条目按语义相似度排布。引自 Supek et al. 2011，《PLoS ONE》，图 2，[doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)，CC BY 4.0，未作修改。*
+
+
 ## 通路图
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
@@ -43,6 +55,12 @@
 | [ClueGO](https://apps.cytoscape.org/apps/cluego) | 备选 | Cytoscape 插件，把富集的 GO 术语和通路分组成网络。（见第 14 节） | [Bioinformatics 2009](https://doi.org/10.1093/bioinformatics/btp101) | Jérôme Galon (Inserm) | 标准 · 6926 次 | 作者摘要原句：“We have developed ClueGO, an easy to use Cytoscape plug-in that strongly improves biological interpretation of large lists of genes.” |
 
 <a id="viz-5"></a>
+
+![Cytoscape network](../../figures/external/GFA_17_S03_cytoscape_yeast_network_visualization.png)
+
+*图：在 Cytoscape 中可视化的酵母网络。图片：[Cytoscape network visualization1.png](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png)，Keiono，CC BY 3.0，来自 Wikimedia Commons。*
+
+
 ## 三维结构查看器
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |

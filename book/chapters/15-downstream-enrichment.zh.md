@@ -11,6 +11,18 @@
 - *排序列表*（可替代）：GSEA、clusterProfiler 4.0。信号是一个排序而不是基因名单时：用 GSEA，或 clusterProfiler 的 GSEA 模式。
 - *条目精简*（可替代）：Revigo、simplifyEnrichment。报告前先去掉冗余条目；GOSemSim 计算这类聚类所依据的语义相似度，做自定义比较时直接用它。
 
+![Enrichment tool comparison](../../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
+
+*图：GOATOOLS、DAVID 和 GOstats 在五个基因簇上找到显著 GO 条目相关基因的比例。引自 Klopfenstein et al. 2018，《Scientific Reports》，图 4，[doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z)，CC BY 4.0，未作修改。*
+
+![REVIGO scatterplot](../../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*图：REVIGO 散点图：去冗余后的 GO 代表条目按语义相似度排布。引自 Supek et al. 2011，《PLoS ONE》，图 2，[doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)，CC BY 4.0，未作修改。*
+
+![GO directed acyclic graph](../../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*图：一个蛋白的生物过程 GO 有向无环图，标出各方法是否正确预测了每个条目。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 4，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

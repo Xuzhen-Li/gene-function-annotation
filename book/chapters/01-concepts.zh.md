@@ -4,6 +4,14 @@
 
 功能注释给结构发布版的蛋白加上标签：可读名称、Gene Ontology（GO）条目、KEGG 直系同源和通路、蛋白结构域和家族，以及可选的植物分类，如 MapMan 类别、NLR 或转录因子家族（主页“概述”）。输入是每个基因一条代表序列的 `proteins.faa`，产物是 `merged_function_table.tsv`（主页“蛋白之外还需要的数据”）。找基因和改 GFF 在 gene-structure-annotation 中完成，不在这里。
 
+![Frederick Sanger](../../figures/external/P_sanger_nlm.jpg)
+
+*图：弗雷德里克·桑格（Frederick Sanger），蛋白质和 DNA 测序方法的开创者。图片：[Frederick Sanger2.jpg](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg)，Unknown author, U.S. National Library of Medicine，公有领域，来自 Wikimedia Commons。*
+
+![Christiane Nüsslein-Volhard](../../figures/external/P_nussleinvolhard_2018.jpg)
+
+*图：克里斯蒂安娜·纽斯林-沃尔哈德（Christiane Nüsslein-Volhard），她在模式生物中的遗传筛选影响了基因研究的方式。图片：[Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg)，OIST，CC BY 2.0，来自 Wikimedia Commons。*
+
 ## 1.2 推断功能的三条路
 
 - **与人工校对蛋白的相似性。** 用快速比对器把蛋白组比到 Swiss-Prot 等校对库。DIAMOND v2 作者称可在数小时内完成生命之树规模的搜索，灵敏度与 BLASTP 相当（[doi:10.1038/s41592-021-01101-x](https://doi.org/10.1038/s41592-021-01101-x)）。UniProtKB 依据文献人工校对补充功能信息，并正在把序列限定为高质量、非冗余的参考蛋白组（[doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010)）。
@@ -16,12 +24,20 @@
 
 *图：一条蛋白的三条 F1 证据如何合成 `merged_function_table.tsv` 中的一行：每个 GO 词条都保留给出它的来源，机器预测一律标 IEA。数值取自 `testdata/function_aggregate/expected/merged_function_table.tsv` 中的模拟测试行 FAKE_g0001，不是真实基因；示意图，为本仓库绘制。*
 
+![DNA to protein or ncRNA](../../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
 ## 1.3 词表与证据
 
 - **GO** 是描述基因功能的资源，定期更新（[doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)）；预测按分子功能、生物过程、细胞组分三个方面分别评测（[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)）。
 - **证据代码。** Evidence and Conclusion Ontology 记录每条注释背后的证据类型，便于追溯来源（[doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)）。本仓库中机器预测的 GO 和 EC 一律保持 IEA（电子注释推断）（主页“通用注意事项”）。
 - **KEGG。** 每个 KEGG Ortholog（KO）是通用基因标识，通路图是由 KO 节点构成的网络（[doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)）。KofamKOALA 用 profile HMM 和预先计算的自适应阈值分配 KO（[doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)）。
 - **MapMan。** MapMan4 是面向植物的蛋白分类框架，配套 Mercator 工具做自动注释（[doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)）。
+
+![InterPro coverage of UniProtKB](../../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
+
+*图：InterPro 对 UniProtKB 序列的覆盖随时间的变化，以及氨基酸残基按覆盖类型的构成。引自 Blum et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)，CC BY 4.0，未作修改。*
 
 ## 1.4 错误为什么要紧
 
@@ -34,6 +50,10 @@
 ## 1.6 跨基因组的直系同源
 
 直系同源推断方法要在精确率和召回率之间取舍；Quest for Orthologs 服务用 20 个基准评测了 15 种方法（[doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)）。OrthoFinder 3 称直系同源组准确度比上一版相对提高 7%（[doi:10.1101/2025.07.15.664860](https://doi.org/10.1101/2025.07.15.664860)）。对多基因组面板，仓库注释的是直系同源组代表序列（F7 框架），不是每个基因（主页“通用注意事项”）。
+
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
 
 ## 1.7 定位与拓扑
 

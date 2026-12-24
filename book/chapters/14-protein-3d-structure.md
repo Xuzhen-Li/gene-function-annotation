@@ -19,6 +19,26 @@ Protein 3D structure prediction, search and domains. “Structure” here means 
 - *Embeddings* (complementary): ProtTrans (ProtT5), ESM3, ProstT5. Provide feature representations for the language-model tools in sections 1, 5 and 8.
 - *Sites and pockets* (complementary): PARSE, WASP. Predict functional sites from structure; use for follow-up analysis only.
 
+![Levels of protein structure](../../figures/external/SCH_GFA_05_protein_structure_levels.png)
+
+*Figure. The four levels of protein structure: primary, secondary, tertiary and quaternary. Image: “Protein structure (full).png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png).*
+
+![AlphaFold on CASP14](../../figures/external/alphafold2021_fig1_casp14.jpg)
+
+*Figure. AlphaFold accuracy on CASP14, predicted versus experimental structures, and model architecture. From Jumper et al. 2021, Nature, Fig. 1, [doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2), CC BY 4.0, unchanged.*
+
+![Foldseek sensitivity and speed](../../figures/external/foldseek2024_fig2_sensitivity_speed.png)
+
+*Figure. Sensitivity, precision-recall, runtime and alignment quality of Foldseek compared with structural and sequence aligners. From van Kempen et al. 2024, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0), CC BY 4.0, unchanged.*
+
+![John Jumper](../../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
+
+*Figure. John Jumper of Google DeepMind, who led the development of AlphaFold. Image: “John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg” by National Academies - Earth and Life Studies, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg).*
+
+![Janet Thornton](../../figures/external/P_janetthornton_plos.jpg)
+
+*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

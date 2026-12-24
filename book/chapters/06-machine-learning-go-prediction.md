@@ -10,6 +10,14 @@ Machine-learning GO prediction. Optional add-ons after frame F1, not a replaceme
 - *Sequence and language-model predictors* (alternatives): DeepGO-SE, GoPredSim, SPROF-GO, TALE, NetGO 3.0, ProtGO, AltereGO, DeepGOPlus. Prefer DeepGO-SE or GoPredSim to fill gaps left by F1; use DeepGOPlus mainly to reproduce older tables. Keep ML GO predictions in a separate evidence column.
 - *Structure-aware predictors* (alternatives): DeepFRI, DPFunc. Require predicted structures (section 13); useful for divergent protein families.
 
+![NetGO 3.0 benchmark](../../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
+
+*Figure. Fmax and Smin of NetGO 3.0 and baseline methods across the three GO aspects. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 1, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
+![GO directed acyclic graph](../../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

@@ -11,6 +11,14 @@ This book is a study guide for functional annotation of plant proteomes. It sits
 - Chapter 17 covers visualization. Chapter 18 explains how to choose a frame and add-ons, Chapter 19 collects pitfalls and quality checks, and Chapter 20 walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`.
 - Appendix A is a glossary.
 
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
+![Protein domain map](../figures/external/GFA_17_S02_uniprot_calretinin_domain_map.png)
+
+*Figure. Linear domain map of human calretinin (UniProt P22676), showing six EF-hand domains. Image: “UniProt-P22676 - Calretinin - protein domain map.svg” by Unknown author, data from UniProtKB/Swiss-Prot, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UniProt-P22676_-_Calretinin_-_protein_domain_map.svg).*
+
 ## Sources and how claims are marked
 
 Every statement cites a paper by DOI or a file in this repository. A quote marked “Authors:” is a claim the tool authors make in their own abstract, not an independent result; independent results come from community assessments such as CAFA3 ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)) and Quest for Orthologs ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). Tiers and citation counts come from OpenAlex and were retrieved on 2026-11-25; a high count means a tool is widely used, not that it is the most accurate. Chinese teaching notes that go deeper into the repository workflow are in [`docs/zh/`](../docs/zh/README.md).
@@ -22,9 +30,21 @@ Every statement cites a paper by DOI or a file in this repository. A quote marke
 
 # Chapter 1. Concepts and principles
 
+![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
+
 ## 1.1 What functional annotation produces
 
 Functional annotation attaches labels to the proteins of a structure release: readable names, Gene Ontology (GO) terms, KEGG orthologs and pathways, protein domains and families, and optional plant classes such as MapMan bins, NLR or transcription-factor families (README, Overview). The input is `proteins.faa` with one representative sequence per gene, and the product is `merged_function_table.tsv` (README, Data needed alongside the proteins). Gene finding and GFF editing happen in gene-structure-annotation, not here.
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
 
 ## 1.2 Three ways to infer function
 
@@ -38,12 +58,24 @@ Newer approaches add protein language models and 3D structure. FANTASIA, applied
 
 *Figure. How the three F1 evidence lines for one protein become one row of `merged_function_table.tsv`: each GO term keeps the source that gave it, and machine predictions stay IEA. Values are the simulated test row FAKE_g0001 in `testdata/function_aggregate/expected/merged_function_table.tsv`, not a real gene; schematic drawn for this repository.*
 
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
+
+![Cytoscape network](../figures/external/GFA_17_S03_cytoscape_yeast_network_visualization.png)
+
+*Figure. A yeast network visualized in Cytoscape. Image: “Cytoscape network visualization1.png” by Keiono, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png).*
+
 ## 1.3 Vocabularies and evidence
 
 - **GO** is a resource describing the functions of genes and is updated regularly ([doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)); predictions are assessed separately for molecular function, biological process and cellular component ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)).
 - **Evidence codes.** The Evidence and Conclusion Ontology records the type of evidence behind each annotation so that provenance can be tracked ([doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)). In this repository machine-predicted GO and EC stay IEA (inferred from electronic annotation) (README, Cross-cutting pitfalls).
 - **KEGG.** Each KEGG Ortholog (KO) is a generic gene identifier, and pathway maps are networks of KO nodes ([doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)). KofamKOALA assigns KOs with profile HMMs and precomputed adaptive score thresholds ([doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)).
 - **MapMan.** MapMan4 is a protein classification framework for plants, with the Mercator tool for automated annotation ([doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)).
+
+![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
+
+*Figure. InterPro coverage of UniProtKB sequences over time and of amino acid residues by category. From Blum et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
 
 ## 1.4 Why errors matter
 
@@ -56,6 +88,10 @@ Function labels inherit every error in the gene models. Different annotation sou
 ## 1.6 Orthology across genomes
 
 Orthology inference methods trade precision against recall; the Quest for Orthologs service benchmarked 15 methods on 20 benchmarks ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). OrthoFinder 3 reports a 7 percent relative increase in orthogroup accuracy over the previous version ([doi:10.1101/2025.07.15.664860](https://doi.org/10.1101/2025.07.15.664860)). For a genome panel the repository annotates orthogroup representatives (frame F7), not each gene (README, Cross-cutting pitfalls).
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
 
 ## 1.7 Targeting and topology
 
@@ -82,6 +118,222 @@ Sequence similarity engines used in the frame F1 homology-search step.
 - *Fast pairwise search* (alternatives): DIAMOND (v2), MMseqs2, BLAST+. DIAMOND is the F1 default; use MMseqs2 (CPU or GPU) for clustering and very large sets, and BLAST+ for small reference checks.
 - *Profile search* (complementary): HMMER 3, HH-suite3. Use HMMER for Pfam-style HMMs and HH-suite3 for profile-profile hits on difficult cases.
 - *Language-model remote homology* (alternatives): PLMSearch, pLM-BLAST, Dense Homolog Retriever (DHR). Use only for proteins without hits after DIAMOND and HMMER; report them as a separate evidence class.
+
+![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
+
+![MMseqs2-GPU runtimes](../figures/external/mmseqs2gpu2025_fig2_runtimes.jpg)
+
+*Figure. Runtimes of MMseqs2-GPU homology search compared with BLAST, JackHMMER and CPU modes. From Kallenborn et al. 2025, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02819-8](https://doi.org/10.1038/s41592-025-02819-8), CC BY 4.0, unchanged.*
+
+![David Lipman](../figures/external/P_lipman_2013.jpg)
+
+*Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
+
+![Des Higgins](../figures/external/P_deshiggins_ismb2015.jpg)
+
+*Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
+
+![Gene Myers](../figures/external/P_genemyers_ismb2014.jpg)
+
+*Figure. Gene Myers, who worked on sequence alignment and genome assembly algorithms. Image: “Gene Myers ISMB 2014.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg).*
+
+![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
+
+*Figure. InterPro coverage of UniProtKB sequences over time and of amino acid residues by category. From Blum et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![InterPro AI-generated entry](../figures/external/interpro2025_fig2_ai_entry_example.jpg)
+
+*Figure. An InterPro entry generated automatically from AI annotations and later reviewed by a curator. From Blum et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![David Lipman](../figures/external/P_lipman_2013.jpg)
+
+*Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
+
+![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
+
+![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
+
+![Variant on domain tracks](../figures/external/interpro2025_fig5_variant_domain_tracks.jpg)
+
+*Figure. The N345K variant on the domain tracks of human PIK3CA; it lies outside the Pfam C2 domain but inside the representative CDD C2 domain. From Blum et al. 2025, Nucleic Acids Research, Fig. 5, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![Pfam and Pfam-N coverage](../figures/external/interpro2025_fig7_pfam_pfamn_coverage.jpg)
+
+*Figure. Annotation coverage of Pfam and Pfam-N across key species and model organisms. From Blum et al. 2025, Nucleic Acids Research, Fig. 7, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
+
+*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
+
+![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
+
+*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
+
+![NetGO 3.0 benchmark](../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
+
+*Figure. Fmax and Smin of NetGO 3.0 and baseline methods across the three GO aspects. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 1, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
+![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
+![DeepKOALA comparison](../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
+
+*Figure. DeepKOALA compared with KofamScan, GhostKOALA and BlastKOALA in annotation counts and runtime. From Yu et al. 2026, Briefings in Bioinformatics, Fig. 4, [doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445), CC BY 4.0, unchanged.*
+
+![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+![OrthoBench comparison](../figures/external/orthofinder2026_fig2_orthobench.webp)
+
+*Figure. Orthogroup inference tools compared on OrthoBench across seven metrics, with an overall rank score. From Emms et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+![Orthology tool runtime and memory](../figures/external/orthofinder2026_fig4_runtime_memory.webp)
+
+*Figure. Runtime and peak memory of orthology inference tools as the number of input proteomes grows from 2 to 1,024. From Emms et al. 2026, Nature Methods, Fig. 4, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
+
+![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
+
+*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
+
+![Des Higgins](../figures/external/P_deshiggins_ismb2015.jpg)
+
+*Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
+
+![Secretory pathway organelles](../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
+
+*Figure. Organelles of the secretory pathway, the route behind many subcellular localization predictions. Image: “Organelles of the Secretory Pathway.png” by Holly Fischer, University of Michigan, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png).*
+
+![Signal peptide types](../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
+
+*Figure. Region structure of the five signal peptide types distinguished by SignalP 6.0. From Teufel et al. 2022, Nature Biotechnology, Fig. 1, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+![Transmembrane topology](../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
+
+*Figure. Predicted transmembrane topology of TMEM141, with inside and outside orientation. Image: “TMEM141 Transmembrane Diagram.png” by Doodlendoodle21, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png).*
+
+![SignalP 6.0 performance](../figures/external/signalp6_fig2_performance.jpg)
+
+*Figure. SignalP 6.0 versus SignalP 5.0 for signal peptide detection and cleavage-site prediction. From Teufel et al. 2022, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+![TargetP 2.0 ROC curves](../figures/external/targetp2_fig3_roc.jpg)
+
+*Figure. ROC curves for identifying signal peptides and mitochondrial, chloroplast and luminal transit peptides with TargetP 2.0 and other methods. From Almagro Armenteros et al. 2019, Life Science Alliance, Fig. 3, [doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429), CC BY 4.0, unchanged.*
+
+![JASPAR CORE growth](../figures/external/jaspar2026_fig1_core_growth.jpg)
+
+*Figure. Growth of the JASPAR CORE collection from 2004 to the 2026 release, coloured by taxon. From Ovek Baydar et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209), CC BY 4.0, unchanged.*
+
+![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
+![Plant NLR domain structures](../figures/external/GFA_10_S03_nlr_subgroups_domain_structures_plants2023_fig1.jpg)
+
+*Figure. Plant NLR subgroups by domain composition, showing LRR, NB-ARC, CC and TIR domains. From Hao et al. 2023, Plants, Fig. 1, [doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794), CC BY 4.0, unchanged.*
+
+![iwa-miRNA report pages](../figures/external/iwamirna2022_fig3_summary_report.jpg)
+
+*Figure. iwa-miRNA summary page and the report page for ath-MIR156b. From Zhang et al. 2022, Genomics, Proteomics & Bioinformatics, Fig. 3, [doi:10.1016/j.gpb.2021.02.010](https://doi.org/10.1016/j.gpb.2021.02.010), CC BY 4.0, unchanged.*
+
+![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+
+![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
+
+![Expression Atlas heatmap](../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
+
+*Figure. Expression Atlas heatmap of the most specific GTEx v8 marker genes across 40 human tissues. From Madrigal et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238), CC BY 4.0, unchanged.*
+
+![Grapevine gene naming decision tree](../figures/external/GFA_13_S01_grapevine_gene_naming_decision_tree_bmcgenomics2014_fig3.jpg)
+
+*Figure. Decision tree of the grapevine gene naming and renaming rules. From Grimplet et al. 2014, BMC Genomics, Fig. 3, [doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077), CC BY 4.0, unchanged.*
+
+![UniProtKB entry page](../figures/external/GFA_13_S02_uniprot_entry_page_nar2025_fig1.jpg)
+
+*Figure. A UniProtKB entry page with function text, GO annotations, keywords and the feature viewer. From The UniProt Consortium 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010), CC BY 4.0, unchanged.*
+
+![Grape Gene Reference Catalogue](../figures/external/GFA_13_S02_grape_gene_reference_catalogue_context_fps2021_fig2.jpg)
+
+*Figure. How the Grape Gene Reference Catalogue relates to published studies, transcriptome data and genome annotations. From Navarro-Payá et al. 2022, Frontiers in Plant Science, Fig. 2, [doi:10.3389/fpls.2021.803977](https://doi.org/10.3389/fpls.2021.803977), CC BY 4.0, unchanged.*
+
+![Levels of protein structure](../figures/external/SCH_GFA_05_protein_structure_levels.png)
+
+*Figure. The four levels of protein structure: primary, secondary, tertiary and quaternary. Image: “Protein structure (full).png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png).*
+
+![AlphaFold on CASP14](../figures/external/alphafold2021_fig1_casp14.jpg)
+
+*Figure. AlphaFold accuracy on CASP14, predicted versus experimental structures, and model architecture. From Jumper et al. 2021, Nature, Fig. 1, [doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2), CC BY 4.0, unchanged.*
+
+![Foldseek sensitivity and speed](../figures/external/foldseek2024_fig2_sensitivity_speed.png)
+
+*Figure. Sensitivity, precision-recall, runtime and alignment quality of Foldseek compared with structural and sequence aligners. From van Kempen et al. 2024, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0), CC BY 4.0, unchanged.*
+
+![John Jumper](../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
+
+*Figure. John Jumper of Google DeepMind, who led the development of AlphaFold. Image: “John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg” by National Academies - Earth and Life Studies, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg).*
+
+![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
+
+*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
+
+![Enrichment tool comparison](../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
+
+*Figure. Share of genes linked to significant GO terms found by GOATOOLS, DAVID and GOstats across five gene clusters. From Klopfenstein et al. 2018, Scientific Reports, Fig. 4, [doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z), CC BY 4.0, unchanged.*
+
+![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
+
+![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
 
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
@@ -671,6 +923,10 @@ These come from the README section Data needed alongside the proteins and from `
 - **RNA-seq enrichment bias.** Long and highly expressed genes are detected as differentially expressed more often; correct for it ([doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)).
 - **Redundant GO lists.** Summarize them instead of reporting hundreds of overlapping terms ([doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)).
 
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
+
 ## 19.3 A quality-control checklist
 
 | Check | Tool | What a problem looks like | Source |
@@ -692,6 +948,10 @@ This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1
 ## 20.1 The chooser decision
 
 The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 for NLR candidates, and targets grade F-L1. Add-ons are optional and are not F-L1 gates.
+
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
 
 ## 20.2 The stages
 
@@ -730,3 +990,7 @@ The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 
 | Orthogroup | A group of genes across the compared genomes inferred by OrthoFinder; frame F7 annotates one representative per orthogroup. | `docs/SCENARIOS_FUNCTIONAL.md (frame F7)` |
 | Signal peptide | A short N-terminal sequence that controls protein secretion and translocation. | [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3) |
 | Swiss-Prot | The manually curated part of UniProtKB. | [doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605) |
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*

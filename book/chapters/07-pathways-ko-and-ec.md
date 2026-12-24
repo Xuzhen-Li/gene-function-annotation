@@ -12,6 +12,14 @@ Pathways, KO and EC (F1+ Kofam, frame F6 MapMan, and related add-ons).
 - *EC predictors* (alternatives): DeepEC, CLEAN, EZpred, ProteEC-CLA. CLEAN first for enzymes without KO; check the calls against BRENDA.
 - *Completeness and clusters* (complementary): KEGG Mapper, kegg-pathways-completeness, plantiSMASH 2.0. Assess pathway completeness from KO sets; use plantiSMASH for biosynthetic gene clusters.
 
+![DeepKOALA comparison](../../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
+
+*Figure. DeepKOALA compared with KofamScan, GhostKOALA and BlastKOALA in annotation counts and runtime. From Yu et al. 2026, Briefings in Bioinformatics, Fig. 4, [doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445), CC BY 4.0, unchanged.*
+
+![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

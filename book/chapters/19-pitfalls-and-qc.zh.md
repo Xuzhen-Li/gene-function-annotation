@@ -22,6 +22,10 @@
 - **RNA-seq 富集偏差。** 长基因和高表达基因更容易被判为差异表达，需要校正（[doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)）。
 - **GO 列表冗余。** 应归纳，而不是列出几百个重叠条目（[doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)）。
 
+![OMArk on simulated proteomes](../../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*图：在模拟了不完整、错误序列、片段化和融合的蛋白组上，OMArk 的评估结果，完整度部分与 BUSCO 对照。引自 Nevers et al. 2025，《Nature Biotechnology》，图 3，[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)，CC BY 4.0，未作修改。*
+
 ## 19.3 质控清单
 
 | 检查 | 工具 | 出问题的表现 | 出处 |

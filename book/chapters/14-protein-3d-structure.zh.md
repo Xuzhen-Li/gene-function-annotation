@@ -19,6 +19,26 @@
 - *嵌入*（互补）：ProtTrans (ProtT5)、ESM3、ProstT5。为第 1、5、8 节中的语言模型工具提供特征输入。
 - *位点与口袋*（互补）：PARSE、WASP。从三维结构推断功能位点；仅用于后续深入分析。
 
+![Levels of protein structure](../../figures/external/SCH_GFA_05_protein_structure_levels.png)
+
+*图：蛋白质结构的四个层次：一级、二级、三级和四级。图片：[Protein structure (full).png](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![AlphaFold on CASP14](../../figures/external/alphafold2021_fig1_casp14.jpg)
+
+*图：AlphaFold 在 CASP14 上的精度、预测结构与实验结构的对比，以及模型架构。引自 Jumper et al. 2021，《Nature》，图 1，[doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)，CC BY 4.0，未作修改。*
+
+![Foldseek sensitivity and speed](../../figures/external/foldseek2024_fig2_sensitivity_speed.png)
+
+*图：Foldseek 与结构和序列比对工具在灵敏度、精确率-召回率、运行时间和比对质量上的比较。引自 van Kempen et al. 2024，《Nature Biotechnology》，图 2，[doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0)，CC BY 4.0，未作修改。*
+
+![John Jumper](../../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
+
+*图：约翰·江珀（John Jumper，Google DeepMind），AlphaFold 研发的领导者。图片：[John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg)，National Academies - Earth and Life Studies，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Janet Thornton](../../figures/external/P_janetthornton_plos.jpg)
+
+*图：珍妮特·桑顿（Janet Thornton），蛋白质结构、CATH 分类和生物信息学资源的研究者。图片：[Plos thornton.jpg](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

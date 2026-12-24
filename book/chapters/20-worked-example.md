@@ -6,6 +6,10 @@ This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1
 
 The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 for NLR candidates, and targets grade F-L1. Add-ons are optional and are not F-L1 gates.
 
+![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
 ## 20.2 The stages
 
 | No. | Stage | Tools | Output | Why |

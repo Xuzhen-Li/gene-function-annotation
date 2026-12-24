@@ -15,6 +15,31 @@ Orthogroups across genomes. Frame F7 annotates orthogroup representatives, not e
 
 *OrthoFinder summary for a Chordata example (Fig. 3). Emms and Kelly 2019, Genome Biol., Fig. 3, doi:10.1186/s13059-019-1832-y, PMC6857279, CC BY.*
 
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+![OrthoBench comparison](../../figures/external/orthofinder2026_fig2_orthobench.webp)
+
+*Figure. Orthogroup inference tools compared on OrthoBench across seven metrics, with an overall rank score. From Emms et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+![Orthology tool runtime and memory](../../figures/external/orthofinder2026_fig4_runtime_memory.webp)
+
+*Figure. Runtime and peak memory of orthology inference tools as the number of input proteomes grows from 2 to 1,024. From Emms et al. 2026, Nature Methods, Fig. 4, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+![GENESPACE synteny map](../../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
+
+![Eugene Koonin](../../figures/external/P_koonin_2013.jpg)
+
+*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
+
+![Des Higgins](../../figures/external/P_deshiggins_ismb2015.jpg)
+
+*Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [Broccoli](https://github.com/rderelle/Broccoli) | alternative | Orthology via phylogeny and network label propagation. | [Molecular Biology and Evolution 2020](https://doi.org/10.1093/molbev/msaa159) | Romain Derelle (University of Birmingham) | established · 113 | Authors: “In this article, we introduce Broccoli, a user-friendly pipeline designed to infer, with high precision, orthologous groups, and pairs of proteins using a phylogeny-based approach.”; GitHub last push 2026-10 |

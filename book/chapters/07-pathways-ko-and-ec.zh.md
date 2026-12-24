@@ -12,6 +12,14 @@
 - *EC 预测*（可替代）：DeepEC、CLEAN、EZpred、ProteEC-CLA。没有 KO 的酶先用 CLEAN；结果对照 BRENDA 核对。
 - *完整度与基因簇*（互补）：KEGG Mapper、kegg-pathways-completeness、plantiSMASH 2.0。基于 KO 集合评估通路完整度；生物合成基因簇识别用 plantiSMASH。
 
+![DeepKOALA comparison](../../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
+
+*图：DeepKOALA 与 KofamScan、GhostKOALA、BlastKOALA 在注释数量和运行时间上的比较。引自 Yu et al. 2026，《Briefings in Bioinformatics》，图 4，[doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445)，CC BY 4.0，未作修改。*
+
+![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*图：plantiSMASH 对植物生物合成基因簇的输出，包括基因簇概览、共表达热图和 hive plot。引自 Kautsar et al. 2017，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

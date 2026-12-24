@@ -23,6 +23,19 @@
 
 *eggNOG-mapper 在具体实例上的 GO 分配过程（图 4）。 Huerta-Cepas 等 2017，《Molecular Biology and Evolution》图 4，doi:10.1093/molbev/msx148，PMC5850834，CC BY。*
 
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![eggNOG functional group F-scores](../../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*图：eggNOG v6 与 v7 中功能同源组的 F-score 分布。引自 Hernández-Plaza et al. 2026，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249)，CC BY 4.0，未作修改。*
+
+![Eugene Koonin](../../figures/external/P_koonin_2013.jpg)
+
+*图：尤金·库宁（Eugene Koonin），直系同源基因簇（COG）的建立者。图片：[Eugene Koonin.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [eggNOG-mapper v2](https://github.com/eggnogdb/eggnog-mapper) | 默认（F1） | 基于直系同源的功能注释工具：分配基因名称、GO、KEGG、EC 与 COG。 | [Molecular Biology and Evolution 2021](https://doi.org/10.1093/molbev/msab293) | Peer Bork (Yonsei University) +1 | 标准 · 6146 次 | 论文摘要：“Here, we describe a major upgrade to eggNOG-mapper, a tool for functional annotation based on precomputed orthology assignments, now optimized for vast (meta)genomic data sets.”；GitHub 最后提交 2026-08 |

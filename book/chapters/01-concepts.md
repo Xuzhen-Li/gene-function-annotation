@@ -4,6 +4,14 @@
 
 Functional annotation attaches labels to the proteins of a structure release: readable names, Gene Ontology (GO) terms, KEGG orthologs and pathways, protein domains and families, and optional plant classes such as MapMan bins, NLR or transcription-factor families (README, Overview). The input is `proteins.faa` with one representative sequence per gene, and the product is `merged_function_table.tsv` (README, Data needed alongside the proteins). Gene finding and GFF editing happen in gene-structure-annotation, not here.
 
+![Frederick Sanger](../../figures/external/P_sanger_nlm.jpg)
+
+*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
+
+![Christiane Nüsslein-Volhard](../../figures/external/P_nussleinvolhard_2018.jpg)
+
+*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
+
 ## 1.2 Three ways to infer function
 
 - **Similarity to curated proteins.** A fast aligner searches the proteome against a curated set such as Swiss-Prot. The DIAMOND v2 authors report tree-of-life scale searches in hours while matching the sensitivity of BLASTP ([doi:10.1038/s41592-021-01101-x](https://doi.org/10.1038/s41592-021-01101-x)). UniProtKB adds functional data by manual curation of the literature and is moving to limit its sequences to high-quality, non-redundant reference proteomes ([doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010)).
@@ -16,12 +24,20 @@ Newer approaches add protein language models and 3D structure. FANTASIA, applied
 
 *Figure. How the three F1 evidence lines for one protein become one row of `merged_function_table.tsv`: each GO term keeps the source that gave it, and machine predictions stay IEA. Values are the simulated test row FAKE_g0001 in `testdata/function_aggregate/expected/merged_function_table.tsv`, not a real gene; schematic drawn for this repository.*
 
+![DNA to protein or ncRNA](../../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
+
 ## 1.3 Vocabularies and evidence
 
 - **GO** is a resource describing the functions of genes and is updated regularly ([doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)); predictions are assessed separately for molecular function, biological process and cellular component ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)).
 - **Evidence codes.** The Evidence and Conclusion Ontology records the type of evidence behind each annotation so that provenance can be tracked ([doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)). In this repository machine-predicted GO and EC stay IEA (inferred from electronic annotation) (README, Cross-cutting pitfalls).
 - **KEGG.** Each KEGG Ortholog (KO) is a generic gene identifier, and pathway maps are networks of KO nodes ([doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)). KofamKOALA assigns KOs with profile HMMs and precomputed adaptive score thresholds ([doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)).
 - **MapMan.** MapMan4 is a protein classification framework for plants, with the Mercator tool for automated annotation ([doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)).
+
+![InterPro coverage of UniProtKB](../../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
+
+*Figure. InterPro coverage of UniProtKB sequences over time and of amino acid residues by category. From Blum et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
 
 ## 1.4 Why errors matter
 
@@ -34,6 +50,10 @@ Function labels inherit every error in the gene models. Different annotation sou
 ## 1.6 Orthology across genomes
 
 Orthology inference methods trade precision against recall; the Quest for Orthologs service benchmarked 15 methods on 20 benchmarks ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). OrthoFinder 3 reports a 7 percent relative increase in orthogroup accuracy over the previous version ([doi:10.1101/2025.07.15.664860](https://doi.org/10.1101/2025.07.15.664860)). For a genome panel the repository annotates orthogroup representatives (frame F7), not each gene (README, Cross-cutting pitfalls).
+
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
 
 ## 1.7 Targeting and topology
 

@@ -13,6 +13,12 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [drawProteins](https://bioconductor.org/packages/drawProteins/) | alternative | R/Bioconductor domain-architecture diagrams from UniProt features. | [F1000Research 2018](https://doi.org/10.12688/f1000research.14541.1) | Paul Brennan (Cardiff University) | niche · 66 | no abstract or repo text available; see paper |
 
 <a id="viz-2"></a>
+
+![Protein domain map](../../figures/external/GFA_17_S02_uniprot_calretinin_domain_map.png)
+
+*Figure. Linear domain map of human calretinin (UniProt P22676), showing six EF-hand domains. Image: “UniProt-P22676 - Calretinin - protein domain map.svg” by Unknown author, data from UniProtKB/Swiss-Prot, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UniProt-P22676_-_Calretinin_-_protein_domain_map.svg).*
+
+
 ## GO and enrichment plots
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
@@ -25,6 +31,12 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [ClueGO](https://apps.cytoscape.org/apps/cluego) | alternative | Cytoscape app that groups enriched GO terms and pathways into networks. (see section 14) | [Bioinformatics 2009](https://doi.org/10.1093/bioinformatics/btp101) | Jérôme Galon (Inserm) | standard · 6926 | Authors: “We have developed ClueGO, an easy to use Cytoscape plug-in that strongly improves biological interpretation of large lists of genes.” |
 
 <a id="viz-3"></a>
+
+![REVIGO scatterplot](../../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
+
+
 ## Pathway maps
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
@@ -43,6 +55,12 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [ClueGO](https://apps.cytoscape.org/apps/cluego) | alternative | Cytoscape app that groups enriched GO terms and pathways into networks. (see section 14) | [Bioinformatics 2009](https://doi.org/10.1093/bioinformatics/btp101) | Jérôme Galon (Inserm) | standard · 6926 | Authors: “We have developed ClueGO, an easy to use Cytoscape plug-in that strongly improves biological interpretation of large lists of genes.” |
 
 <a id="viz-5"></a>
+
+![Cytoscape network](../../figures/external/GFA_17_S03_cytoscape_yeast_network_visualization.png)
+
+*Figure. A yeast network visualized in Cytoscape. Image: “Cytoscape network visualization1.png” by Keiono, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png).*
+
+
 ## 3D structure viewers
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |

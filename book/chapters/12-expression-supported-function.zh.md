@@ -11,6 +11,10 @@
 - *网络构建*（可替代）：WGCNA、hdWGCNA、GENIE3。bulk 转录组用 WGCNA，单细胞数据用 hdWGCNA，推断转录因子-靶基因调控关系用 GENIE3。
 - *共表达门户*（互补）：ATTED-II v11、CoNekT。无需自行建网即可快速完成“关联推断功能”核查。
 
+![Expression Atlas heatmap](../../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
+
+*图：Expression Atlas 中 GTEx v8 在 40 个人体组织中特异性最强的标志基因热图。引自 Madrigal et al. 2026，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

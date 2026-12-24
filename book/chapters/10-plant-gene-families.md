@@ -12,6 +12,18 @@ Plant gene-family classifiers (frame F8 NLR, frame F9 TF/kinase).
 - *NLR loci on the genome* (alternatives): NLR-Annotator, NLRSeek. Pick one; either complements the protein calls, because many NLRs are missed by gene annotation. NLR-Annotator alone finds NLR loci on the genome without gene models (structure layer); NLRSeek already runs NLR-Annotator and adds targeted re-annotation and NLRtracker.
 - *Enzyme and transporter classes* (complementary): dbCAN3, CAZy, MEROPS, TCDB (2021). dbCAN3 assigns CAZy families; use MEROPS for proteases and TCDB for transporters.
 
+![JASPAR CORE growth](../../figures/external/jaspar2026_fig1_core_growth.jpg)
+
+*Figure. Growth of the JASPAR CORE collection from 2004 to the 2026 release, coloured by taxon. From Ovek Baydar et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209), CC BY 4.0, unchanged.*
+
+![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
+![Plant NLR domain structures](../../figures/external/GFA_10_S03_nlr_subgroups_domain_structures_plants2023_fig1.jpg)
+
+*Figure. Plant NLR subgroups by domain composition, showing LRR, NB-ARC, CC and TIR domains. From Hao et al. 2023, Plants, Fig. 1, [doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

@@ -15,3 +15,7 @@
 | Orthogroup | OrthoFinder 在所比较基因组间推断出的一组基因；F7 框架对每个直系同源组注释一条代表序列。 | `docs/SCENARIOS_FUNCTIONAL.md (frame F7)` |
 | Signal peptide | 控制蛋白分泌和转运的 N 端短序列。 | [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3) |
 | Swiss-Prot | UniProtKB 中人工校对的部分。 | [doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605) |
+
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*

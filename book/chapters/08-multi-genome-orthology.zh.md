@@ -15,6 +15,31 @@
 
 *OrthoFinder 在脊索动物数据集上的分析结果概览（图 3）。 Emms 与 Kelly 2019，《Genome Biology》图 3，doi:10.1186/s13059-019-1832-y，PMC6857279，CC BY。*
 
+![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![OrthoBench comparison](../../figures/external/orthofinder2026_fig2_orthobench.webp)
+
+*图：各 orthogroup 推断工具在 OrthoBench 七项指标上的表现及综合排名。引自 Emms et al. 2026，《Nature Methods》，图 2，[doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6)，CC BY 4.0，未作修改。*
+
+![Orthology tool runtime and memory](../../figures/external/orthofinder2026_fig4_runtime_memory.webp)
+
+*图：输入蛋白组从 2 个增加到 1,024 个时，各直系同源推断工具的运行时间和峰值内存。引自 Emms et al. 2026，《Nature Methods》，图 4，[doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6)，CC BY 4.0，未作修改。*
+
+![GENESPACE synteny map](../../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*图：GENESPACE 在八个禾本科基因组间的同线性图，并给出玉米基因模型在各基因组中缺少同线性直系同源基因的比例。引自 Lovell et al. 2022，《eLife》，图 3，[doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526)，CC BY 4.0，未作修改。*
+
+![Eugene Koonin](../../figures/external/P_koonin_2013.jpg)
+
+*图：尤金·库宁（Eugene Koonin），直系同源基因簇（COG）的建立者。图片：[Eugene Koonin.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Des Higgins](../../figures/external/P_deshiggins_ismb2015.jpg)
+
+*图：德斯·希金斯（Des Higgins），Clustal 多序列比对程序的作者。图片：[Des Higgins ISMB 2015.jpg](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [Broccoli](https://github.com/rderelle/Broccoli) | 备选 | 结合系统发育树与网络标签传播推断直系同源关系的工具。 | [Molecular Biology and Evolution 2020](https://doi.org/10.1093/molbev/msaa159) | Romain Derelle (University of Birmingham) | 成熟 · 113 次 | 作者摘要原句：“In this article, we introduce Broccoli, a user-friendly pipeline designed to infer, with high precision, orthologous groups, and pairs of proteins using a phylogeny-based approach.”；GitHub 最后提交 2026-10 |

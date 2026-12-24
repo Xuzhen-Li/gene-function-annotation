@@ -6,6 +6,10 @@
 
 流程工具选 F1 框架（DIAMOND、eggNOG-mapper 和 InterProScan），加上 F8 处理 NLR 候选，目标等级 F-L1。加件是可选的，不是 F-L1 的门槛。
 
+![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
+
+*图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
+
 ## 20.2 各阶段
 
 | 序号 | 阶段 | 工具 | 产出 | 为什么 |

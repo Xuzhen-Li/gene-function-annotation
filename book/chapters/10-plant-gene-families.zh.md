@@ -12,6 +12,18 @@
 - *基因组上的 NLR 位点*（可替代）：NLR-Annotator、NLRSeek。二选一；两者都与蛋白侧的识别互补，因为很多 NLR 在基因注释中被漏掉。NLR-Annotator 单独使用时不依赖基因模型、直接在基因组上找 NLR 位点（结构层）；NLRSeek 已包含 NLR-Annotator，并加上定点重注释和 NLRtracker。
 - *酶与转运蛋白分类*（互补）：dbCAN3、CAZy、MEROPS、TCDB (2021)。dbCAN3 用于分配 CAZy 家族；蛋白酶用 MEROPS；转运蛋白用 TCDB。
 
+![JASPAR CORE growth](../../figures/external/jaspar2026_fig1_core_growth.jpg)
+
+*图：JASPAR CORE 转录因子结合谱从 2004 年到 2026 年版本的增长，按类群分色。引自 Ovek Baydar et al. 2026，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209)，CC BY 4.0，未作修改。*
+
+![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*图：plantiSMASH 对植物生物合成基因簇的输出，包括基因簇概览、共表达热图和 hive plot。引自 Kautsar et al. 2017，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305)，CC BY 4.0，未作修改。*
+
+![Plant NLR domain structures](../../figures/external/GFA_10_S03_nlr_subgroups_domain_structures_plants2023_fig1.jpg)
+
+*图：植物 NLR 按结构域组成划分的亚组，显示 LRR、NB-ARC、CC 和 TIR 结构域。引自 Hao et al. 2023，《Plants》，图 1，[doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

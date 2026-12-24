@@ -18,6 +18,31 @@ Domain and family annotation in the frame F1 domain step (InterProScan and relat
 
 *InterProScan runtime on a human proteome (Fig. 6). Blum, Andreeva, Florentino et al. 2025, Nucleic Acids Res., Fig. 6, doi:10.1093/nar/gkae1082, PMC11701551, CC BY.*
 
+![Profile hidden Markov model](../../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
+
+![Multiple sequence alignment](../../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
+
+![Variant on domain tracks](../../figures/external/interpro2025_fig5_variant_domain_tracks.jpg)
+
+*Figure. The N345K variant on the domain tracks of human PIK3CA; it lies outside the Pfam C2 domain but inside the representative CDD C2 domain. From Blum et al. 2025, Nucleic Acids Research, Fig. 5, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![Pfam and Pfam-N coverage](../../figures/external/interpro2025_fig7_pfam_pfamn_coverage.jpg)
+
+*Figure. Annotation coverage of Pfam and Pfam-N across key species and model organisms. From Blum et al. 2025, Nucleic Acids Research, Fig. 7, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![Janet Thornton](../../figures/external/P_janetthornton_plos.jpg)
+
+*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [InterProScan 6](https://github.com/ebi-pf-team/interproscan6) | default (F1) | Runs InterPro member databases (Pfam, PANTHER, SMART, CDD, Gene3D…) and maps InterPro2GO. Version 6 (2025–2026 Nextflow releases) is current, while the citable paper remains InterProScan 5. This repo's F1 runner was written for v5 [待确认: test v6 output columns before switching]. | [Bioinformatics 2014](https://doi.org/10.1093/bioinformatics/btu031) | Alex Mitchell (European Bioinformatics Institute) +1 | standard · 10656 | Paper: “Here, we describe a new Java-based architecture for the widely used protein function prediction software package InterProScan.”; GitHub last push 2026-11 |

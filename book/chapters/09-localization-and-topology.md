@@ -11,6 +11,26 @@ Signal peptides, topology and subcellular localization (F1+ add-ons).
 - *Organelle targeting* (alternatives): TargetP 2.0, LOCALIZER, DeepLoc 2.1, WoLF PSORT. Use TargetP 2.0 for plastid and mitochondrial targeting, and DeepLoc 2.1 for multi-compartment calls.
 - *Plant secretome* (in order): SignalP 6.0, ApoplastP. After SignalP, ApoplastP separates apoplastic proteins.
 
+![Secretory pathway organelles](../../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
+
+*Figure. Organelles of the secretory pathway, the route behind many subcellular localization predictions. Image: “Organelles of the Secretory Pathway.png” by Holly Fischer, University of Michigan, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png).*
+
+![Signal peptide types](../../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
+
+*Figure. Region structure of the five signal peptide types distinguished by SignalP 6.0. From Teufel et al. 2022, Nature Biotechnology, Fig. 1, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+![Transmembrane topology](../../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
+
+*Figure. Predicted transmembrane topology of TMEM141, with inside and outside orientation. Image: “TMEM141 Transmembrane Diagram.png” by Doodlendoodle21, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png).*
+
+![SignalP 6.0 performance](../../figures/external/signalp6_fig2_performance.jpg)
+
+*Figure. SignalP 6.0 versus SignalP 5.0 for signal peptide detection and cleavage-site prediction. From Teufel et al. 2022, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+![TargetP 2.0 ROC curves](../../figures/external/targetp2_fig3_roc.jpg)
+
+*Figure. ROC curves for identifying signal peptides and mitochondrial, chloroplast and luminal transit peptides with TargetP 2.0 and other methods. From Almagro Armenteros et al. 2019, Life Science Alliance, Fig. 3, [doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

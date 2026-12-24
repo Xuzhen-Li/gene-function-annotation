@@ -15,6 +15,26 @@ Sequence similarity engines used in the frame F1 homology-search step.
 - *Profile search* (complementary): HMMER 3, HH-suite3. Use HMMER for Pfam-style HMMs and HH-suite3 for profile-profile hits on difficult cases.
 - *Language-model remote homology* (alternatives): PLMSearch, pLM-BLAST, Dense Homolog Retriever (DHR). Use only for proteins without hits after DIAMOND and HMMER; report them as a separate evidence class.
 
+![Multiple sequence alignment](../../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
+
+![MMseqs2-GPU runtimes](../../figures/external/mmseqs2gpu2025_fig2_runtimes.jpg)
+
+*Figure. Runtimes of MMseqs2-GPU homology search compared with BLAST, JackHMMER and CPU modes. From Kallenborn et al. 2025, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02819-8](https://doi.org/10.1038/s41592-025-02819-8), CC BY 4.0, unchanged.*
+
+![David Lipman](../../figures/external/P_lipman_2013.jpg)
+
+*Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
+
+![Des Higgins](../../figures/external/P_deshiggins_ismb2015.jpg)
+
+*Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
+
+![Gene Myers](../../figures/external/P_genemyers_ismb2014.jpg)
+
+*Figure. Gene Myers, who worked on sequence alignment and genome assembly algorithms. Image: “Gene Myers ISMB 2014.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg).*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

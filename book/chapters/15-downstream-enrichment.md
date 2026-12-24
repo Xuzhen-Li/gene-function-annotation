@@ -11,6 +11,18 @@ Downstream GO/KEGG enrichment. This uses the finished function table; it is not 
 - *Ranked lists* (alternatives): GSEA, clusterProfiler 4.0. When the signal is a ranking, not a gene list: GSEA, or the GSEA mode of clusterProfiler.
 - *Term reduction* (alternatives): Revigo, simplifyEnrichment. Reduce redundant terms before reporting; GOSemSim computes the semantic similarity behind such clustering and is used directly for custom comparisons.
 
+![Enrichment tool comparison](../../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
+
+*Figure. Share of genes linked to significant GO terms found by GOATOOLS, DAVID and GOstats across five gene clusters. From Klopfenstein et al. 2018, Scientific Reports, Fig. 4, [doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z), CC BY 4.0, unchanged.*
+
+![REVIGO scatterplot](../../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
+
+![GO directed acyclic graph](../../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

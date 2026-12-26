@@ -1,36 +1,36 @@
 # Chapter 11. Non-coding RNA function resources
 
-*This chapter reproduces [README section 10](../../README.md#section-10): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Resources for non-coding RNA function. These usually need transcriptome or known ncRNA loci, not the protein table alone.
-
-**Needs:** transcriptome or known ncRNA loci — not the protein table alone. Gene finders and TE libraries stay in the structure / TE-Lib repos. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *miRNA references* (complementary): miRBase, PmiREN 2.0, sRNAanno. Name miRNAs against miRBase and PmiREN; use sRNAanno for phasiRNA loci.
-- *Targets* (in order): psRNATarget (2017 release) or psRobot, TarDB. Predict with psRNATarget or psRobot, then check degradome support in TarDB.
-- *lncRNA and circRNA catalogues* (complementary): PLncDB V2.0, GreeNC 2.0, CANTATAdb 3.0, PlantCircRNA, ncPlantDB. Use for lookups only; they do not assign function on their own.
-
-![iwa-miRNA report pages](../../figures/external/iwamirna2022_fig3_summary_report.jpg)
-
-*Figure. iwa-miRNA summary page and the report page for ath-MIR156b. From Zhang et al. 2022, Genomics, Proteomics & Bioinformatics, Fig. 3, [doi:10.1016/j.gpb.2021.02.010](https://doi.org/10.1016/j.gpb.2021.02.010), CC BY 4.0, unchanged.*
-
-![microRNA biogenesis](../../figures/external/SCH_GFA_01_mirna_biogenesis.png)
-
-*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
-
-![Types of long non-coding RNA](../../figures/external/SCH_GSA_07_lncrna_types.jpg)
-
-*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
-
-![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
-
-*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+Functional annotation of a plant genome cannot stop at protein-coding genes. Transcription branches into two productive routes: DNA can be transcribed into mRNA and translated into protein, or transcribed directly into a functional non-coding RNA (ncRNA). A protein table alone cannot resolve these loci. Annotating ncRNA function therefore requires transcriptome data or previously identified ncRNA loci as input. Structural gene prediction and repeat cataloging remain separate stages, so gene finders and transposable element libraries stay in the structure and TE-Lib repositories; the complete input requirements across workflows are cataloged in [Data needs by scenario](../../README.md#data-needs). This chapter expands the material from [README section 10](../../README.md#section-10), integrating the section notes, practical selection guidance, and benchmark notes into the discussion below while preserving the full tool table with original papers, laboratories, authority tiers, and source evaluations at the end, with links pointing back into the repository.
 
 ![DNA to protein or ncRNA](../../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
 
 *Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
+Broad cross-species RNA family databases such as Rfamseq 15 track conserved structural RNAs across cellular organisms, yet plant genome projects still depend on plant-specific resources for functional interpretation. Plant small RNAs follow distinct biogenesis pathways and target-pairing rules, and plant long non-coding RNAs exhibit limited sequence conservation across lineages. General family models miss much of this biology. For practical annotation, the 11 tools and databases assembled here fall into three functional clusters: complementary miRNA reference repositories, a sequential pipeline for small-RNA target prediction and degradome validation, and complementary lookup catalogues for lncRNAs and circRNAs.
+
+![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+Once candidate small-RNA loci are identified, assigning consistent family names requires three complementary references: miRBase, PmiREN 2.0, and sRNAanno. miRBase remains the standard reference database for microRNA sequences and nomenclature, and its updated release expanded quality indicators for microRNA gene annotations alongside records of their cellular functions. For plant genomes, PmiREN 2.0 provides a dedicated plant miRNA encyclopedia that added 19 363 miRNA entries across 91 plant species, doubling the size of its first release. When naming plant miRNAs, cross-checking candidates against both miRBase and PmiREN 2.0 guards against outdated or missing plant families. When an analysis extends to secondary small interfering RNAs, and especially to phasiRNA loci, sRNAanno is the targeted reference, offering uniformly annotated miRNA, phasiRNA, and hc-siRNA loci across many plant species, including grape. Each repository covers a distinct scope. At the reporting stage, plant miRNA workflows typically separate genome-wide summaries from individual locus inspections, as shown in the iwa-miRNA summary view and its single-locus report page for ath-MIR156b.
+
+![iwa-miRNA report pages](../../figures/external/iwamirna2022_fig3_summary_report.jpg)
+
+*Figure. iwa-miRNA summary page and the report page for ath-MIR156b. From Zhang et al. 2022, Genomics, Proteomics & Bioinformatics, Fig. 3, [doi:10.1016/j.gpb.2021.02.010](https://doi.org/10.1016/j.gpb.2021.02.010), CC BY 4.0, unchanged.*
+
+Naming a small RNA does not reveal which transcripts it regulates. Because mature microRNAs guide silencing complexes to complementary target mRNAs after biogenesis, functional inference proceeds in a strict two-step order: computational target prediction first, empirical verification second. For the prediction step, choose between two alternative tools, psRNATarget (2017 release) and psRobot. The psRNATarget (2017 release) server applies an updated scoring schema designed to discover miRNA-mRNA interactions at higher recall rates without markedly inflating total prediction output, while psRobot pairs plant small-RNA meta-analysis with target prediction. Sequence complementarity alone still yields false positives. To filter candidate pairs before biological interpretation, follow prediction with a check in TarDB, which compiles cross-species conserved miRNA targets alongside plant miRNA targets and miRNA-triggered phasiRNAs backed by degradome and PARE (Parallel Analysis of RNA Ends) sequencing.
+
+![microRNA biogenesis](../../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+
+Long non-coding RNAs and circular RNAs pose a different annotation problem because their primary sequences evolve rapidly and rarely carry a single conserved mechanistic signature. Before querying reference catalogues, lncRNAs are typically grouped by genomic position relative to neighboring coding genes as intergenic, intronic, sense, antisense, or bidirectional transcripts. Five complementary repositories support cross-species lookup for these RNA classes: PLncDB V2.0, GreeNC 2.0, CANTATAdb 3.0, PlantCircRNA, and ncPlantDB. For lncRNAs, PLncDB V2.0 compiles a broad plant lncRNA encyclopedia, GreeNC 2.0 annotates more than 495 000 lncRNAs after updating 16 species and adding 78 new ones, and CANTATAdb 3.0 offers an updated plant lncRNA repository. PlantCircRNA focuses specifically on plant circular RNAs. Taking a broader scope, ncPlantDB integrates 353 140 ncRNAs, 3799 potential ncRNA-encoded peptides (ncPEPs), and 4 647 071 interactions across 43 plant species, including cell-type interaction records. Treat every one of these five catalogues strictly as a lookup reference. A database match confirms prior observation in another dataset or species, yet these catalogues do not assign biological function on their own; functional claims still depend on expression patterns, co-expression context, or experimental perturbation.
+
+![Types of long non-coding RNA](../../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
+
+The table below gathers all 11 resources with their role, intended use, original publication, corresponding laboratory, citation tier, and source evaluation notes. Interpret the citation tiers alongside publication year. Long-standing references such as miRBase, psRNATarget (2017 release), and psRobot occupy the standard tier after years of community adoption, while PmiREN 2.0, sRNAanno, and PLncDB V2.0 represent established plant-focused resources. TarDB and GreeNC 2.0 carry niche tiers because they address specialized validation or cataloging tasks, whereas ncPlantDB, CANTATAdb 3.0, and PlantCircRNA appear in the newer tier primarily because they were published in 2024 and have had less time to accumulate citations despite offering recent species coverage. Weigh mature citation history alongside database recency when selecting resources for a plant genome project.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

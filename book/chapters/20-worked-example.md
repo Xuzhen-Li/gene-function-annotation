@@ -1,16 +1,18 @@
 # Chapter 20. Worked example: grapevine proteins through frame F1 and add-on F8
 
-This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../../examples/plant_sim/01_vitis_s1_s7/plan.md). The proteins come from a simulated grapevine structure release (Vitis_sim.v0.1, self-declared structure grade L1); the point is the order of decisions, not real numbers.
+This chapter follows the teaching plan in [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../../examples/plant_sim/01_vitis_s1_s7/plan.md) to trace a full functional annotation run on grapevine proteins. The input proteins come from a simulated grapevine structure release (Vitis_sim.v0.1, self-declared structure grade L1). The exercise focuses on the order of decisions. Because the dataset is simulated, the outputs demonstrate workflow logic and do not represent real numbers.
 
 ## 20.1 The chooser decision
 
-The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 for NLR candidates, and targets grade F-L1. Add-ons are optional and are not F-L1 gates.
+For this run, the flow tool selects frame F1 as the primary pipeline, combining DIAMOND, eggNOG-mapper, and InterProScan toward a target grade of F-L1. It pairs that core pipeline with add-on F8 to screen for NLR candidates. Add-ons remain optional. They are not F-L1 gates, so omitting F8 leaves grade eligibility unchanged.
 
 ![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
 
 *Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
 
 ## 20.2 The stages
+
+The workflow proceeds through seven ordered stages governed by clear checkpoints. Execution opens with F0 protein sanity, running BUSCO in protein mode on the input sequences; a catastrophic result stops downstream annotation and sends the dataset back to structure. After the protein set clears that check, frame F1 collects evidence across three tracks (F1a similarity, F1b orthology, and F1c signatures) and merges them into a single table with one row per gene. When enabled, stage F8 filters candidate NLR loci for disease-gene windows, and the final release stage packages the finished files against the F-L0 and F-L1 gates specified in `docs/EVALUATION.md`. The table below lists the tools, outputs, and rationale for each stage.
 
 | No. | Stage | Tools | Output | Why |
 |---|---|---|---|---|
@@ -24,7 +26,6 @@ The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 
 
 ## 20.3 What to take away
 
-- The three F1 tools give three independent kinds of evidence, which is why F1 is the default.
-- Script names and frame names differ: `F2_eggnog.sh` is step 2 of frame F1, not the fast frame F2.
-- The F8 output is a candidate list, not a curated NLR set; it can loop back to structure curation.
-- Two more examples are in `examples/plant_sim/02_oryza_s1/` and `examples/plant_sim/03_solanum_s11/`.
+Frame F1 is the default choice because its three tools supply three independent lines of evidence. In practice, script names and frame names follow separate numbering schemes. Specifically, `F2_eggnog.sh` runs step 2 of frame F1, whereas the fast frame F2 is a separate workflow.
+
+The output of add-on F8 carries a clear interpretive boundary. That stage produces a candidate list, distinct from a curated NLR set, and its entries can loop back into structure curation. Two more examples are located in `examples/plant_sim/02_oryza_s1/` and `examples/plant_sim/03_solanum_s11/`.

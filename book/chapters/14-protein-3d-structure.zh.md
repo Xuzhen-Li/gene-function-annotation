@@ -1,48 +1,52 @@
 # 第 14 章 蛋白三维结构
 
-*本章收录[主页第 13 节](../../README.zh.md#section-13)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+本章对应仓库[主页第 13 节](../../README.zh.md#section-13)，系统介绍蛋白三维结构预测、结构检索与结构域划分的方法，并在文末汇总含论文、实验室、权威度与评价出处的完整工具表及评测要点。在基因组功能注释中，英文术语 structure 专指蛋白质折叠形成的三维空间构象，有别于外显子与内含子排布构成的基因模型。开展相关分析以蛋白序列为起点。若要进一步检索远缘同源物，部分工具还需搭配 AlphaFold / PDB 类结构库，各类任务的输入清单可参阅[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
-蛋白三维结构预测、搜索与结构域划分。此处的 structure 指蛋白三维空间结构，而非基因模型。
-
-**需要：** 蛋白序列；部分工具还需搭配 AlphaFold / PDB 类结构库。此处的 “structure” 指蛋白三维结构，不是基因模型。[按场景列出的数据需求](../../README.zh.md#data-needs)
+长期以来，蛋白功能注释主要依赖一级序列比对，但进化时间拉长后，氨基酸序列往往迅速分化。三维折叠构象的演化速率远低于序列。许多序列相似度极低的远缘同源蛋白，仍维持高度保守的空间骨架。近年兴起的结构字母表编码思路打破了三维比对的计算瓶颈，以 Foldseek 为代表的方法将局部空间几何关系离散为 3Di 字符，从而借助序列检索算法实现数亿级结构库的快速扫描。
 
 ![Foldseek workflow](../../docs/figures/guide/published/foldseek_2024_fig1.png)
 
 *图：Foldseek：查询和目标结构先转成 3Di 序列，以同一对角线上的两个 k-mer 命中预筛，再做无空位和有空位比对（a）；每个残基的 3Di 状态由该残基及其空间最近邻残基的特征学习得到（b）。原图未修改，引自 van Kempen M、Kim SS、Tumescheit C、Mirdita M、Lee J、Gilchrist CLM、Söding J、Steinegger M（2024），Fast and accurate protein structure search with Foldseek，Nature Biotechnology 42:243-246，Fig. 1，doi:10.1038/s41587-023-01773-0，PMC10869269，许可 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)。*
 
-**分组：**
-- *整组蛋白单体预测*（可替代）：ColabFold、ESMFold / ESM-2、AlphaFold2。整个蛋白组用 ColabFold（带快速多序列比对的 AlphaFold2）或 ESMFold；AlphaFold2 本身的代码和权重都是开放的。
-- *复合物预测*（可替代）：AlphaFold 3、RoseTTAFold All-Atom、Boltz-1。只用于蛋白与蛋白、核酸或配体的复合物；AlphaFold 3 的权重仅限非商业用途，需申请获取。
-- *结构检索后确认*（按顺序）：Foldseek 或 TM-Vec 2s 或 AlphaFind v2 或 DALI、TM-align 或 US-align。先检索（默认用 Foldseek 搜 AFDB），再用 TM-align 逐对确认命中；复合物用 US-align。
-- *结构检索目标库*（互补）：AlphaFold Protein Structure Database (2024)、AFDB clusters (Foldseek)。它们是检索的目标库，不是工具：先用 AFDB clusters 快速初筛，再用完整的 AFDB 看细节。
-- *基于结构的结构域*（互补）：TED (The Encyclopedia of Domains)、CATH (2021)、Merizo。Merizo 用于切分自建结构模型；TED 和 CATH 提供参考结构域定义。
-- *嵌入*（互补）：ProtTrans (ProtT5)、ESM3、ProstT5。为第 1、5、8 节中的语言模型工具提供特征输入。
-- *位点与口袋*（互补）：PARSE、WASP。从三维结构推断功能位点；仅用于后续深入分析。
+理解蛋白质从一级序列到四级复合物的层级组织，有助于合理规划功能注释的算法组合。一级氨基酸序列决定局部二级结构元件，二级结构进一步折叠为具有独立稳定性的三级结构域，多条肽链或非蛋白分子组装则形成四级复合物。不同层次对应不同的计算任务。按照工具之间的协作方式，本章涉及的软件和数据库大致可分为可替代的结构预测模块、按先后顺序串联的检索确认流程，以及相互补充的目标库、结构域资源、语言模型嵌入与功能位点工具。
 
 ![Levels of protein structure](../../figures/external/SCH_GFA_05_protein_structure_levels.png)
 
 *图：蛋白质结构的四个层次：一级、二级、三级和四级。图片：[Protein structure (full).png](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
 
+获取目标物种的蛋白三维模型，首先要区分单体批量预测与多分子复合物建模两类场景。在整组蛋白单体预测方面，ColabFold、ESMFold / ESM-2 与 AlphaFold2 互为可替代方案。AlphaFold2 在 CASP14 评测中将单链从头预测精度推近实验解析水平，其代码与模型权重均保持开放，适合作为高精度基准。全蛋白组预测更看重吞吐效率。面对整个蛋白组的大规模序列时，运行原版多序列比对流程耗时偏高，实际工作中常改用 ColabFold 或 ESMFold。ColabFold 采用 MMseqs2 快速生成多序列比对，将检索提速 40 至 60 倍，可在单张显卡服务器上实现接近每日千个结构的预测通量；ESMFold 则基于 ESM-2 蛋白语言模型直接从单序列预测结构，跳过多序列比对，便于处理缺乏同源序列的蛋白。若目标蛋白已有高相似度实验模板，基于模板的同源建模服务 SWISS-MODEL 也可直接用于构建模型。
+
 ![AlphaFold on CASP14](../../figures/external/alphafold2021_fig1_casp14.jpg)
 
 *图：AlphaFold 在 CASP14 上的精度、预测结构与实验结构的对比，以及模型架构。引自 Jumper et al. 2021，《Nature》，图 1，[doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2)，CC BY 4.0，未作修改。*
+
+拿到预测结构或待查模型后，结构检索与逐对确认通常按先后顺序串联执行。第一步是在大型结构数据库中快速筛出候选远缘同源物，默认工具为 Foldseek，常以 AFDB 作为搜索目标库。Foldseek 将局部三维邻域几何映射为 3Di 字母表，在分别达到 DALI 86%、TM-align 88% 与 CE 133% 灵敏度的同时，将计算耗时缩短了四到五个数量级。除 Foldseek 之外，同阶段的替代选项还包括基于嵌入向量做远缘同源检测与 TM-score 预测的 TM-Vec 2s、支持检索 AlphaFold DB 与 TED 结构域的 AlphaFind v2，以及长期用于评估折叠相似度的在线比对服务 DALI。粗筛命中仍需精确复核。第二步应借助严格的三维结构比对工具逐对验证结构一致性：单体蛋白的配对确认使用基于 TM-score 的 TM-align，若比对对象涉及多链复合物或核酸分子，则采用通用于蛋白与核酸结构的 US-align。
 
 ![Foldseek sensitivity and speed](../../figures/external/foldseek2024_fig2_sensitivity_speed.png)
 
 *图：Foldseek 与结构和序列比对工具在灵敏度、精确率-召回率、运行时间和比对质量上的比较。引自 van Kempen et al. 2024，《Nature Biotechnology》，图 2，[doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0)，CC BY 4.0，未作修改。*
 
+当研究问题超出单条肽链，需要解析蛋白与蛋白、核酸、配体或离子之间的相互作用界面时，就需转入复合物预测模块。AlphaFold 3、RoseTTAFold All-Atom 与 Boltz-1 在这一环节互为可替代方案，在实践上只用于多组分复合物建模，不必消耗在常规全蛋白组单体建库上。由约翰·江珀等人主导发展的 AlphaFold 体系从单体折叠推进到联合生物分子复合物预测，大幅提升了蛋白与配体及核酸互作的建模精度。不过许可条款限制了部署范围。AlphaFold 3 的模型权重仅限非商业用途，且需向官方申请获取。若项目涉及商业场景或需要完全开放的本地部署环境，开源的 RoseTTAFold All-Atom 以及采用 MIT 许可、准确度接近 AlphaFold 3 且不受其权重条款限制的 Boltz-1 是直接可用的替代选择。
+
 ![John Jumper](../../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
 
 *图：约翰·江珀（John Jumper，Google DeepMind），AlphaFold 研发的领导者。图片：[John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg)，National Academies - Earth and Life Studies，CC BY 3.0，来自 Wikimedia Commons。*
+
+在功能注释中，多结构域蛋白往往兼具多种催化或调控活性，仅做全长结构比对容易掩盖单个功能模块的同源信号。基于三维结构切分结构域，能够将进化上独立折叠的功能单元清晰拆解出来。该环节的三项工具与资源彼此互补，分别是 Merizo、TED (The Encyclopedia of Domains) 与 CATH (2021)。对课题组自建或新预测的结构模型，可使用深度学习工具 Merizo 以自底向上的方式将残基聚类并切分为独立结构域。边界切分之后还需分类归属。作为结构分类学的经典资源，CATH (2021) 以层级体系收录并归类蛋白三维结构域，而 TED (The Encyclopedia of Domains) 则针对 AlphaFold DB 完成了大规模基于三维结构的结构域切分，二者共同提供参考结构域定义。
 
 ![Janet Thornton](../../figures/external/P_janetthornton_plos.jpg)
 
 *图：珍妮特·桑顿（Janet Thornton），蛋白质结构、CATH 分类和生物信息学资源的研究者。图片：[Plos thornton.jpg](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
 
+开展大规模结构检索时，还需明确区分检索软件与结构检索目标库。AlphaFold Protein Structure Database (2024) 与 AFDB clusters (Foldseek) 属于彼此互补的参考目标库，二者提供待检索的结构底库，本身属于数据资源，有别于执行比对的算法工具。实际检索宜先初筛再看细节。面对覆盖 UniProt 的海量预测模型，先在按三维结构聚类去冗余后的 AFDB clusters (Foldseek) 中做快速初筛，既能降低检索开销，也可揭示缺乏注释的暗蛋白家族与已知家族共享的折叠构象。锁定目标簇与代表蛋白后，再回到完整的 AlphaFold Protein Structure Database (2024) 查阅具体条目的三维构象，并结合 pLDDT 置信度着色与 Predicted Aligned Error 视图评估局部模型的可靠程度。
 
 ![AlphaFold DB structure in Mol*](../../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
 
 *图：在 Mol* 查看器中显示的 AlphaFold DB 结构条目，结构按 pLDDT 置信度着色，并标出一段 51.24 Å 的测量距离。引自 Varadi et al. 2024，《Nucleic Acids Research》，图 6，[doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011)，CC BY 4.0，未作修改。*
+
+除了显式的三维原子坐标，预训练蛋白语言模型生成的数值嵌入也能直接携带序列与结构特征。ProtTrans (ProtT5)、ESM3 与 ProstT5 在这一维度上相互补充，为第 1、5、8 节中的语言模型工具提供特征输入。三款模型各有侧重。ProtTrans (ProtT5) 提取的残基级和蛋白级嵌入，直接充当本目录中 goPredSim、TMbed 与 ProstT5 等多款工具的底层特征。ProstT5 能将氨基酸序列直接翻译为 3Di 符号，使 Foldseek 无需预先预测三维结构即可运行检索，将推导 3Di 表示的速度提升三个数量级。ESM3 则融合了序列、结构与功能三种模态，提供开源轻量模型用于特征嵌入提取与蛋白设计。
+
+完成结构预测、折叠检索与结构域切分后，若需进一步从三维构象推断活性口袋与功能位点，可引入彼此互补的 PARSE 与 WASP。二者仅用于后续深入分析。PARSE 借助局部三维结构嵌入向量预测酶的催化功能，在保持较高整体预测性能的同时将注释精确落到具体功能残基上；WASP 则通过 Foldseek 比对 AlphaFold DB，批量输出涵盖 GO、Pfam、PANTHER、CATH、Rhea 与 EC 编号的全蛋白组注释。下表完整汇总了本章收录的 23 项工具与数据库资源，列出各自角色、适用场景、原始论文、通讯作者机构、权威度档位与公开评价出处，便于按计算条件与分析阶段对照选取。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

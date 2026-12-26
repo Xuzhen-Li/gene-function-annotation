@@ -1,36 +1,38 @@
 # Chapter 9. Localization and topology
 
-*This chapter reproduces [README section 8](../../README.md#section-8): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Where a protein resides inside or outside the cell sets the boundaries of its biological function. Within a genome annotation pipeline, predicting signal peptides, transmembrane topology, and subcellular localization belongs to the F1+ add-on layer. The sections below expand on [README section 8](../../README.md#section-8), bringing together its workflow notes, primary papers, corresponding laboratories, authority tiers, source evaluations, and benchmark observations with links back into the repository. Newly translated polypeptides carry N-terminal sorting signals or hydrophobic transmembrane segments that steer them into the endoplasmic reticulum and Golgi secretory pathway or anchor them within organelles such as plastids, mitochondria, and the nucleus. Pairing these spatial and topological calls with sequence-similarity annotations grounds functional hypotheses in actual cellular compartments and membrane architectures.
 
-Signal peptides, topology and subcellular localization (F1+ add-ons).
-
-**Needs:** usually only the proteins (SignalP, TargetP and similar). Keep these as F1+ add-on columns, not as a second master table. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Signal peptide and topology* (complementary): SignalP 6.0, DeepTMHMM or TMbed or TMHMM 2.0 or Phobius. SignalP 6.0 for signal peptides plus one topology tool: DeepTMHMM or TMbed by default, TMHMM 2.0 only to reproduce older tables. Phobius and TMbed also call signal peptides.
-- *Organelle targeting* (alternatives): TargetP 2.0, LOCALIZER, DeepLoc 2.1, WoLF PSORT. Use TargetP 2.0 for plastid and mitochondrial targeting, and DeepLoc 2.1 for multi-compartment calls.
-- *Plant secretome* (in order): SignalP 6.0, ApoplastP. After SignalP, ApoplastP separates apoplastic proteins.
+Input requirements for this stage stay minimal. Running predictors such as SignalP, TargetP, and related tools normally requires only the predicted protein sequences, as summarized in [Data needs by scenario](../../README.md#data-needs). Output management follows an equally strict convention: append all signal peptide, membrane topology, and compartment calls directly as F1+ add-on columns inside the primary functional annotation table, and never spin them off into a second master table. Keeping every per-gene attribute in one table prevents identifier drift and simplifies downstream filtering for secreted candidates or membrane receptors.
 
 ![Secretory pathway organelles](../../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
 
 *Figure. Organelles of the secretory pathway, the route behind many subcellular localization predictions. Image: “Organelles of the Secretory Pathway.png” by Holly Fischer, University of Michigan, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png).*
 
+Across the secretory pathway and cellular membrane systems, localization tools fall into three operational clusters: signal peptide and transmembrane topology, organelle targeting, and plant secretome refinement. Signal peptide detection and transmembrane topology work best as a complementary pair. The hydrophobic core of an N-terminal signal peptide closely resembles a first transmembrane alpha-helix, so running one predictor in isolation risks misclassifying a secreted protein as a single-pass membrane protein. Standard practice therefore pairs SignalP 6.0 for default signal peptide prediction with one dedicated topology predictor to resolve membrane spans and orientation. Built on a protein language model, SignalP 6.0 identifies all five signal peptide types along with their cleavage sites and extends cleanly to metagenomic datasets.
+
 ![Signal peptide types](../../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
 
 *Figure. Region structure of the five signal peptide types distinguished by SignalP 6.0. From Teufel et al. 2022, Nature Biotechnology, Fig. 1, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+For transmembrane topology prediction, DeepTMHMM and TMbed are the two default choices. DeepTMHMM applies a deep-learning protein language model to detect and predict the topology of both alpha-helical and beta-barrel membrane proteins, resolving inside and outside segment orientations across the lipid bilayer. TMbed draws on ProtT5 embeddings to predict transmembrane helices, beta-barrels, and signal peptides simultaneously; it processes whole proteomes within hours on a single consumer-grade desktop machine while matching or surpassing methods that rely on evolutionary information from multiple sequence alignments (MSAs). Among alternatives, Phobius jointly predicts transmembrane topology and signal peptides within a combined framework, whereas the classic HMM-based TMHMM 2.0 should be restricted to reproducing legacy annotation tables.
 
 ![Transmembrane topology](../../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
 
 *Figure. Predicted transmembrane topology of TMEM141, with inside and outside orientation. Image: “TMEM141 Transmembrane Diagram.png” by Doodlendoodle21, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png).*
 
+Methodologically, this cluster reflects a clear transition from hidden Markov models and earlier neural networks toward pretrained protein language models. Large-scale sequence pretraining captures broad evolutionary and structural context directly from single amino acid sequences without costly alignment steps. Comparing SignalP 6.0 against SignalP 5.0 shows concrete gains in both signal peptide detection and cleavage-site prediction, supporting the choice of SignalP 6.0 as the default signal peptide predictor in current annotation pipelines.
+
 ![SignalP 6.0 performance](../../figures/external/signalp6_fig2_performance.jpg)
 
 *Figure. SignalP 6.0 versus SignalP 5.0 for signal peptide detection and cleavage-site prediction. From Teufel et al. 2022, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+The second cluster covers organelle and whole-cell subcellular localization through four interchangeable alternatives: TargetP 2.0, LOCALIZER, DeepLoc 2.1, and WoLF PSORT. Selection depends on the compartments of interest. When a study needs multi-compartment assignments together with membrane protein type classification, DeepLoc 2.1 applies protein language models across eukaryotic compartments, with its larger ProtT5 variant holding a small edge over ESM-1B. For plant proteins and pathogen effectors, LOCALIZER targets chloroplast, mitochondrial, and nuclear localization and achieved higher chloroplast and mitochondrial accuracy than competing methods on a benchmark of 652 plant proteins; WoLF PSORT remains a traditional alternative with a built-in plant model, while plant predictions in Arabidopsis and related species can be cross-checked against SUBA3, which merges experimental records with computational calls. When plastid and mitochondrial targeting are the primary focus, TargetP 2.0 is the recommended choice: it identifies N-terminal sorting signals that separate secretory signal peptides from mitochondrial, chloroplast or other plastid, and thylakoid luminal transit peptides, as shown in the ROC comparison below.
 
 ![TargetP 2.0 ROC curves](../../figures/external/targetp2_fig3_roc.jpg)
 
 *Figure. ROC curves for identifying signal peptides and mitochondrial, chloroplast and luminal transit peptides with TargetP 2.0 and other methods. From Almagro Armenteros et al. 2019, Life Science Alliance, Fig. 3, [doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429), CC BY 4.0, unchanged.*
 
+The third cluster addresses plant secretome definition through an ordered two-step workflow combining SignalP 6.0 and ApoplastP. Detecting an N-terminal signal peptide alone does not establish extracellular secretion, because many signal-bearing plant proteins remain retained within endomembrane compartments. Running ApoplastP after SignalP separates proteins and pathogen effectors destined for the extracellular apoplast, reaching 75% sensitivity at a 5% false positive rate on effectors and improving accuracy over cysteine-rich classifiers by more than 13%. The reference table below consolidates all eleven localization and topology tools covered in this chapter, listing each tool's role, use case, original publication, corresponding laboratory, authority tier, citation count, and source evaluation.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

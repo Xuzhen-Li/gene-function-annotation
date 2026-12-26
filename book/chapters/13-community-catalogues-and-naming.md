@@ -1,26 +1,26 @@
 # Chapter 13. Community catalogues and naming
 
-*This chapter reproduces [README section 12](../../README.md#section-12): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Consistent gene naming is the first practical hurdle after structural prediction and functional annotation. Independent studies routinely assign incompatible aliases to the same locus, and gene identifiers shift across successive reference assemblies. Cross-study integration stalls quickly under those conditions. Corresponding to [README section 12](../../README.md#section-12) in the main repository, this chapter brings together curated community catalogues and naming sources, followed by the full reference table listing primary papers, corresponding-author laboratories, authority tiers, citation counts, and evaluation notes. Using these references requires direct access to the named community catalogue together with an explicit record of its release version or access date; scenario-specific prerequisites are catalogued under [Data needs by scenario](../../README.md#data-needs).
 
-Curated community catalogues and naming sources.
-
-**Needs:** access to the named community catalogue (and its version or date). [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Grape naming* (in order): The grapevine gene nomenclature system, Grapedia Grapevine Reference Gene Catalogue, PN40024 reference annotation (PN_T2T / v5). Map IDs to the current PN_T2T version, then assign symbols from the Grapedia catalogue following the nomenclature rules.
+For grape naming, three reference sources work in sequence: The grapevine gene nomenclature system, the Grapedia Grapevine Reference Gene Catalogue, and the PN40024 reference annotation (PN_T2T / v5). Order matters. Researchers first map legacy gene IDs to the current PN_T2T version and then assign standardized gene symbols from the Grapedia catalogue according to the community nomenclature rules. Although PN40024 derives from nine generations of selfing, the genome still retains nine genomic hotspots of heterozygous sites linked to processes such as oxidation-reduction and protein phosphorylation. Reference gene IDs have changed across earlier releases, from VCost.v3 on 12X.v2 and v4 to PN_T2T (v5), so reconciling gene names and IDs against the current assembly before publication prevents broken cross-references. For sequenced genomes, a coordinated naming framework lets the international community build cleanly on published findings, and Grimplet et al. (2014) codified the naming and renaming logic in the decision tree below.
 
 ![Grapevine gene naming decision tree](../../figures/external/GFA_13_S01_grapevine_gene_naming_decision_tree_bmcgenomics2014_fig3.jpg)
 
 *Figure. Decision tree of the grapevine gene naming and renaming rules. From Grimplet et al. 2014, BMC Genomics, Fig. 3, [doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077), CC BY 4.0, unchanged.*
 
+Species-specific catalogues typically cover well-characterized loci first, leaving large sets of newly predicted proteins dependent on cross-species reference databases for naming and functional context. Manual curation cannot keep pace with genome sequencing output. A UniProtKB entry page consolidates functional descriptions, GO annotations, keywords, and a feature viewer so analysts can inspect functional claims alongside sequence features. For unreviewed entries lacking manual curation, UniProt applies ProtNLM (UniProt names), a Google protein-naming model that proposes names paired with an automatic evidence tag. Retaining those evidence tags in downstream tables separates model-inferred labels from manually reviewed records.
+
 ![UniProtKB entry page](../../figures/external/GFA_13_S02_uniprot_entry_page_nar2025_fig1.jpg)
 
 *Figure. A UniProtKB entry page with function text, GO annotations, keywords and the feature viewer. From The UniProt Consortium 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010), CC BY 4.0, unchanged.*
+
+Within the grapevine community, curated locus-to-symbol mappings are maintained in the Grapedia Grapevine Reference Gene Catalogue, first described as the Grape Gene Reference Catalogue (Navarro-Payá et al. 2022). Each entry pairs a *V. vinifera* gene ID with a curated gene symbol, functional notes, literature links, and a confidence level. The catalogue tracks reference genome updates continuously. As of version v3.1 (Nov 2025), entries are aligned to the T2T v5.1 annotation. As shown below, the catalogue connects published studies, transcriptome datasets, and genome annotations within a single shared reference frame so independent research groups can compare gene lists without symbol ambiguity.
 
 ![Grape Gene Reference Catalogue](../../figures/external/GFA_13_S02_grape_gene_reference_catalogue_context_fps2021_fig2.jpg)
 
 *Figure. How the Grape Gene Reference Catalogue relates to published studies, transcriptome data and genome annotations. From Navarro-Payá et al. 2022, Frontiers in Plant Science, Fig. 2, [doi:10.3389/fpls.2021.803977](https://doi.org/10.3389/fpls.2021.803977), CC BY 4.0, unchanged.*
 
+The table below summarizes all four community catalogues and naming sources covered in this chapter by role, scope, primary publication, corresponding-author laboratory, citation tier, and evaluation source. Selection depends on species scope and curation status. For grapevine datasets, anchor coordinates on the PN40024 reference annotation (PN_T2T / v5) and assign symbols through The grapevine gene nomenclature system and the Grapedia Grapevine Reference Gene Catalogue. For unreviewed cross-species proteins, rely on UniProt entries with ProtNLM names while keeping automatic evidence tags intact, and record the exact catalogue version or access date in the methods section.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

@@ -1,19 +1,20 @@
 # 第 5 章 基于直系同源的名称、GO 与 KEGG
 
-*本章收录[主页第 4 节](../../README.zh.md#section-4)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+结构预测完成后，接下来是功能注释。通过直系同源关系或序列相似性，研究者可以为编码基因批量分配名称、基因本体（GO）条目与 KEGG 通路信息。本章对应仓库中的[主页第 4 节](../../README.zh.md#section-4)，整理了这一环节的方法脉络与完整工具表，涵盖标准流程中的 F1 直系同源步骤、快速框架 F2、EnTAP 框架 F3、F4 可读名称步骤以及 F5 转录组注释路线。
 
-基于直系同源或序列相似性的基因名称、GO 与 KEGG 注释，亦涵盖完整注释框架（F1 直系同源步骤、快速框架 F2、EnTAP 框架 F3、F4 可读名称）。
+运行直系同源注释前，需先备妥本地数据库。核心输入为 eggNOG-mapper 数据库；若流程需要生成可读名称，再补充可选的 AHRD / PANNZER 输入，不同分析路线的具体前置文件详见[按场景列出的数据需求](../../README.zh.md#data-needs)。在结果解读上必须明确证据边界：机器自动分配的 GO 条目在本体规范中仍归类为电子注释证据（IEA），其可信度不同于经过实验证实的功能标注。
 
-**需要：** eggNOG-mapper 数据库（若需生成可读名称，再补充可选的 AHRD / PANNZER 输入）。机器自动分配的 GO 仍归为电子注释证据（IEA）。[按场景列出的数据需求](../../README.zh.md#data-needs)
+现有工具按功能角色可分为三组。直系同源转移与定位组内的软件彼此互补：eggNOG-mapper v2 是 F1 流程中 GO、KEGG 和 EC 注释的默认来源，同时输出基因名称与 COG 分类；OMAmer 采用免比对策略，用于快速定位蛋白所属家族并区分亚家族，也是 OMArk 底层调用的引擎；FANTASIA 依据嵌入相似度在全蛋白组范围转移 GO 条目，只用于没有同源命中的蛋白。可读名称组内的工具互为可替代方案，包括 AHRD、PANNZER2 与 Sma3s v2。F4 默认使用 AHRD 根据 BLAST 结果生成可读功能描述，PANNZER2 在提供自由文本描述的同时输出带评分的 GO 预测，Sma3s v2 则通过比对 UniProt 为蛋白组或转录组分配 GO、关键词与代谢通路。
 
-**分组：**
-- *可读名称*（可替代）：AHRD、PANNZER2、Sma3s v2。F4 默认用 AHRD；PANNZER2 同时输出带评分的 GO 预测。
-- *一体化套件*（可替代）：EnTAP、Trinotate、Blast2GO、FA-nf、GOMAP、TRAPID 2.0。均为 F1 的替代方案而非附加步骤：含 EnTAP（F3）和 Trinotate（F5）；GOMAP 面向植物；Blast2GO 为商业软件。
-- *直系同源转移与定位*（互补）：eggNOG-mapper v2、OMAmer、FANTASIA。eggNOG-mapper v2 是 F1 中 GO、KEGG 和 EC 的默认来源；OMAmer 用于快速定位家族；FANTASIA 只用于没有同源命中的蛋白。
+第三组一体化套件包含 EnTAP、Trinotate、Blast2GO、FA-nf、GOMAP 与 TRAPID 2.0，彼此同样互为可替代方案。这些套件直接替代 F1，不作为附加步骤。其中 EnTAP 对应 F3 框架，面向非模式真核生物的从头组装转录组整合了序列过滤、相似性搜索、污染标记、eggNOG 与 InterPro 分析；Trinotate 对应 F5 路线，将从头组装转录组预测肽段的 BLAST、Pfam、SignalP 和 GO 结果汇总至 SQLite 数据库。面向植物数据时，GOMAP 融合序列相似性、结构域与混合方法生成植物 GO 集，TRAPID 2.0 则基于 PLAZA 参考库提供网页端分类学与功能分析。FA-nf 通过 Nextflow 串联 BLAST、InterProScan、KEGG 与信号肽预测，Blast2GO 则是经典的基于 BLAST 的 GO 注释与可视化工具，现已并入商业软件 OmicsBox。
+
+大规模注释任务首先受限于运行效率。当待注释蛋白达到数万乃至数十万条规模时，常规全库两两比对容易造成算力瓶颈。eggNOG-mapper v2 依托预计算的直系同源分配体系，并针对海量基因组与宏基因组数据集完成了工程优化，大幅压缩了运行耗时，在速度上明显领先于多种传统注释工具，这也是 F1 将其设为默认引擎的实际考量。
 
 ![eggNOG-mapper v2 runtime](../../docs/figures/catalog/01_eggnogmapper_v2_runtime.jpg)
 
 *eggNOG-mapper v2 与其他功能注释工具的运行耗时对比（图 2）。 Cantalapiedra 等 2021，《Molecular Biology and Evolution》图 2，doi:10.1093/molbev/msab293，PMC8662613，CC BY。*
+
+速度之外，注释粒度也直接影响下游分析。InterProScan 主要依据保守结构域和家族特征标签赋予功能，所得 GO 条目常停留在较宽泛的通用层级；eggNOG-mapper 则把查询序列锚定至预计算的直系同源群，仅从直系同源成员中筛选并转移注释，从而过滤掉远缘旁系同源带来的噪声。两类策略在实际研究中常配合使用。下面两幅图依次展示了 eggNOG-mapper 与 InterProScan 的注释结果对比，以及单个基因实例上的 GO 逐级分配过程。
 
 ![eggNOG-mapper versus InterProScan](../../docs/figures/catalog/02_eggnogmapper_vs_interproscan.jpg)
 
@@ -23,22 +24,29 @@
 
 *eggNOG-mapper 在具体实例上的 GO 分配过程（图 4）。 Huerta-Cepas 等 2017，《Molecular Biology and Evolution》图 4，doi:10.1093/molbev/msx148，PMC5850834，CC BY。*
 
+该策略的依据来自基因的进化规律。物种形成事件将共同祖先的基因拆分到不同物种中，产生直系同源基因，它们通常保留保守的生化功能。基因复制事件则在同一谱系内制造旁系同源副本，冗余拷贝脱离原始选择约束后，更容易发生亚功能化或新功能化。异源同源基因起源各自独立，仅因趋同进化执行相近功能。将直系同源从旁系同源和异源同源中准确剥离出来，自动功能转移才能减少误标。
+
 ![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
 
 *图：直系同源、旁系同源和异源同源，由基因复制和物种形成事件区分。图片：[Ortholog paralog analog examples.svg](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+直系同源库的质量决定了注释上限。随着测序物种覆盖度不断扩大，同源群的聚类边界与功能一致性需要随版本更新持续重估。eggNOG 在从 v6 迭代至 v7 的过程中，通过统计功能同源组的 F-score 分布检验群内注释的精确度与召回率，为跨类群功能转移的稳定性提供了定量参照。
 
 ![eggNOG functional group F-scores](../../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
 
 *图：eggNOG v6 与 v7 中功能同源组的 F-score 分布。引自 Hernández-Plaza et al. 2026，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249)，CC BY 4.0，未作修改。*
 
+这一方法体系承接了两条发展脉络。尤金·库宁（Eugene Koonin）建立的直系同源基因簇（COG）率先将跨物种直系同源聚类制度化，为微生物与真核生物的基因功能归类确立了基础框架。随后，皮尔·博克（Peer Bork）团队开发了 eggNOG 与 STRING，把预计算直系同源体系拓展到更精细的进化层级与蛋白互作网络，推动自动功能注释成为常规基因组学流程。
+
 ![Eugene Koonin](../../figures/external/P_koonin_2013.jpg)
 
 *图：尤金·库宁（Eugene Koonin），直系同源基因簇（COG）的建立者。图片：[Eugene Koonin.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
 
-
 ![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
 
 *图：皮尔·博克（Peer Bork），eggNOG 和 STRING 的主要开发者。图片：[Peer Bork.jpg](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+下表汇总了本章涉及的 12 款核心工具。表中依次列出各软件在框架中的定位、适用场景、原始论文、通讯作者所属实验室、权威度档位与被引次数，以及摘自原始文献摘要或代码仓库的评价与维护记录，便于结合物种特征与计算资源完成选型。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

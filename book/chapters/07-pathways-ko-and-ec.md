@@ -1,29 +1,32 @@
 # Chapter 7. Pathways, KO and EC
 
-*This chapter reproduces [README section 6](../../README.md#section-6): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Single-gene functional labels do not by themselves capture metabolic organization. This chapter covers pathway, KO (KEGG Orthology), and EC annotation across F1+ Kofam, frame F6 MapMan, and related add-ons. It expands on the section notes and benchmark notes in [README section 6](../../README.md#section-6), keeping all links pointing back into the repository and compiling the full tool table with papers, labs, tiers, and evaluations at the end.
 
-Pathways, KO and EC (F1+ Kofam, frame F6 MapMan, and related add-ons).
+Reference inputs must be staged before annotation begins. Running Kofam / KO requires a hidden-Markov model set together with its score thresholds. Deploying MapMan (F6) depends on a Mercator4 result generated through either the web server or a local installation; criteria for choosing between them are documented in `docs/MERCATOR_WHEN.md`. KEGG redistribution rules remain `[待确认]` and are not assumed here. For a full breakdown of required files across workflows, see [Data needs by scenario](../../README.md#data-needs).
 
-**Needs:** for Kofam / KO, a hidden-Markov model set and its score thresholds; for MapMan (F6), a Mercator4 result (web or local — see `docs/MERCATOR_WHEN.md`). KEGG redistribution rules are `[待确认]` and are not assumed here. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *KO assignment* (alternatives): KofamKOALA / KofamScan, BlastKOALA / GhostKOALA, KAAS. KofamScan runs locally (F1+ optional); BlastKOALA and KAAS are web-based alternatives.
-- *Plant pathway frames and enzyme reference* (complementary): MapMan4 / Mercator4, Plant Reactome (2024), Plant Metabolic Network / E2P2, Pathway Tools, MetaCyc, KEGG (2025 NAR), BRENDA. Mercator4 (F6) for plant BINs; E2P2 predicts enzymes and Pathway Tools then builds a grape pathway database; BRENDA is the enzyme reference for checking EC calls.
-- *EC predictors* (alternatives): DeepEC, CLEAN, EZpred, ProteEC-CLA. CLEAN first for enzymes without KO; check the calls against BRENDA.
-- *Completeness and clusters* (complementary): KEGG Mapper, kegg-pathways-completeness, plantiSMASH 2.0. Assess pathway completeness from KO sets; use plantiSMASH for biosynthetic gene clusters.
+KO assignment tools are interchangeable alternatives that differ in search strategy and execution mode. KofamKOALA / KofamScan assigns KO numbers using adaptive-threshold profile HMMs, pairing fast execution with accuracy comparable to top-performing KO tools. Because KofamScan runs locally, it fits directly as an optional F1+ step inside batch pipelines. When browser submission is preferred, BlastKOALA / GhostKOALA and KAAS provide web-based alternatives: BlastKOALA and GhostKOALA rely on sequence similarity, whereas KAAS assigns KO numbers via bidirectional best hits and reconstructs pathway maps. Annotation counts and runtime differ substantially across these methods.
 
 ![DeepKOALA comparison](../../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
 
 *Figure. DeepKOALA compared with KofamScan, GhostKOALA and BlastKOALA in annotation counts and runtime. From Yu et al. 2026, Briefings in Bioinformatics, Fig. 4, [doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445), CC BY 4.0, unchanged.*
 
-![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+General KO catalogs rarely capture every plant-specific physiological process on their own. Plant pathway frames and enzyme references are therefore complementary resources. Under frame F6, MapMan4 / Mercator4 assigns genes to plant-specific functional BINs, giving finer resolution for plant biology. Plant Reactome (2024) offers curated reference pathways anchored in rice (*Oryza sativa*) and projects them through gene orthology across 129 additional species, spanning single-cell photoautotrophs, non-vascular plants, and higher plants. When a project requires a dedicated grape pathway database, Plant Metabolic Network / E2P2 and Pathway Tools work in sequence: E2P2 predicts enzymes first, and Pathway Tools then constructs the organism-specific pathway/genome database following the same PMN workflow behind PlantCyc.
 
-*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
-
+Three cross-species reference databases backstop these plant-focused frameworks. KEGG (2025 NAR) provides the current reference citation for KO and metabolic pathway mapping within the resource founded by Minoru Kanehisa. MetaCyc curates metabolic pathways and enzymes across life, enabling pathway comparisons beyond plants. BRENDA compiles comprehensive enzyme function and EC data and is the enzyme reference for checking predicted EC calls. Each database covers a distinct layer of biochemical evidence.
 
 ![Minoru Kanehisa](../../figures/external/P_minorukanehisa_pcbi2013.jpg)
 
 *Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
+Candidate enzymes frequently remain without a KO assignment after homology searches. For these proteins, dedicated EC predictors offer interchangeable alternatives, including DeepEC, DeepECtransformer, CLEAN, EZpred, and ProteEC-CLA. In practice, CLEAN is the first choice for enzymes without KO hits, with all predicted calls checked against BRENDA. CLEAN relies on contrastive learning to assign EC numbers with higher accuracy, reliability, and sensitivity than BLASTp. DeepEC and DeepECtransformer likewise predict EC numbers directly from protein sequences at high throughput, using a deep-learning framework and a Transformer architecture respectively. Newer models target divergent sequences: EZpred (*Advanced Science* 2026) draws on unlabeled sequence homologs and raises the F1-score by at least 34% over earlier models on test enzymes with < 30% sequence identity to training proteins, while ProteEC-CLA pairs contrastive learning with agent attention on ESM2 to improve feature extraction and make better use of unlabeled data.
+
+Once KO sets are in hand, downstream analysis shifts from single-gene labels to pathway completeness and genomic clustering. The tools in this group are complementary, combining KEGG Mapper, kegg-pathways-completeness, and plantiSMASH 2.0. KEGG Mapper projects KO lists onto KEGG pathways, BRITE hierarchies, and modules, while kegg-pathways-completeness computes module completeness directly from KO presence or absence. Plant biosynthetic gene clusters (BGCs) fall outside standard KO mapping and are detected with plantiSMASH 2.0. Version 2.0 adds substrate prediction for selected enzyme families, promoter TF site analysis, and a built-in database of ~30k BGCs across 430 genomes, producing visual summaries that include cluster overviews, coexpression heatmaps, and hive plots.
+
+![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
+The table below summarizes every tool and reference database covered in this chapter. Each row lists the tool's role, primary use case, original publication, corresponding laboratory, citation tier, and evaluation excerpt from the source paper or repository.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

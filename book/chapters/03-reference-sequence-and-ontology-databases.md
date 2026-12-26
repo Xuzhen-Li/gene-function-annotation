@@ -1,15 +1,10 @@
 # Chapter 3. Reference sequence and ontology databases
 
-*This chapter reproduces [README section 2](../../README.md#section-2): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Functional annotation depends on external reference libraries. Sequence search and gene naming cannot infer biological meaning from predicted protein sequences alone; they require local copies of the database files themselves, including UniProt, GO, eggNOG, and InterPro member data, paired with explicit version records. Which specific files a pipeline requires depends on the annotation goal, as detailed in [Data needs by scenario](../../README.md#data-needs). The material in this chapter corresponds to [README section 2](../../README.md#section-2) and links back into the repository, organizing the section notes, benchmark notes, and the full tool table covering each resource's primary paper, corresponding lab, citation tier, and evaluation notes into three complementary groups.
 
-Reference sequence and ontology databases that the search and naming steps need.
+The first complementary group covers sequence targets: UniProt 2025, UniRef, TAIR, Ensembl Plants, and Carbon Annotation Database (CADB). Each library balances annotation trust against taxonomic breadth. In stage F1, DIAMOND searches against Swiss-Prot for high-confidence homology matches, while UniRef (clustered into UniRef100/90/50) extends coverage across wider sequence diversity and uses a sequence length overlap threshold to improve non-redundancy and intra-cluster homogeneity. Curated gene names come from TAIR and Swiss-Prot, with TAIR providing manually curated Arabidopsis gene function and nomenclature widely used in plant genome annotation. Across Swiss-Prot and TrEMBL, UniProt 2025 reflects ongoing production changes that restrict UniProtKB to high-quality, non-redundant reference proteomes; when drafting a METHODS section, cite the current Nucleic Acids Research annual update paper. For plant comparative genomics and broader eukaryotic homology searches, Ensembl Plants supplies plant genomes alongside gene trees and projected annotation, whereas Carbon Annotation Database (CADB) compiles protein-coding loci and protein sequences predicted by Carbon-A across ~48k GenBank eukaryote assemblies.
 
-**Needs:** the database files themselves (UniProt, GO, eggNOG, InterPro member data, and so on), with versions. These are not computed from the proteins alone. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Sequence targets* (complementary): UniRef, UniProt 2025, TAIR, Ensembl Plants, Carbon Annotation Database (CADB). Swiss-Prot is the F1 DIAMOND target; UniRef for wider coverage; TAIR and Swiss-Prot for curated names.
-- *Signatures and families* (complementary): Pfam (2025), InterPro 2025, eggNOG 6. Pfam and InterPro power InterProScan; eggNOG 6 powers eggNOG-mapper.
-- *Ontologies, reactions and networks* (complementary): Gene Ontology knowledgebase (2026), Rhea, STRING (2025). Pin the GO release; use Rhea for exact reactions and STRING for network context.
+A second complementary group consists of protein signatures and family databases: Pfam (2025), InterPro 2025, and eggNOG 6. Full-length sequence alignment often misses distant homologs. Domain and signature libraries recover distant relationships by modeling conserved motifs and evolutionary families. Together, Pfam and InterPro power InterProScan. Pfam (2025) maintains a library of protein family hidden Markov models (HMMs) now hosted inside InterPro, with its 2025 update documenting AI-assisted family construction alongside earlier foundational releases such as Pfam 2021 (doi:10.1093/nar/gkaa913). InterPro 2025 (version 101.0) integrates member signature databases into a unified search platform and adds AI-curated Pfam families together with three-dimensional structure-based views. The two figures below track how InterPro's coverage of UniProtKB sequences and amino acid residues has grown over time and show an example of an AI-generated InterPro entry after curator review.
 
 ![InterPro coverage of UniProtKB](../../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
 
@@ -19,9 +14,15 @@ Reference sequence and ontology databases that the search and naming steps need.
 
 *Figure. An InterPro entry generated automatically from AI annotations and later reviewed by a curator. From Blum et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
 
+Within the same family-based group, eggNOG 6 provides the hierarchical orthology database that powers eggNOG-mapper. Organizing sequences into nested taxonomic levels helps separate orthologs from paralogs during functional transfer. Version 6.0 expands coverage to 12 535 reference species, broadens functional annotations, and adds new analytical capabilities. The figure below compares the F-score distributions of functional orthologous groups between eggNOG v6 and v7.
+
 ![eggNOG functional group F-scores](../../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
 
 *Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
+
+The third complementary group brings together ontologies, biochemical reactions, and interaction networks: Gene Ontology knowledgebase (2026), Rhea, and STRING (2025). Sequence and domain hits gain standardized meaning when mapped onto controlled vocabularies and pathway contexts. Because the Gene Ontology knowledgebase (2026) undergoes regular updates and revisions (its 2026 Nucleic Acids Research issue paper also carries a correction notice at doi 10.1093/nar/gkag678), pipelines should pin a specific GO release so enrichment results stay reproducible over time. When exact biochemical reactions are needed, Rhea supplies an expert-curated reaction database used by UniProt for enzyme annotation, mapping EC numbers directly to defined chemical reactions. For network context, STRING (2025) provides protein association networks across thousands of genomes, including Vitis, supporting network-based function inference and enrichment. Its latest update also improves clustered network annotations and distributes downloadable network embeddings for machine learning and cross-species transfer of protein information.
+
+Public reference databases stay reliable because dedicated research groups maintain them over decades. Three investigators closely associated with the infrastructure behind sequence search, family modeling, and association networks appear below: Alex Bateman leads Pfam and Rfam at EMBL-EBI, David Lipman co-authored BLAST and formerly directed NCBI, and Peer Bork leads the development of eggNOG and STRING.
 
 ![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
 
@@ -31,10 +32,11 @@ Reference sequence and ontology databases that the search and naming steps need.
 
 *Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
 
-
 ![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
 
 *Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+The table below summarizes all 11 reference sequence and ontology resources with their links, functional roles, primary papers, corresponding labs, citation tiers, and source evaluation notes. Six databases sit in the standard tier (UniProt 2025, UniRef, InterPro 2025, TAIR, STRING (2025), and Pfam (2025)), three sit in the established tier (Gene Ontology knowledgebase (2026), eggNOG 6, and Rhea), Carbon Annotation Database (CADB) represents a newer preprint resource benchmarked across 42 genomes, and Ensembl Plants has no single representative paper listed. When reporting methods, record the exact local database release alongside the appropriate annual update citation, and consult the primary publication or website directly for entries where no abstract or repository excerpt is listed.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

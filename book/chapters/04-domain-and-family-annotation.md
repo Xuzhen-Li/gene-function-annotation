@@ -1,38 +1,44 @@
 # Chapter 4. Domain and family annotation
 
-*This chapter reproduces [README section 3](../../README.md#section-3): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Domain and family annotation in the frame F1 domain step (InterProScan and related data).
-
-**Needs:** a working InterProScan install and its data; this step is slow and is part of default frame F1, but F-L1 does not require finishing IPS the same day. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *HMM signatures* (complementary): InterProScan 6, SMART (2021 update), CDD / CD-Search (2023). InterProScan is the F1 default; use SMART and CDD for signalling and domain-architecture checks.
-- *Family-tree placement* (in order): PANTHER, TreeGrafter. TreeGrafter places proteins onto PANTHER trees for phylogenetic GO assignment.
+Proteins are often modular assemblies of independently folding domains. Even after full-length sequences diverge past the limits of pairwise alignment or undergo domain shuffling, catalytic cores and binding motifs frequently retain recognizable sequence conservation. In the frame F1 domain step, domain and family annotation relies on InterProScan and its accompanying databases to turn those local sequence signatures into standardized family memberships and functional terms. This chapter corresponds to [README section 3](../../README.md#section-3), pairing methodological context and benchmark notes with the full tool table covering each resource's primary paper, laboratory, citation tier, and evaluation source. On human PIK3CA, InterPro aligns predictions from multiple member databases along the same polypeptide coordinates, making domain boundaries and overlaps directly comparable.
 
 ![InterPro PIK3CA domains](../../docs/figures/catalog/04_interpro_pik3ca_domains.jpg)
 
 *InterPro domain annotation of PIK3CA (Fig. 4). Blum, Andreeva, Florentino et al. 2025, Nucleic Acids Res., Fig. 4, doi:10.1093/nar/gkae1082, PMC11701551, CC BY.*
 
+Running this step locally demands substantial compute and disk preparation. A working InterProScan install paired with its full local signature databases is required up front, and workflow-specific storage requirements are summarized in [Data needs by scenario](../../README.md#data-needs). Scanning an entire proteome against tens of thousands of signature models is slow. For that reason, although the step belongs to default frame F1, F-L1 does not require finishing IPS on the same day. Software versioning also warrants careful attention: InterProScan 6 has shipped as a Nextflow workflow across 2025 and 2026 releases, whereas standard citations still reference the 2014 InterProScan 5 publication, and this repository's F1 runner targets v5, so v6 output columns should be verified before switching. Runtime measurements on a human proteome from Blum et al. (2025) illustrate the wall-clock cost of full-database scanning at proteome scale.
+
 ![InterProScan human runtime](../../docs/figures/catalog/05_interproscan_human_runtime.jpg)
 
 *InterProScan runtime on a human proteome (Fig. 6). Blum, Andreeva, Florentino et al. 2025, Nucleic Acids Res., Fig. 6, doi:10.1093/nar/gkae1082, PMC11701551, CC BY.*
+
+Selective pressure varies sharply across positions within a protein family. Standard pairwise alignment applies a uniform substitution matrix and fixed gap penalties along the entire sequence, losing sensitivity once sequence identity drops into the twilight zone. A profile hidden Markov model (profile HMM) addresses this limitation by encoding each domain column as a probabilistic network of match, insert, and delete states. At strictly conserved catalytic or structural sites, the model assigns narrow amino acid emission distributions and steep insertion or deletion penalties; across variable surface loops, transition probabilities into insert and delete states remain permissive. That position-specific statistical architecture recovers remote homologs that pairwise searches miss.
 
 ![Profile hidden Markov model](../../figures/external/SCH_GFA_04_profile_hmm.png)
 
 *Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
 
+Every profile HMM draws its parameters from a curated multiple sequence alignment. Curators assemble representative homologs from a family, align conserved residues into shared columns, and estimate per-site amino acid frequencies alongside empirical insertion and deletion rates. An alignment of mammalian histones makes this positional contrast concrete: residues governing nucleosome assembly and post-translational modification remain invariant across species, while flanking positions tolerate substitutions. Seed alignment quality directly sets model boundaries. Differences in taxonomic sampling and curation rules across seed alignments explain why separate databases occasionally assign distinct coordinates to the same structural region.
+
 ![Multiple sequence alignment](../../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
 
 *Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
+
+No single signature library covers every domain boundary with equal precision. Within the complementary HMM signatures cluster, InterProScan 6, SMART (2021 update), and CDD / CD-Search (2023) divide the workload. InterProScan is the F1 default, executing member databases such as Pfam, PANTHER, SMART, CDD, and Gene3D in one pass and transferring functional annotations through InterPro2GO. Targeted checks against specialized member resources still pay off when domain boundaries or pathway context matter: SMART (2021 update) focuses on signalling and extracellular domains, while CDD / CD-Search (2023) pairs NCBI conserved-domain models with SPARCLE domain architectures. Boundary discrepancies between libraries carry real interpretive consequences. On human PIK3CA, the N345K missense variant sits outside the Pfam C2 domain coordinates yet falls inside the representative CDD C2 domain, showing why cross-checking multiple tracks prevents boundary blind spots.
 
 ![Variant on domain tracks](../../figures/external/interpro2025_fig5_variant_domain_tracks.jpg)
 
 *Figure. The N345K variant on the domain tracks of human PIK3CA; it lies outside the Pfam C2 domain but inside the representative CDD C2 domain. From Blum et al. 2025, Nucleic Acids Research, Fig. 5, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
 
+Shared domain architecture does not guarantee identical molecular function. After gene duplication, paralogs inside large superfamilies often preserve the same domain layout while diverging in substrate specificity or biological role. To resolve subfamily function, the family-tree placement cluster chains PANTHER and TreeGrafter in order. PANTHER organizes phylogenetic protein families and subfamilies on reference trees with tree-inferred GO annotations, and InterProScan already reports PANTHER hits during default runs. As an optional follow-up step, TreeGrafter grafts query proteins directly onto PANTHER reference trees and propagates GO terms from the nearest annotated ancestor, achieving sharper subfamily assignment and more specific phylogenetic GO annotation than subfamily HMM scoring alone.
+
+Fast-evolving lineages and remote structural homologs still leave proteins without significant HMM or tree hits. Neural sequence models close part of that gap. By learning latent sequence patterns directly from unaligned amino acid strings, deep networks extend functional coverage beyond alignment-dependent profiles. Within InterPro, deep-learning-derived Pfam-N raises annotation coverage across key species and model organisms relative to standard Pfam models. Outside the InterProScan bundle, ProteInfer applies deep convolutional neural networks directly to unaligned sequences to predict Pfam families, Enzyme Commission (EC) numbers, and GO terms, offering a fast check for proteins that return no HMM hits.
+
 ![Pfam and Pfam-N coverage](../../figures/external/interpro2025_fig7_pfam_pfamn_coverage.jpg)
 
 *Figure. Annotation coverage of Pfam and Pfam-N across key species and model organisms. From Blum et al. 2025, Nucleic Acids Research, Fig. 7, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+Modern domain annotation rests on three converging curation traditions. On the sequence-model side, Alex Bateman leads Pfam and Rfam at EMBL-EBI, sustaining the curated seed-alignment and profile-HMM framework behind routine family classification. On the structural side, Janet Thornton helped establish protein structure analysis and the CATH fold classification, linking three-dimensional fold architecture to sequence-based domain repositories. On the signalling and systems side, Peer Bork led SMART alongside eggNOG and STRING, connecting modular domain analysis with orthologous groups and protein interaction networks.
 
 ![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
 
@@ -42,10 +48,11 @@ Domain and family annotation in the frame F1 domain step (InterProScan and relat
 
 *Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
 
-
 ![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
 
 *Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+The table below compiles all six tools and databases covered in this chapter. Each row summarizes the tool's role in frame F1, intended use, primary publication, corresponding laboratory, citation tier, and evaluation source for quick reference when building or auditing a domain-annotation workflow.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

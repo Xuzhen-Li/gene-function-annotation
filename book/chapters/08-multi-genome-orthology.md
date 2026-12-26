@@ -1,48 +1,54 @@
 # Chapter 8. Multi-genome orthology
 
-*This chapter reproduces [README section 7](../../README.md#section-7): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Orthogroups across genomes. Frame F7 annotates orthogroup representatives, not every gene.
-
-**Needs:** protein FASTA from each genome in the panel. Frame F7 annotates orthogroup representatives, not every gene. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Orthogroup inference* (alternatives): OrthoFinder 3, SonicParanoid2, Broccoli, Proteinortho6, FastOMA. OrthoFinder 3 is the F7 default; use FastOMA or SonicParanoid2 for very large panels.
-- *Reference catalogues* (complementary): PLAZA 5.0, OrthoDB v12, OMA browser 2024, PhylomeDB V5, OrthoVenn3. Cross-check orthogroups against plant and tree-based references.
-- *Family evolution* (in order): OrthoFinder 3 or SonicParanoid2 or Broccoli or Proteinortho6 or FastOMA, CAFE 5. Fix orthogroups first, then estimate expansion and contraction with CAFE 5.
+Comparative studies across multiple genomes normally begin by grouping genes into cross-species orthogroups. This chapter draws together the tool descriptions, provenance records, and benchmark guidance covered in [README section 7](../../README.md#section-7). Before launching an analysis, assemble a protein FASTA file for every genome in the panel, following the upstream formatting conventions summarized under [Data needs by scenario](../../README.md#data-needs). In Frame F7, functional annotation targets a single representative sequence per orthogroup instead of running on every individual gene across all assemblies. That choice cuts redundant compute sharply. Under the F7 default workflow, OrthoFinder 3 takes a set of proteomes and produces orthogroups, rooted gene trees, a species tree, and inferred gene duplication events within a single run.
 
 ![OrthoFinder Chordata](../../docs/figures/catalog/06_orthofinder_chordata_summary.jpg)
 
 *OrthoFinder summary for a Chordata example (Fig. 3). Emms and Kelly 2019, Genome Biol., Fig. 3, doi:10.1186/s13059-019-1832-y, PMC6857279, CC BY.*
 
+Interpreting these outputs requires keeping three distinct evolutionary categories apart. Orthologs trace back to a speciation event, so they sit in different lineages descended from a common ancestor and tend to conserve ancestral biochemical roles. Paralogs arise from gene duplication within a lineage, after which duplicate copies may diverge into new functions, partition ancestral functions, or become lost; in multi-species comparisons, paralogs often complicate the assignment of one-to-one counterparts. Analogs share no common ancestral sequence at all, acquiring similar structures or functions through convergent evolution. Sequence similarity alone cannot separate these categories. Accurate classification depends on placing duplication and speciation events onto an explicit phylogenetic tree.
+
 ![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
 
 *Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+Several alternative pipelines can infer orthogroups, and each reflects a different balance between phylogenetic modeling and graph-based speed. Early comparative studies relied heavily on OrthoMCL, which applies Markov clustering to sequence similarity graphs; it remains widely cited, although new projects have largely moved to OrthoFinder. Frame F7 defaults to OrthoFinder 3, whose v3.x releases adopt FAMSA multiple sequence alignment to improve both accuracy and scalability across larger datasets. Alternative tools in this group include Broccoli, which combines phylogenetic trees with network label propagation; Proteinortho6, a graph-based detector built for large datasets; SonicParanoid2, which brings machine learning and protein language models into fast orthology inference; and FastOMA, which achieves linear scaling through OMAmer placement. Teams wishing to run the OMA algorithm locally on their own genomes and transcriptomes, optionally combined with public OMA genomes, can also use OMA standalone. Group boundaries differ markedly across methods. On benchmark suites such as OrthoBench, phylogenetic and graph-based approaches strike distinct balances between precision and recall.
 
 ![OrthoBench comparison](../../figures/external/orthofinder2026_fig2_orthobench.webp)
 
 *Figure. Orthogroup inference tools compared on OrthoBench across seven metrics, with an overall rank score. From Emms et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
 
+Beyond clustering accuracy, computational cost often dictates which pipeline is practical on a real project. Conventional all-versus-all sequence comparisons grow quadratically with the number of input proteomes, pushing runtime and peak memory rapidly toward cluster limits once panels expand into hundreds or a thousand genomes. Scaling bottlenecks appear quickly as taxon sampling grows. For very large panels, Frame F7 therefore switches from the default to FastOMA or SonicParanoid2. FastOMA relies on OMAmer placement for linear scaling, allowing thousands of eukaryotic genomes to be processed within a day, while SonicParanoid2 uses machine learning and language models to avoid slow all-versus-all alignments and handle proteins with complex domain architectures.
+
 ![Orthology tool runtime and memory](../../figures/external/orthofinder2026_fig4_runtime_memory.webp)
 
 *Figure. Runtime and peak memory of orthology inference tools as the number of input proteomes grows from 2 to 1,024. From Emms et al. 2026, Nature Methods, Fig. 4, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+Sequence similarity and single-gene trees still leave ambiguities in plant lineages shaped by repeated whole-genome duplications. Following polyploidization, differential gene fractionation and local tandem amplification frequently leave multiple paralogous copies separated by minimal sequence divergence. Positional context helps resolve those ties. Combining orthogroup clustering with chromosomal gene order lets researchers separate syntenic orthologs that occupy conserved ancestral loci from transposed copies, while directly measuring how often a reference gene model lacks a syntenic ortholog in related genomes. The riparian synteny map produced by GENESPACE across eight grass genomes shows how combining orthology with genomic collinearity sharpens cross-species comparisons.
 
 ![GENESPACE synteny map](../../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
 
 *Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
 
+Local de novo orthogroups benefit from external validation against complementary reference catalogues. In plant comparative genomics, PLAZA 5.0 integrates gene families, orthology assignments, and GO or InterPro functional projections. For broader taxonomic cross-checks, OrthoDB v12 maintains hierarchical orthologs paired with functional descriptors, while OMA browser 2024 provides an updated orthology knowledgebase spanning genomes and gene families. PhylomeDB V5 supplies genome-wide catalogues of gene trees and tree-based orthology predictions, offering an independent check on clusters built from similarity graphs. When a quick browser-based analysis is preferred, OrthoVenn3 clusters and compares orthologous groups across multiple genomes with Venn diagrams, phylogenetic views, collinearity checks, and expansion or contraction summaries. External cross-checking exposes over-clustering and split families early. The practice of organizing homologous genes into curated evolutionary groups began with Eugene Koonin, whose Clusters of Orthologous Groups (COG) established the earliest classification framework for comparative functional annotation.
+
 ![Eugene Koonin](../../figures/external/P_koonin_2013.jpg)
 
 *Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
+
+Every orthology pipeline, whether rooted in similarity graphs or explicit gene trees, rests on dependable sequence alignment. Multiple sequence alignments govern the stability of inferred gene tree topologies and set the sensitivity ceiling for recovering distant homologs across divergent taxa. Alignment accuracy constrains every downstream step. Des Higgins created the Clustal family of multiple sequence alignment programs, whose progressive alignment strategy turned large-scale protein comparisons into a routine part of evolutionary genomics.
 
 ![Des Higgins](../../figures/external/P_deshiggins_ismb2015.jpg)
 
 *Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
 
+As orthology methods multiplied, standardized benchmarking became equally necessary alongside faster clustering code. Because the true evolutionary history of natural gene families is rarely known directly, and downstream tasks place very different weights on precision versus recall, ad hoc comparisons on a single dataset rarely generalize. Shared community benchmarks provide the missing yardstick. Christophe Dessimoz has contributed extensively to orthology inference and the OMA orthology database while helping build the Quest for Orthologs community, which maintains open evaluation standards across competing tools.
 
 ![Christophe Dessimoz](../../figures/external/P_christophedessimoz_ismbeccb2019.jpg)
 
 *Figure. Christophe Dessimoz, who works on orthology inference and the OMA orthology database and contributes to the Quest for Orthologs community. Image: “Christophe Dessimoz ISMBECCB19-108 (48722254541).jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Christophe_Dessimoz_ISMBECCB19-108_(48722254541).jpg).*
+
+Once orthogroups are fixed, the workflow moves sequentially into gene family evolution. In practice, users first infer orthogroup counts with OrthoFinder 3, SonicParanoid2, Broccoli, Proteinortho6, or FastOMA, and then pass the resulting family-size table and a species tree to downstream models that estimate branch-specific expansion and contraction. The two steps depend strictly on one another. CAFE 5 is the standard choice for this stage, adding improved multithreading, explicit modeling of among-family rate variation via gamma-distributed rate categories, and command-line flags that eliminate auxiliary wrapper scripts. Two complementary options cover related statistical formulations: Count models gene family gain, loss, and size evolution along a tree by parsimony or likelihood, and BadiRate estimates gene family birth, death, and innovation rates per branch under a likelihood framework. The table below gathers all 16 orthology inference tools, reference catalogues, family evolution packages, and benchmark resources discussed in this chapter, together with their assigned roles, original papers, corresponding laboratories, citation tiers, and source notes.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -63,4 +69,4 @@ Orthogroups across genomes. Frame F7 annotates orthogroup representatives, not e
 | [Count](https://www.iro.umontreal.ca/~csuros/gene_content/count.html) | alternative | Gene family gain/loss and size evolution on a tree by parsimony or likelihood. | [Bioinformatics 2010](https://doi.org/10.1093/bioinformatics/btq315) | Miklós Csűös (Université de Montréal) | standard · 506 | no abstract or repo text available; see paper |
 | [BadiRate](https://github.com/fgvieira/badirate) | alternative | Likelihood estimates of gene family birth, death and innovation rates per branch. | [Bioinformatics 2011](https://doi.org/10.1093/bioinformatics/btr623) | Julio Rozas (Institut de Recerca de la Biodiversitat de la Universitat de Barcelona) | established · 133 | Authors: “We have assessed the accuracy of BadiRate by computer simulations, and have also illustrated its functionality by analyzing a representative empirical dataset.”; GitHub last push 2020-08 |
 
-> Benchmark note: The Quest for Orthologs benchmark service compares orthology methods on 20 benchmarks with different precision-recall trade-offs; pick the method that does best on the benchmark closest to your use (doi:10.1038/nmeth.3830).
+Selecting a pipeline among these options should track the downstream biological question instead of a single summary score. The Quest for Orthologs benchmark service evaluates orthology inference methods across 20 benchmarks that expose distinct trade-offs between precision and recall (doi:10.1038/nmeth.3830). No single algorithm leads across every test. Projects building species trees from high-confidence single-copy orthologs should favor methods that score cleanly on precision-oriented benchmarks, whereas whole-proteome functional transfer or gene family inventories call for balancing recall with panel size and choosing the tool that performs strongest on the benchmark closest to the intended use.

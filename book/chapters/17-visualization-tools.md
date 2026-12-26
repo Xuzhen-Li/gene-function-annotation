@@ -46,6 +46,14 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [MapMan (viewer)](https://mapman.gabipd.org/) | alternative | Paints plant omics data onto MapMan pathway diagrams; pairs with Mercator4 bins. | [The Plant Journal 2004](https://doi.org/10.1111/j.1365-313X.2004.02016.x) | Mark Stitt (Max Planck Society) | standard · 3804 | no abstract or repo text available; see paper |
 | [KEGG Mapper](https://www.kegg.jp/kegg/mapper/) | alternative | Maps KO lists onto KEGG pathways, BRITE and modules. (see section 6) | [Protein Science 2019](https://doi.org/10.1002/pro.3711) | Minoru I. Kanehisa (Kyoto University Institute for Chemical Research) | standard · 1339 | Paper: “Here we report a new version of KEGG Mapper, a suite of KEGG mapping tools available at the KEGG website (https://www.kegg.jp/ or https://www.genome.jp/kegg/), together with the KOALA family tools for automatic assignment of KO (KEGG Orthology) identifiers …” |
 
+![Minoru Kanehisa](../../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
+![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
 <a id="viz-4"></a>
 ## Networks
 

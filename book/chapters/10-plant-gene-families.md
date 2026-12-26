@@ -25,6 +25,10 @@ Plant gene-family classifiers (frame F8 NLR, frame F9 TF/kinase).
 *Figure. Plant NLR subgroups by domain composition, showing LRR, NB-ARC, CC and TIR domains. From Hao et al. 2023, Plants, Fig. 1, [doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794), CC BY 4.0, unchanged.*
 
 
+![Plant transcription factor family distribution](../../figures/external/GFA_10_S05_megaplanttf2026_fig1_tf_family_distribution.jpg)
+
+*Figure. Distribution of plant transcription factor families from PlantTFDB v4.0 on linear and log scales, with the construction of binary datasets for TF family classification and k-mer frequency encoding of protein sequences. From Akotenou et al. 2026, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btaf678](https://doi.org/10.1093/bioinformatics/btaf678), CC BY 4.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [iTAK](https://github.com/kentnf/iTAK) | alternative | Plant transcription factor and protein kinase identification and classification. | [Molecular Plant 2016](https://doi.org/10.1016/j.molp.2016.09.014) | Zhangjun Fei (Robert W. Holley Center for Agriculture & Health) | standard · 1466 | GitHub last push 2026-04 |

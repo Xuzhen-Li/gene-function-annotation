@@ -40,6 +40,10 @@ Orthogroups across genomes. Frame F7 annotates orthogroup representatives, not e
 *Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
 
 
+![Christophe Dessimoz](../../figures/external/P_christophedessimoz_ismbeccb2019.jpg)
+
+*Figure. Christophe Dessimoz, who works on orthology inference and the OMA orthology database and contributes to the Quest for Orthologs community. Image: “Christophe Dessimoz ISMBECCB19-108 (48722254541).jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Christophe_Dessimoz_ISMBECCB19-108_(48722254541).jpg).*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [Broccoli](https://github.com/rderelle/Broccoli) | alternative | Orthology via phylogeny and network label propagation. | [Molecular Biology and Evolution 2020](https://doi.org/10.1093/molbev/msaa159) | Romain Derelle (University of Birmingham) | established · 113 | Authors: “In this article, we introduce Broccoli, a user-friendly pipeline designed to infer, with high precision, orthologous groups, and pairs of proteins using a phylogeny-based approach.”; GitHub last push 2026-10 |

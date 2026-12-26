@@ -19,6 +19,10 @@ Machine-learning GO prediction. Optional add-ons after frame F1, not a replaceme
 *Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
 
 
+![CAFA3 Fmax across GO ontologies](../../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
+
+*Figure. CAFA3 benchmark: Fmax of the top-performing methods in the three GO ontologies (molecular function, biological process and cellular component), with bootstrap 95% confidence intervals, and the corresponding precision-recall curves; Naive and BLAST baselines are shown for comparison. From Zhou et al. 2019, Genome Biology, Fig. 3, [doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8), CC BY 4.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [DeepGOPlus](https://github.com/bio-ontology-research-group/deepgoplus) | alternative | CNN + DIAMOND GO prediction from sequence. | [Bioinformatics 2019](https://doi.org/10.1093/bioinformatics/btz595) | Robert Hoehndorf (King Abdullah University of Science and Technology) | standard · 562 | Authors: “DeepGOPlus can annotate around 40 protein sequences per second on common hardware, thereby making fast and accurate function predictions available for a wide range of proteins.”; GitHub last push 2026-10 |

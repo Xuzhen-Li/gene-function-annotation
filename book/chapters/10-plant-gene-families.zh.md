@@ -25,6 +25,10 @@
 *图：植物 NLR 按结构域组成划分的亚组，显示 LRR、NB-ARC、CC 和 TIR 结构域。引自 Hao et al. 2023，《Plants》，图 1，[doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794)，CC BY 4.0，未作修改。*
 
 
+![Plant transcription factor family distribution](../../figures/external/GFA_10_S05_megaplanttf2026_fig1_tf_family_distribution.jpg)
+
+*图：PlantTFDB v4.0 中植物转录因子家族的分布（线性尺度和对数尺度），以及用于转录因子家族分类的二分类数据集构建和蛋白序列 k-mer 频率编码。引自 Akotenou et al. 2026，《Bioinformatics》，图 1，[doi:10.1093/bioinformatics/btaf678](https://doi.org/10.1093/bioinformatics/btaf678)，CC BY 4.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [iTAK](https://github.com/kentnf/iTAK) | 备选 | 植物转录因子与蛋白激酶识别及分类工具。 | [Molecular Plant 2016](https://doi.org/10.1016/j.molp.2016.09.014) | Zhangjun Fei (Robert W. Holley Center for Agriculture & Health) | 标准 · 1466 次 | GitHub 最后提交 2026-04 |

@@ -2,6 +2,10 @@
 
 单基因注释难以直接反映代谢网络全貌。本章讨论代谢通路、KO（KEGG Orthology）与 EC 编号注释，对应仓库[主页第 6 节](../../README.zh.md#section-6)的说明与评测要点，重点覆盖 F1+ Kofam、框架 F6 MapMan 及相关附加项。文中链接均指回仓库，文末完整工具表汇总了各工具的原始论文、实验室、权威度与评价出处。
 
+![Hierarchical mapping from orthologous genes to KO, EC and metabolic reaction](../../figures/external/GFA_07_S03_ortholog_ko_ec_reaction_mapping.png)
+
+*图：跨物种直系同源基因、KEGG 直系同源编号（KO）、酶学委员会（EC）四级编号与代谢通路反应节点之间的层级映射示意。不同物种的乙醇脱氢酶基因归入同一 KO（K00001），对应四级 EC 编号（EC 1.1.1.1）并锚定到具体生化反应步骤。示意图，为本仓库绘制。*
+
 启动注释前需先备齐参考数据。运行 Kofam / KO 注释时，需要预先准备 HMM 模型库及对应的打分阈值。部署 MapMan（F6）则依赖 Mercator4 结果，网页版与本地版的取舍见 `docs/MERCATOR_WHEN.md`。KEGG 的再分发规定目前标为 `[待确认]`，此处不作预设。各分析场景对应的完整输入清单见[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
 面向 KO 分配的工具属于可替代方案，主要差别在于检索策略与运行环境。KofamKOALA / KofamScan 采用自适应阈值 profile HMM 分配 KO 编号，兼顾速度与精度；其中 KofamScan 支持本地运行，可作为 F1+ 阶段的可选步骤接入常规流程。BlastKOALA / GhostKOALA 与 KAAS 则属于网页端替代方案，前者基于序列相似性分配 KO 编号，后者通过双向最佳命中策略分配 KO 编号并重建通路图。不同工具在产出与耗时上各有取舍。
@@ -11,6 +15,10 @@
 *图：DeepKOALA 与 KofamScan、GhostKOALA、BlastKOALA 在注释数量和运行时间上的比较。引自 Yu et al. 2026，《Briefings in Bioinformatics》，图 4，[doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445)，CC BY 4.0，未作修改。*
 
 通用 KO 体系难以涵盖植物特有代谢。植物通路框架与酶参考资源之间呈互补关系，通常需结合使用。针对植物功能分类，框架 F6 采用 MapMan4 / Mercator4 体系，由 Mercator4 为基因分配植物专用 BIN 编号。若需对照人工审定的植物参考网络，Plant Reactome (2024) 以水稻（*Oryza sativa*）为基准，并基于基因直系同源关系将通路投射至其余 129 个物种，涵盖单细胞光合自养生物、非维管植物与高等植物。当项目需要自建葡萄通路数据库时，可沿用 Plant Metabolic Network / E2P2 与 Pathway Tools 的串联方案，先通过 E2P2 预测酶功能，再由 Pathway Tools 构建物种专属的通路/基因组数据库，PlantCyc 本身即按此流程建成。
+
+![Plant MapMan and Mercator4 bin hierarchy versus KO and EC catalogs](../../figures/external/GFA_07_S05_mapman_mercator4_bins_vs_ko_ec.png)
+
+*图：植物专属 MapMan / Mercator4 功能 bin 树状分类体系与通用 KO / EC 体系的对照。MapMan 为光合作用、植物激素信号和细胞壁组装等植物生理模块提供细粒度层级划分，实际分析中常与跨界通用的 KO / EC 体系互补使用。示意图，为本仓库绘制。*
 
 在植物专用体系之外，跨物种参考数据库为通路映射与酶学核验提供底层依据。KEGG (2025 NAR) 是当前执行 KO 与代谢通路映射时的标准引用文献，其体系由金久实建立并持续维护。MetaCyc 汇总了跨物种的人工审定代谢通路与酶信息，便于在不同类群之间比对反应路径。BRENDA 则聚焦酶功能与 EC 编号的综合整理，核对预测所得的 EC 结果时通常以 BRENDA 为酶参考。三类数据库侧重不同，互为补充。
 

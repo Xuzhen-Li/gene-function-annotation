@@ -6,6 +6,10 @@
 
 利用结构的预测器以 DeepFRI 与 DPFunc 为代表，同样属于可替代方案。蛋白三维折叠往往比一级序列更保守。对于序列分化较大的蛋白家族，仅靠序列比对难以检出远缘信号，结合空间结构特征往往更有优势。这类工具依赖第 13 节生成的预测三维结构，其中 DeepFRI 采用图卷积网络联合建模三维结构与序列，其规模化流程 metagenomic-DeepFRI 已扩展至大规模蛋白集，DPFunc 则以结构域信息引导三维结构特征学习。下文三组基准图分别呈现了代表性方法的指标对比、GO 有向无环图上的逐条目预测差异以及社区盲测格局。
 
+![Machine learning pipeline for Gene Ontology prediction](../../figures/external/GFA_06_S03_ml_go_prediction_pipeline.png)
+
+*图：基于机器学习与深度学习的 GO 功能预测流程。输入蛋白序列经蛋白语言模型嵌入（PLM）、三维结构与结构域以及互作共表达网络提取多模态特征后，由多标签分类器输出原始概率，再经 GO DAG 真路径一致性校正满足 P(parent) >= P(child) 得到最终预测。示意图，为本仓库绘制。*
+
 ![NetGO 3.0 benchmark](../../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
 
 *图：NetGO 3.0 与基线方法在三个 GO 分支上的 Fmax 和 Smin。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 1，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*

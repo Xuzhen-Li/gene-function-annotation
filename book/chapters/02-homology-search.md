@@ -8,6 +8,10 @@ Homology search engines fall into three methodological clusters: fast pairwise s
 
 *Figure. Speed-up over BLASTP against alignment sensitivity for DIAMOND, MMseqs2 and other search modes (a), and coverage of protein families against errors per query (b). Reproduced without changes from Buchfink B, Reuter K and Drost H-G (2021), Sensitive protein alignments at tree-of-life scale using DIAMOND, Nature Methods 18:366-368, Fig. 1, doi:10.1038/s41592-021-01101-x, PMC8026399, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).*
 
+![Homology search and ortholog assignment beyond E-value alone](../../figures/external/GFA_02_S07_homology_search_ortholog_coverage_rbh.png)
+
+*Figure: Homology search criteria for distinguishing true full-length orthologs from local domain hits. True orthologs show high query and subject coverage with reciprocal best hit (RBH) support, whereas relying on E-value or local identity alone can misassign a multi-domain paralog sharing only one conserved domain. Schematic drawn for this book.*
+
 Pairwise sequence comparison loses statistical power as evolutionary divergence increases. Once sequence identity drops into low-similarity ranges, local alignment scores between individual sequences become difficult to separate from background noise. Aligning known members of a protein family into a multiple sequence alignment exposes uneven evolutionary constraints along the sequence: positions maintaining structural folding or functional interfaces remain tightly conserved, whereas peripheral regions tolerate frequent substitutions and insertions. Encoding those position-specific conservation patterns into a probabilistic model allows profile-based searches to recover distant homologs that escape pairwise scoring.
 
 ![Multiple sequence alignment](../../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)

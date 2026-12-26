@@ -12,6 +12,10 @@
 
 *图：JASPAR CORE 转录因子结合谱从 2004 年到 2026 年版本的增长，按类群分色。引自 Ovek Baydar et al. 2026，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209)，CC BY 4.0，未作修改。*
 
+![Plant transcription factor architecture and TF versus TR distinction](../../figures/external/GFA_10_S04_plant_tf_architecture_tf_vs_tr.png)
+
+*图：植物转录因子（TF）典型模块化结构、作用机制及与转录调控因子（TR）的区分。TF 通过序列特异性 DNA 结合域（DBD）结合启动子顺式作用元件并招募转录机器；不含 DBD 的 TR 通过蛋白互作或染色质重塑发挥调控作用，注释时需结合多结构域规则避免混淆。示意图，为本仓库绘制。*
+
 植物核苷酸结合富亮氨酸重复序列受体（NLR）介导胞内免疫识别，按 LRR、NB-ARC、CC 与 TIR 等结构域的组合可划分为多个亚组。蛋白组层面的识别工具互为替代。在 NLRtracker + RefPlantNLR、Resistify、NLRexpress 与 RGAugury 之中，框架 F8 建议将 NLRtracker 与 Resistify 对比使用：NLRtracker 依托经实验验证的参考集 RefPlantNLR，读取 InterProScan 输出的结构域结果并提取分类；Resistify 则直接从蛋白序列出发，借助 NLRexpress 基于机器学习预测的 CC、TIR、NB-ARC 与 LRR 基序完成快速分型，二者对照可减少边界序列的误判。若课题涉及 NBS、RLK 与 RLP 等广义抗病基因类似物，可选用 RGAugury；在运行 NLR-Annotator 或 NLRtracker 之前，也可先用基于 MEME 基序的 NLR-Parser 做快速初筛。抗病基因注释的参考数据库以 PRGdb 4.0 为主，该库配套提供自动预测流程 DRAGO3。
 
 仅靠蛋白组注释容易低估真实拷贝数。由于植物 NLR 基因常在染色体上呈串联簇排列，序列同源性高且结构多变，常规基因注释往往会漏掉其中不少成员。基因组序列上的位点定位由此与蛋白侧识别形成互补，具体流程在 NLR-Annotator 与 NLRSeek 中二选一即可。单独使用 NLR-Annotator 时，程序不依赖已有基因模型或转录本支持，直接在基因组上定位结构层的 NLR 位点；NLRSeek 则在整合 NLR-Annotator 的基础上衔接定点重注释与 NLRtracker，能够找回蛋白组中遗漏的 NLR 并直接完成归类。

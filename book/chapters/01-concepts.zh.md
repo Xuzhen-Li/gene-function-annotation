@@ -34,6 +34,10 @@
 
 自由文本式的名称描述难以跨物种检索，也无法直接参与统计检验，因此功能注释普遍采用受控词表。GO 是描述基因功能的标准资源，体系本身定期更新（[doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)），其功能预测按分子功能、生物过程和细胞组分三个方面分别评测（[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)）。词条之外，证据来源同样必须可查。Evidence and Conclusion Ontology 专门记录每条注释背后的证据类型，便于追溯依据（[doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)）。据此，本仓库对机器预测的 GO 和 EC 一律保持 IEA（电子注释推断）代码（参见主页“通用注意事项”）。
 
+![Gene Ontology DAG hierarchies and true-path propagation](../../figures/external/GFA_01_S05_go_dag_three_ontologies_true_path.png)
+
+*图：基因本体（GO）三个独立本体（分子功能 MF、生物学过程 BP、细胞组分 CC）的有向无环图（DAG）层级结构示意。子术语可通过 is_a 或 part_of 关系连接到多个父节点，并按真路径规则（true-path rule）将叶节点注释自动向上传递至全部祖先节点。示意图，为本仓库绘制。*
+
 代谢通路与植物分类各有专用框架。在 KEGG 体系里，每个 KEGG Ortholog（KO）都是通用基因标识，通路图则是由 KO 节点构成的网络（[doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)）。在自动分配环节，KofamKOALA 结合 profile HMM 和预先计算的自适应阈值，为输入序列判定对应的 KO（[doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)）。面向植物研究场景，MapMan4 提供了专门的蛋白分类框架，并配套 Mercator 工具实现自动注释（[doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)）。
 
 ![InterPro coverage of UniProtKB](../../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)

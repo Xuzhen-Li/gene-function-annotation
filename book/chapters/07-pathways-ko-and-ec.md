@@ -2,6 +2,10 @@
 
 Single-gene functional labels do not by themselves capture metabolic organization. This chapter covers pathway, KO (KEGG Orthology), and EC annotation across F1+ Kofam, frame F6 MapMan, and related add-ons. It expands on the section notes and benchmark notes in [README section 6](../../README.md#section-6), keeping all links pointing back into the repository and compiling the full tool table with papers, labs, tiers, and evaluations at the end.
 
+![Hierarchical mapping from orthologous genes to KO, EC and metabolic reaction](../../figures/external/GFA_07_S03_ortholog_ko_ec_reaction_mapping.png)
+
+*Figure: Hierarchical mapping from cross-species orthologous genes to a species-independent KEGG Orthology group (K00001), its four-level Enzyme Commission number (EC 1.1.1.1), and the catalyzed metabolic reaction step. Schematic drawn for this book.*
+
 Reference inputs must be staged before annotation begins. Running Kofam / KO requires a hidden-Markov model set together with its score thresholds. Deploying MapMan (F6) depends on a Mercator4 result generated through either the web server or a local installation; criteria for choosing between them are documented in `docs/MERCATOR_WHEN.md`. KEGG redistribution rules remain `[待确认]` and are not assumed here. For a full breakdown of required files across workflows, see [Data needs by scenario](../../README.md#data-needs).
 
 KO assignment tools are interchangeable alternatives that differ in search strategy and execution mode. KofamKOALA / KofamScan assigns KO numbers using adaptive-threshold profile HMMs, pairing fast execution with accuracy comparable to top-performing KO tools. Because KofamScan runs locally, it fits directly as an optional F1+ step inside batch pipelines. When browser submission is preferred, BlastKOALA / GhostKOALA and KAAS provide web-based alternatives: BlastKOALA and GhostKOALA rely on sequence similarity, whereas KAAS assigns KO numbers via bidirectional best hits and reconstructs pathway maps. Annotation counts and runtime differ substantially across these methods.
@@ -11,6 +15,10 @@ KO assignment tools are interchangeable alternatives that differ in search strat
 *Figure. DeepKOALA compared with KofamScan, GhostKOALA and BlastKOALA in annotation counts and runtime. From Yu et al. 2026, Briefings in Bioinformatics, Fig. 4, [doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445), CC BY 4.0, unchanged.*
 
 General KO catalogs rarely capture every plant-specific physiological process on their own. Plant pathway frames and enzyme references are therefore complementary resources. Under frame F6, MapMan4 / Mercator4 assigns genes to plant-specific functional BINs, giving finer resolution for plant biology. Plant Reactome (2024) offers curated reference pathways anchored in rice (*Oryza sativa*) and projects them through gene orthology across 129 additional species, spanning single-cell photoautotrophs, non-vascular plants, and higher plants. When a project requires a dedicated grape pathway database, Plant Metabolic Network / E2P2 and Pathway Tools work in sequence: E2P2 predicts enzymes first, and Pathway Tools then constructs the organism-specific pathway/genome database following the same PMN workflow behind PlantCyc.
+
+![Plant MapMan and Mercator4 bin hierarchy versus KO and EC catalogs](../../figures/external/GFA_07_S05_mapman_mercator4_bins_vs_ko_ec.png)
+
+*Figure: Comparison of the plant-focused MapMan and Mercator4 hierarchical bin tree with general KO and EC catalogs. MapMan provides curated plant physiology bins for photosynthesis, phytohormone signaling, and cell wall biosynthesis, complementing cross-kingdom KO and EC annotations. Schematic drawn for this book.*
 
 Three cross-species reference databases backstop these plant-focused frameworks. KEGG (2025 NAR) provides the current reference citation for KO and metabolic pathway mapping within the resource founded by Minoru Kanehisa. MetaCyc curates metabolic pathways and enzymes across life, enabling pathway comparisons beyond plants. BRENDA compiles comprehensive enzyme function and EC data and is the enzyme reference for checking predicted EC calls. Each database covers a distinct layer of biochemical evidence.
 

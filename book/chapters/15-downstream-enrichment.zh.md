@@ -10,6 +10,10 @@
 
 许多下游信号无法简单截断为离散名单。当差异表达呈现连续梯度、信号为不设阈值的排序列表时，GSEA 与 clusterProfiler 4.0 可互相替代，在 R 环境中直接调用 clusterProfiler 的 GSEA 模式即可。除了本地 R 与 Python 工具外，几款综合平台把多种富集流程整合到了同一入口。KOBAS-i 同时提供网页与命令行接口，支持多物种 GO/KEGG 富集并绘制探索性图；WebGestalt 2024 在网页端涵盖 ORA、GSEA 与网络分析并支持出图，采用 Rust 后端后，基因集富集分析耗时从 270.64 s 降至 12.41 s（缩短 95%），网络拓扑分析耗时从 159.59 s 降至 17.31 s（缩短 89%）。如果需要将富集的 GO 术语和通路进一步归类为关联图谱，还可借助 Cytoscape 插件 ClueGO 将其分组成网络。
 
+![Over-representation analysis versus GSEA](../../figures/external/GFA_15_S04_ora_vs_gsea_enrichment.png)
+
+*图：下游功能富集分析中过表达分析（ORA）与基因集富集分析（GSEA）的原理对比。ORA 依赖硬阈值筛选差异基因后做超几何或 Fisher 精确检验，对阈值选择敏感；GSEA 基于全部表达基因的连续排序计算滑动富集得分（ES），能够捕捉整条通路的协同微弱变化。示意图，为本仓库绘制。*
+
 正式报告前须先去掉冗余条目。富集分析的原始结果往往包含大量含义重叠的 GO 条目，直接呈现不利于提炼主要生物学结论。在条目精简环节，Revigo 与 simplifyEnrichment 可互相替代。Revigo 按语义相似度将冗长的富集 GO 条目列表归并为精简分组，并借助多维尺度变换、图结构与矩形树图辅助解读；simplifyEnrichment 同样按语义相似度对富集 GO 条目聚类，并为每个聚类生成词云摘要。这类聚类所依据的语义相似度由底层工具 GOSemSim 计算，做自定义比较时直接调用该工具即可计算 GO 条目间及基因间的语义相似度。下图引自 Supek et al. (2011)，展示了去冗余后的 GO 代表条目在 REVIGO 散点图中的语义排布。
 
 ![REVIGO scatterplot](../../figures/external/revigo2011_fig2_scatterplot.jpg)

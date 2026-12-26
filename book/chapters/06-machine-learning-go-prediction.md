@@ -1,27 +1,28 @@
 # Chapter 6. Machine-learning GO prediction
 
-*This chapter reproduces [README section 5](../../README.md#section-5): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Machine-learning Gene Ontology (GO) predictors are optional add-ons applied after frame F1, and they do not replace F1. Drawn from [README section 5](../../README.md#section-5), this chapter brings together the section notes, the full tool table listing papers, laboratories, authority tiers, and evaluations, and the benchmark summary, with links pointing back into the repository. When frame F1 leaves annotation gaps across a proteome, these models can propose candidate functional terms directly from protein sequence or predicted conformation. Most tools require only the protein sequences paired with their own pretrained models; complete input requirements across workflows appear under [data needs by scenario](../../README.md#data-needs).
 
-Machine-learning GO prediction. Optional add-ons after frame F1, not a replacement for F1.
+The ten predictors in this chapter fall into two interchangeable clusters defined by their input representation. The first cluster covers sequence and protein language-model predictors: DeepGO-SE, GoPredSim, SPROF-GO, TALE, NetGO 3.0, ProtGO, AltereGO, and DeepGOPlus. Older architectures such as DeepGOPlus pair convolutional neural networks with DIAMOND sequence searches and are kept primarily to reproduce older tables. Newer methods rely on learned embeddings, ontology structure, or multi-source integration. GoPredSim transfers GO terms by embedding similarity using SeqVec or ProtT5, DeepGO-SE frames prediction as approximate semantic entailment over ESM2 embeddings and GO axioms, SPROF-GO combines protein language-model features with homology-based label diffusion, and TALE jointly embeds sequences and GO labels with a Transformer so it can rank rarely annotated terms. NetGO 3.0, ProtGO, and AltereGO expand this cluster through a protein language-model web server, multi-modal fusion of text, taxonomy, and the GO graph, or score-level fusion across ESM2, ProtT5, Ankh, and ProstT5-3Di. To fill annotation gaps left by F1, prefer DeepGO-SE or GoPredSim. Keep all machine-learning GO predictions in a separate evidence column so they remain distinct from F1 calls.
 
-**Needs:** usually only the proteins, plus the tool’s own models. These are optional add-ons after frame F1, not a replacement for F1. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Sequence and language-model predictors* (alternatives): DeepGO-SE, GoPredSim, SPROF-GO, TALE, NetGO 3.0, ProtGO, AltereGO, DeepGOPlus. Prefer DeepGO-SE or GoPredSim to fill gaps left by F1; use DeepGOPlus mainly to reproduce older tables. Keep ML GO predictions in a separate evidence column.
-- *Structure-aware predictors* (alternatives): DeepFRI, DPFunc. Require predicted structures (section 13); useful for divergent protein families.
+The second interchangeable cluster consists of structure-aware predictors, represented by DeepFRI and DPFunc. Three-dimensional protein folds often diverge more slowly than primary amino acid sequences, making structural features useful for divergent protein families where sequence similarity alone loses sensitivity. Both methods require predicted 3D structures generated in section 13. DeepFRI applies graph convolutional networks to combine 3D structure with sequence, and its scaled workflow, metagenomic-DeepFRI, extends that framework to large protein sets, while DPFunc incorporates domain guidance into 3D structural representation learning. The three benchmark figures below illustrate method performance across summary metrics, single-protein ontology graphs, and blind community evaluation.
 
 ![NetGO 3.0 benchmark](../../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
 
 *Figure. Fmax and Smin of NetGO 3.0 and baseline methods across the three GO aspects. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 1, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
 
+Dataset-wide Fmax and Smin scores capture overall ranking accuracy, yet practical utility on an individual protein also depends on where predictions fall along the GO directed acyclic graph (DAG). Broad ancestor terms near the root are easier to call consistently, whereas deeper, more specific biological-process terms separate methods through false positives and missed branches.
+
 ![GO directed acyclic graph](../../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
 
 *Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
 
+Benchmarks reported inside individual method papers can reflect specific train-test splits, so blind community challenges provide a stricter check on generalization to newly annotated proteins. In CAFA3, the top-performing methods are evaluated against Naive and BLAST baselines across molecular function, biological process, and cellular component using Fmax and precision-recall curves.
 
 ![CAFA3 Fmax across GO ontologies](../../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
 
 *Figure. CAFA3 benchmark: Fmax of the top-performing methods in the three GO ontologies (molecular function, biological process and cellular component), with bootstrap 95% confidence intervals, and the corresponding precision-recall curves; Naive and BLAST baselines are shown for comparison. From Zhou et al. 2019, Genome Biology, Fig. 3, [doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8), CC BY 4.0, unchanged.*
+
+The table below compiles all ten predictors alongside the CAFA3 assessment reference, detailing each tool's role, primary use case, original publication, corresponding laboratory, citation tier, and evaluation source.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -37,4 +38,4 @@ Machine-learning GO prediction. Optional add-ons after frame F1, not a replaceme
 | [TALE](https://github.com/Shen-Lab/TALE) | alternative | Transformer model that jointly embeds sequences and GO labels so it can rank rarely annotated terms. | [Bioinformatics 2021](https://doi.org/10.1093/bioinformatics/btab198) | Yang Shen (Texas A&M University) | established · 178 | Authors: “Combining TALE and a sequence similarity-based method, TALE+ outperformed competing methods when only sequence input is available.”; GitHub last push 2024-12 |
 | [CAFA3 assessment](https://biofunctionprediction.org/cafa/) | reference | Community assessment of protein function prediction methods. | [Genome biology 2019](https://doi.org/10.1186/s13059-019-1835-8) | Iddo Friedberg (Iowa State University) | standard · 561 | Authors: “We conclude that while predictions of the molecular function and biological process annotations have slightly improved over time, those of the cellular component have not.” |
 
-> Benchmark note: CAFA3: molecular-function and biological-process prediction improved slightly over earlier CAFA rounds while cellular component did not, and the top methods still leave much room for improvement (doi:10.1186/s13059-019-1835-8). Treat machine-learning GO calls as candidates.
+Community evaluation sets clear expectations for how these outputs should be used. In CAFA3, prediction accuracy for molecular function and biological process improved slightly over earlier CAFA rounds, whereas cellular component showed no gain, and even the top methods still leave much room for improvement (doi:10.1186/s13059-019-1835-8). Treat machine-learning GO calls strictly as candidate annotations, and keep them separated from frame F1 evidence so downstream enrichment and functional interpretation can filter by provenance.

@@ -1,19 +1,20 @@
 # Chapter 5. Orthology-based names, GO and KEGG
 
-*This chapter reproduces [README section 4](../../README.md#section-4): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Structural annotation defines coding loci; functional annotation puts biological meaning on them. Using orthology assignments or sequence similarity, annotators attach gene names, Gene Ontology (GO) terms, and KEGG pathway memberships to predicted proteins. This chapter builds on [README section 4](../../README.md#section-4) in the repository, consolidating the methodological context and full tool catalog across whole annotation frames: the F1 orthology step, the fast frame F2, the EnTAP frame F3, the F4 readable-name workflow, and the F5 de novo transcriptome path.
 
-Orthology or similarity-based names, GO and KEGG, including whole frames (F1 orthology step, fast frame F2, EnTAP frame F3, F4 readable names).
+Running these workflows starts with preparing local reference databases. The baseline requirement is the eggNOG-mapper database; projects that also generate readable gene descriptions add optional AHRD / PANNZER inputs, with exact input combinations listed under [Data needs by scenario](../../README.md#data-needs). Regardless of alignment stringency, any GO term assigned automatically by software carries the Inferred from Electronic Annotation (IEA) evidence code and remains distinct from experimentally curated annotations.
 
-**Needs:** the eggNOG-mapper database (and, for names, optional AHRD / PANNZER inputs). Machine-assigned GO remains electronic evidence (IEA). [Data needs by scenario](../../README.md#data-needs)
+Across the twelve tools in this chapter, functional roles divide cleanly into three clusters. Within the orthology and placement cluster, the three tools complement one another across distinct stages. In F1, eggNOG-mapper v2 is the default source for GO, KEGG, and EC annotations while also supplying gene names and COG classifications. OMAmer takes an alignment-free approach for quick placement into OMA hierarchical orthologous groups, resolving subfamilies rapidly and powering OMArk underneath. FANTASIA operates via protein embedding similarity across whole proteomes and applies strictly to proteins that return no homology hits. By contrast, AHRD, PANNZER2, and Sma3s v2 form a cluster of mutually interchangeable tools for readable names. AHRD is the F4 default for distilling Human Readable Descriptions from BLAST results, PANNZER2 outputs scored GO predictions alongside free-text descriptions, and Sma3s v2 searches against UniProt to assign GO terms, keywords, and metabolic pathways in an unattended run.
 
-**Clusters:**
-- *Readable names* (alternatives): AHRD, PANNZER2, Sma3s v2. AHRD is the F4 default; PANNZER2 adds scored GO predictions.
-- *All-in-one suites* (alternatives): EnTAP, Trinotate, Blast2GO, FA-nf, GOMAP, TRAPID 2.0. Alternatives to F1 rather than add-ons: EnTAP (F3), Trinotate (F5); GOMAP is plant-focused, and Blast2GO is commercial.
-- *Orthology and placement* (complementary): eggNOG-mapper v2, OMAmer, FANTASIA. eggNOG-mapper v2 is the F1 default for GO, KEGG and EC; OMAmer for quick family placement; FANTASIA only for proteins with no homology hits.
+The third cluster comprises six all-in-one suites: EnTAP, Trinotate, Blast2GO, FA-nf, GOMAP, and TRAPID 2.0. These pipelines are standalone alternatives to F1, never add-ons layered after it. EnTAP anchors the F3 frame for non-model eukaryotic de novo transcriptomes by combining sequence filtering, similarity search, contaminant flagging, eggNOG, and InterPro, although its GitHub repository has been archived since 2025-01. Trinotate anchors the F5 path for de novo transcriptome peptides, collecting BLAST, Pfam, SignalP, and GO outputs into SQLite. For plant datasets, GOMAP combines sequence similarity, domain calls, and mixed-method predictors into unified plant GO sets, whereas TRAPID 2.0 provides web-based taxonomic and functional annotation backed by PLAZA reference genomes. Rounding out the group, FA-nf chains BLAST, InterProScan, KEGG, and signal-peptide prediction inside Nextflow, while Blast2GO, long a staple of BLAST-driven GO mining, is commercial software now integrated into OmicsBox.
+
+Throughput sets a hard practical limit on genome-wide annotation. Pairwise alignment against comprehensive protein databases becomes expensive once a proteome or metagenome scales to tens or hundreds of thousands of sequences. Because eggNOG-mapper v2 maps queries onto precomputed orthologous groups and optimizes search and assignment for massive genomic and metagenomic sets, it cuts wall-clock runtime substantially compared with conventional annotators, making it the default F1 workhorse.
 
 ![eggNOG-mapper v2 runtime](../../docs/figures/catalog/01_eggnogmapper_v2_runtime.jpg)
 
 *eggNOG-mapper v2 runtime compared with other annotators (Fig. 2). Cantalapiedra et al. 2021, Mol. Biol. Evol., Fig. 2, doi:10.1093/molbev/msab293, PMC8662613, CC BY.*
+
+Speed is one dimension; annotation specificity is another. InterProScan infers function from conserved domains and family signatures, which typically yield broad, conservative GO terms. By anchoring each query within a precomputed orthologous group and transferring terms exclusively from inferred orthologs, eggNOG-mapper filters out divergence introduced by distant paralogs and often recovers finer-grained GO annotations. In practice, domain-based and orthology-based calls complement each other well. The next two figures compare eggNOG-mapper directly against InterProScan and trace how GO terms are propagated step by step on a worked example.
 
 ![eggNOG-mapper versus InterProScan](../../docs/figures/catalog/02_eggnogmapper_vs_interproscan.jpg)
 
@@ -23,22 +24,29 @@ Orthology or similarity-based names, GO and KEGG, including whole frames (F1 ort
 
 *eggNOG-mapper GO assignment on a worked example (Fig. 4). Huerta-Cepas et al. 2017, Mol. Biol. Evol., Fig. 4, doi:10.1093/molbev/msx148, PMC5850834, CC BY.*
 
+The rationale for orthology-based transfer rests on how genes diverge through evolution. Speciation splits a single ancestral locus into orthologs across descendant lineages, and those copies generally preserve the ancestral biochemical role. Gene duplication creates paralogs within a genome; freed from strict purifying selection, duplicate copies frequently undergo subfunctionalization or neofunctionalization. Analogs arise independently through convergent evolution and share function without common descent. Separating orthologs from paralogs and analogs prevents automated pipelines from transferring diverged paralogous labels onto an unrelated functional copy.
+
 ![Orthologs, paralogs and analogs](../../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
 
 *Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+Any orthology-based annotator is only as reliable as its underlying reference clusters. As taxonomic sampling expands, orthologous group boundaries and functional coherence must be re-evaluated across database releases. Benchmarking F-score distributions for functional orthologous groups between eggNOG v6 and v7 quantifies how accurately and consistently functional terms map onto each cluster, giving users a concrete gauge of annotation quality across lineages.
 
 ![eggNOG functional group F-scores](../../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
 
 *Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
 
+Modern orthology annotation builds on two closely linked milestones in comparative genomics. Eugene Koonin introduced the Clusters of Orthologous Groups (COG), establishing systematic cross-species orthology clustering as a practical standard for classifying gene function. Peer Bork and colleagues subsequently extended that principle through eggNOG and STRING, scaling precomputed hierarchical orthology and protein interaction networks to handle modern genomic and metagenomic volumes.
+
 ![Eugene Koonin](../../figures/external/P_koonin_2013.jpg)
 
 *Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
 
-
 ![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
 
 *Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+The table below summarizes all twelve tools covered in this chapter. For each software package, it records the default or alternative role across frames, primary use case, original publication, corresponding laboratory, citation tier, and source-backed evaluation notes alongside repository maintenance dates to support side-by-side selection.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

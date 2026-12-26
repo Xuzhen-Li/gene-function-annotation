@@ -1,6 +1,6 @@
 # Preface
 
-This book is a study guide for functional annotation of plant proteomes. It sits beside the gene-function-annotation repository and explains what each step does, why it is there, which tools exist for it, and how to judge the result. The runnable frames (F1, F2, F3, F5, F7), add-ons and acceptance levels stay in the repository ([`README.md`](../../README.md), [`docs/ROADMAP.md`](../../docs/ROADMAP.md), [`docs/EVALUATION.md`](../../docs/EVALUATION.md)); the book does not change the default frame.
+This book is a companion study guide for the functional annotation of plant proteomes, written alongside the gene-function-annotation repository. Following the workflow from start to finish, it explains what each step does, why it is needed, which tools exist for it, and how to judge the output. The runnable frames (F1, F2, F3, F5, F7), add-ons, and acceptance levels remain governed by the repository itself, as specified in [`README.md`](../../README.md), [`docs/ROADMAP.md`](../../docs/ROADMAP.md), and [`docs/EVALUATION.md`](../../docs/EVALUATION.md). The book leaves the default frame unchanged.
 
 ![Functional annotation route](../../docs/figures/guide/function_route_map_v2.png)
 
@@ -8,10 +8,9 @@ This book is a study guide for functional annotation of plant proteomes. It sits
 
 ## How to read it
 
-- Chapter 1 sets out the concepts: the three ways function is inferred, the vocabularies (GO, KEGG, MapMan), evidence codes, and why errors spread.
-- Chapters 2 to 16 follow the type sections of the catalog in the README, one chapter per section. Each chapter repeats the section notes from the README, lists every tool with its paper, lab, tier and a short evaluation, and ends with the benchmark evidence for that step.
-- Chapter 17 covers visualization. Chapter 18 explains how to choose a frame and add-ons, Chapter 19 collects pitfalls and quality checks, and Chapter 20 walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`.
-- Appendix A is a glossary.
+The book opens with conceptual foundations. Chapter 1 introduces the three ways protein function is inferred, reviews the vocabularies (GO, KEGG, MapMan) and evidence codes, and explains why annotation errors spread. Chapters 2 to 16 track the type sections of the README catalog, one chapter per section. Each follows a consistent structure: it begins with the corresponding section notes from the README, lists every tool with its paper, lab, tier, and a short evaluation, and closes with the benchmark evidence for that step.
+
+The final four chapters move from individual steps to the complete workflow. Chapter 17 covers visualization, Chapter 18 explains how to choose a frame and add-ons, and Chapter 19 collects common pitfalls and quality checks. Chapter 20 applies the full sequence to the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`. Appendix A provides a glossary for quick reference.
 
 ![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
 
@@ -19,4 +18,4 @@ This book is a study guide for functional annotation of plant proteomes. It sits
 
 ## Sources and how claims are marked
 
-Every statement cites a paper by DOI or a file in this repository. A quote marked “Authors:” is a claim the tool authors make in their own abstract, not an independent result; independent results come from community assessments such as CAFA3 ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)) and Quest for Orthologs ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). Tiers and citation counts come from OpenAlex and were retrieved on 2026-11-25; a high count means a tool is widely used, not that it is the most accurate. Chinese teaching notes that go deeper into the repository workflow are in [`docs/zh/`](../../docs/zh/README.md).
+Every statement in the book cites either a paper by DOI or a file in this repository. Any quotation marked “Authors:” reflects a claim made by the tool authors in their own abstract and does not constitute an independent result. Independent evidence comes from community assessments such as CAFA3 ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)) and Quest for Orthologs ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). Tool tiers and citation counts were retrieved from OpenAlex on 2026-11-25. A high citation count signals broad adoption; it does not mean a tool is the most accurate. More detailed Chinese teaching notes on the repository workflow are available in [`docs/zh/`](../../docs/zh/README.md).

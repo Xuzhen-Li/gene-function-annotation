@@ -1,29 +1,32 @@
 # 第 7 章 通路、KO 与 EC
 
-*本章收录[主页第 6 节](../../README.zh.md#section-6)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+单基因注释难以直接反映代谢网络全貌。本章讨论代谢通路、KO（KEGG Orthology）与 EC 编号注释，对应仓库[主页第 6 节](../../README.zh.md#section-6)的说明与评测要点，重点覆盖 F1+ Kofam、框架 F6 MapMan 及相关附加项。文中链接均指回仓库，文末完整工具表汇总了各工具的原始论文、实验室、权威度与评价出处。
 
-代谢通路、KO 与 EC 注释（F1+ Kofam、框架 F6 MapMan 及相关附加项）。
+启动注释前需先备齐参考数据。运行 Kofam / KO 注释时，需要预先准备 HMM 模型库及对应的打分阈值。部署 MapMan（F6）则依赖 Mercator4 结果，网页版与本地版的取舍见 `docs/MERCATOR_WHEN.md`。KEGG 的再分发规定目前标为 `[待确认]`，此处不作预设。各分析场景对应的完整输入清单见[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
-**需要：** 跑 Kofam / KO 需准备 HMM 模型库及打分阈值；跑 MapMan（F6）需准备 Mercator4 结果（网页版或本地版，见 `docs/MERCATOR_WHEN.md`）。KEGG 的再分发规定目前标为 `[待确认]`，此处不作预设。[按场景列出的数据需求](../../README.zh.md#data-needs)
-
-**分组：**
-- *KO 分配*（可替代）：KofamKOALA / KofamScan、BlastKOALA / GhostKOALA、KAAS。KofamScan 支持本地运行（F1+ 可选）；BlastKOALA 和 KAAS 为网页端替代方案。
-- *植物通路框架与酶参考*（互补）：MapMan4 / Mercator4、Plant Reactome (2024)、Plant Metabolic Network / E2P2、Pathway Tools、MetaCyc、KEGG (2025 NAR)、BRENDA。植物 BIN 用 Mercator4（F6）；先用 E2P2 预测酶，再用 Pathway Tools 构建葡萄通路数据库；核对 EC 结果时以 BRENDA 为酶参考。
-- *EC 预测*（可替代）：DeepEC、CLEAN、EZpred、ProteEC-CLA。没有 KO 的酶先用 CLEAN；结果对照 BRENDA 核对。
-- *完整度与基因簇*（互补）：KEGG Mapper、kegg-pathways-completeness、plantiSMASH 2.0。基于 KO 集合评估通路完整度；生物合成基因簇识别用 plantiSMASH。
+面向 KO 分配的工具属于可替代方案，主要差别在于检索策略与运行环境。KofamKOALA / KofamScan 采用自适应阈值 profile HMM 分配 KO 编号，兼顾速度与精度；其中 KofamScan 支持本地运行，可作为 F1+ 阶段的可选步骤接入常规流程。BlastKOALA / GhostKOALA 与 KAAS 则属于网页端替代方案，前者基于序列相似性分配 KO 编号，后者通过双向最佳命中策略分配 KO 编号并重建通路图。不同工具在产出与耗时上各有取舍。
 
 ![DeepKOALA comparison](../../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
 
 *图：DeepKOALA 与 KofamScan、GhostKOALA、BlastKOALA 在注释数量和运行时间上的比较。引自 Yu et al. 2026，《Briefings in Bioinformatics》，图 4，[doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445)，CC BY 4.0，未作修改。*
 
-![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+通用 KO 体系难以涵盖植物特有代谢。植物通路框架与酶参考资源之间呈互补关系，通常需结合使用。针对植物功能分类，框架 F6 采用 MapMan4 / Mercator4 体系，由 Mercator4 为基因分配植物专用 BIN 编号。若需对照人工审定的植物参考网络，Plant Reactome (2024) 以水稻（*Oryza sativa*）为基准，并基于基因直系同源关系将通路投射至其余 129 个物种，涵盖单细胞光合自养生物、非维管植物与高等植物。当项目需要自建葡萄通路数据库时，可沿用 Plant Metabolic Network / E2P2 与 Pathway Tools 的串联方案，先通过 E2P2 预测酶功能，再由 Pathway Tools 构建物种专属的通路/基因组数据库，PlantCyc 本身即按此流程建成。
 
-*图：plantiSMASH 对植物生物合成基因簇的输出，包括基因簇概览、共表达热图和 hive plot。引自 Kautsar et al. 2017，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305)，CC BY 4.0，未作修改。*
-
+在植物专用体系之外，跨物种参考数据库为通路映射与酶学核验提供底层依据。KEGG (2025 NAR) 是当前执行 KO 与代谢通路映射时的标准引用文献，其体系由金久实建立并持续维护。MetaCyc 汇总了跨物种的人工审定代谢通路与酶信息，便于在不同类群之间比对反应路径。BRENDA 则聚焦酶功能与 EC 编号的综合整理，核对预测所得的 EC 结果时通常以 BRENDA 为酶参考。三类数据库侧重不同，互为补充。
 
 ![Minoru Kanehisa](../../figures/external/P_minorukanehisa_pcbi2013.jpg)
 
 *图：金久实（Minoru Kanehisa），KEGG 数据库的建立者。图片来源：Minoru Kanehisa。引自 Fogg 与 Kovats 2013，《PLoS Computational Biology》，Image 3，[doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199)，CC BY 4.0。*
+
+部分酶蛋白无法获得 KO 编号。针对这类序列，独立 EC 预测工具提供了可替代的注释方案，涵盖 DeepEC、DeepECtransformer、CLEAN、EZpred 与 ProteEC-CLA。实际分析中，没有 KO 的酶先用 CLEAN 预测，所得结果再对照 BRENDA 核对；该方法基于对比学习分配 EC 编号，在准确性、可靠性与灵敏度上均优于常规 BLASTp。DeepEC 与 DeepECtransformer 同样面向蛋白质序列的高通量 EC 预测，分别依托深度学习框架与 Transformer 神经网络架构。新近发布的工具着力改善低同源蛋白的预测效果。发表于 *Advanced Science* 2026 的 EZpred 利用无标签同源序列，在测试酶与训练集蛋白序列一致性低于 30% 时，其 F1 值较现有主流 EC 预测模型至少提高 34%。ProteEC-CLA 则在 ESM2 基础上结合对比学习与代理注意力机制（agent attention），用于增强序列特征提取并提高无标签数据利用率。
+
+拿到 KO 集合后，还需评估通路完整度。完整度评估与基因簇检测工具之间呈互补关系，涵盖 KEGG Mapper、kegg-pathways-completeness 与 plantiSMASH 2.0。KEGG Mapper 将 KO 列表映射至 KEGG 代谢通路、BRITE 层级与功能模块，kegg-pathways-completeness 则依据 KO 的有无定量估算各 KEGG 功能模块的完整度。植物生物合成基因簇（BGC）识别由 plantiSMASH 2.0 承担。该工具支持部分酶家族底物预测与启动子 TF 结合位点分析，内置覆盖 430 个基因组约 30k 个 BGC 的数据库，其典型分析输出包括基因簇概览、共表达热图和 hive plot。
+
+![plantiSMASH outputs](../../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*图：plantiSMASH 对植物生物合成基因簇的输出，包括基因簇概览、共表达热图和 hive plot。引自 Kautsar et al. 2017，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305)，CC BY 4.0，未作修改。*
+
+下表汇总了本章全部工具与参考资源。表中依次列出各条目的角色定位、适用场景、原始论文、通讯作者实验室、权威度档位与被引次数，以及摘自原论文摘要或仓库简介的评价出处，便于按实际数据条件选型。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

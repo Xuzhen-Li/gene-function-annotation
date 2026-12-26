@@ -1,27 +1,28 @@
 # 第 6 章 机器学习 GO 预测
 
-*本章收录[主页第 5 节](../../README.zh.md#section-5)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+基于机器学习的基因本体（GO）预测属于框架 F1 之后的可选附加步骤，对应仓库[主页第 5 节](../../README.zh.md#section-5)的说明、完整工具表及评测要点。这类方法不能替代 F1。当主流程 F1 在部分蛋白上未能给出注释时，机器学习模型可用来补充候选条目。大多数工具只需输入蛋白序列，配合工具自带的模型即可运行；不同分析场景的具体输入条件参见[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
-基于机器学习的 GO 预测。属于框架 F1 之后的可选附加项，不能替代 F1。
+按输入特征与建模思路划分，本章工具分为序列与语言模型预测器、利用结构的预测器两大可替代类别。序列与语言模型类包含 DeepGO-SE、GoPredSim、SPROF-GO、TALE、NetGO 3.0、ProtGO、AltereGO 与 DeepGOPlus。较早的 DeepGOPlus 结合 CNN 与 DIAMOND 序列比对，目前主要用于复现旧表；GoPredSim、DeepGO-SE、SPROF-GO 与 TALE 则借助蛋白语言模型嵌入或 Transformer 联合表示，分别通过向量相似性迁移、GO 公理近似语义蕴涵、同源标签扩散及序列标签联合排序来推断功能。在此基础上，NetGO 3.0、ProtGO 与 AltereGO 进一步引入在线多源语言模型服务、多模态特征整合以及多预测器打分融合。填补 F1 注释空白时，优先选用 DeepGO-SE 或 GoPredSim。预测所得 GO 须单独存为一列证据。
 
-**需要：** 通常只需输入蛋白序列，配合工具自带的模型。这些工具是框架 F1 之后的可选附加项，不能替代 F1。[按场景列出的数据需求](../../README.zh.md#data-needs)
-
-**分组：**
-- *序列与语言模型预测器*（可替代）：DeepGO-SE、GoPredSim、SPROF-GO、TALE、NetGO 3.0、ProtGO、AltereGO、DeepGOPlus。填补 F1 注释空白时优先选用 DeepGO-SE 或 GoPredSim；DeepGOPlus 主要用于复现旧表。机器学习预测的 GO 须单独存为一列证据。
-- *利用结构的预测器*（可替代）：DeepFRI、DPFunc。依赖预测的三维结构（第 13 节）；适用于序列分化较大的蛋白家族。
+利用结构的预测器以 DeepFRI 与 DPFunc 为代表，同样属于可替代方案。蛋白三维折叠往往比一级序列更保守。对于序列分化较大的蛋白家族，仅靠序列比对难以检出远缘信号，结合空间结构特征往往更有优势。这类工具依赖第 13 节生成的预测三维结构，其中 DeepFRI 采用图卷积网络联合建模三维结构与序列，其规模化流程 metagenomic-DeepFRI 已扩展至大规模蛋白集，DPFunc 则以结构域信息引导三维结构特征学习。下文三组基准图分别呈现了代表性方法的指标对比、GO 有向无环图上的逐条目预测差异以及社区盲测格局。
 
 ![NetGO 3.0 benchmark](../../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
 
 *图：NetGO 3.0 与基线方法在三个 GO 分支上的 Fmax 和 Smin。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 1，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
 
+除整体数据集上的 Fmax 与 Smin 汇总表现外，单个蛋白的注释质量还取决于模型在 GO 有向无环图（DAG）各层级上的命中情况。层级越深，预测难度越高。不同方法在较宽泛的上层条目上容易接近，在特异分支上则常出现明显的漏报或误报差异。
+
 ![GO directed acyclic graph](../../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
 
 *图：一个蛋白的生物过程 GO 有向无环图，标出各方法是否正确预测了每个条目。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 4，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
 
+单一论文的内部评测易受数据划分影响。相比之下，CAFA 社区盲测更能反映算法在未知蛋白上的真实泛化水平。下图展示了 CAFA3 中三个 GO 本体表现最佳的方法相对于 Naive 与 BLAST 基线的 Fmax 及精确率与召回率曲线。
 
 ![CAFA3 Fmax across GO ontologies](../../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
 
 *图：CAFA3 社区评测：三个 GO 本体（分子功能、生物过程和细胞组分）中表现最好的方法的 Fmax（附 bootstrap 95% 置信区间）及相应的精确率-召回率曲线，并以 Naive 和 BLAST 基线作对照。引自 Zhou et al. 2019，《Genome Biology》，图 3，[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)，CC BY 4.0，未作修改。*
+
+下表汇总了本章全部工具与评测文献。各行依次列出工具角色、适用场景、原始论文、通讯作者与所属机构、权威度分层及评测出处，便于实际分析时按需检索与比对。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
@@ -37,4 +38,4 @@
 | [TALE](https://github.com/Shen-Lab/TALE) | 备选 | 用 Transformer 把序列和 GO 标签联合嵌入，因此能为很少被注释的条目排序。 | [Bioinformatics 2021](https://doi.org/10.1093/bioinformatics/btab198) | Yang Shen (Texas A&M University) | 成熟 · 178 次 | 作者摘要原句：“Combining TALE and a sequence similarity-based method, TALE+ outperformed competing methods when only sequence input is available.”；GitHub 最后提交 2024-12 |
 | [CAFA3 assessment](https://biofunctionprediction.org/cafa/) | 参考 | 蛋白功能预测方法的社区评测。 | [Genome biology 2019](https://doi.org/10.1186/s13059-019-1835-8) | Iddo Friedberg (Iowa State University) | 标准 · 561 次 | 作者摘要原句：“We conclude that while predictions of the molecular function and biological process annotations have slightly improved over time, those of the cellular component have not.” |
 
-> 评测要点： CAFA3：分子功能和生物过程的预测比早期略有提升，细胞组分没有提升，最好的方法仍有很大改进空间（doi:10.1186/s13059-019-1835-8）。机器学习得到的 GO 只能当候选。
+从社区评测的长期结果来看，机器学习功能预测仍存在明确的能力边界。CAFA3 的系统评估表明，分子功能与生物过程注释的预测水平较早期略有提升，细胞组分注释未见提升，表现最好的方法仍有很大改进空间（doi:10.1186/s13059-019-1835-8）。机器学习得到的 GO 只能当候选。在下游分析中，应将其与框架 F1 产出的注释分列管理，以便按证据等级随时筛选与复核。

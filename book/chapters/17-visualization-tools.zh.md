@@ -46,6 +46,14 @@
 | [MapMan (viewer)](https://mapman.gabipd.org/) | 备选 | 把植物组学数据画到 MapMan 通路图上；与 Mercator4 分箱配合。 | [The Plant Journal 2004](https://doi.org/10.1111/j.1365-313X.2004.02016.x) | Mark Stitt (Max Planck Society) | 标准 · 3804 次 | 无摘要或仓库说明可引；见原文 |
 | [KEGG Mapper](https://www.kegg.jp/kegg/mapper/) | 备选 | 将 KO 列表映射至 KEGG 代谢通路、BRITE 层级与功能模块的工具。（见第 6 节） | [Protein Science 2019](https://doi.org/10.1002/pro.3711) | Minoru I. Kanehisa (Kyoto University Institute for Chemical Research) | 标准 · 1339 次 | 论文摘要：“Here we report a new version of KEGG Mapper, a suite of KEGG mapping tools available at the KEGG website (https://www.kegg.jp/ or https://www.genome.jp/kegg/), together with the KOALA family tools for automatic assignment of KO (KEGG Orthology) identifiers …” |
 
+![Minoru Kanehisa](../../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*图：金久实（Minoru Kanehisa），KEGG 数据库的建立者。图片来源：Minoru Kanehisa。引自 Fogg 与 Kovats 2013，《PLoS Computational Biology》，Image 3，[doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199)，CC BY 4.0。*
+
+![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
+
+*图：皮尔·博克（Peer Bork），eggNOG 和 STRING 的主要开发者。图片：[Peer Bork.jpg](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
 <a id="viz-4"></a>
 ## 网络图
 

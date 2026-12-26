@@ -43,6 +43,10 @@ Domain and family annotation in the frame F1 domain step (InterProScan and relat
 *Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
 
 
+![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [InterProScan 6](https://github.com/ebi-pf-team/interproscan6) | default (F1) | Runs InterPro member databases (Pfam, PANTHER, SMART, CDD, Gene3D…) and maps InterPro2GO. Version 6 (2025–2026 Nextflow releases) is current, while the citable paper remains InterProScan 5. This repo's F1 runner was written for v5 [待确认: test v6 output columns before switching]. | [Bioinformatics 2014](https://doi.org/10.1093/bioinformatics/btu031) | Alex Mitchell (European Bioinformatics Institute) +1 | standard · 10656 | Paper: “Here, we describe a new Java-based architecture for the widely used protein function prediction software package InterProScan.”; GitHub last push 2026-11 |

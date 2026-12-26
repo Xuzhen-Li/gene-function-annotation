@@ -16,6 +16,10 @@
 *图：Expression Atlas 中 GTEx v8 在 40 个人体组织中特异性最强的标志基因热图。引自 Madrigal et al. 2026，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238)，CC BY 4.0，未作修改。*
 
 
+![Wild strawberry expression atlas](../../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
+
+*图：野生草莓（Fragaria vesca）表达图谱：组织特异基因和持家基因在不同组织和发育阶段的表达热图，以及按基因类别和主要组织统计的组织特异性指数（Tau）。引自 Odagiri et al. 2026，《PeerJ》，图 2，[doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740)，CC BY 4.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | Grapevine Expression Atlas | 资源 | 欧亚葡萄（V. vinifera Corvina）多器官与发育时期表达图谱。 | [The Plant Cell 2012](https://doi.org/10.1105/tpc.112.100230) | Mario Pezzotti (University of Verona) | 成熟 · 461 次 | 论文摘要：“We developed a genome-wide transcriptomic atlas of grapevine (Vitis vinifera) based on 54 samples representing green and woody tissues and organs at different developmental stages as well as specialized tissues such as pollen and senescent leaves.” |

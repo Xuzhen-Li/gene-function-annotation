@@ -32,6 +32,10 @@ Reference sequence and ontology databases that the search and naming steps need.
 *Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
 
 
+![Peer Bork](../../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [UniRef](https://www.uniprot.org/help/uniref) | resource | Clustered UniProt sets (UniRef100/90/50). | [Bioinformatics 2014](https://doi.org/10.1093/bioinformatics/btu739) | Hongzhan Huang (European Bioinformatics Institute) | standard · 2209 | Authors: “Non-redundancy and intra-cluster homogeneity in UniRef were recently improved by adding a sequence length overlap threshold.” |

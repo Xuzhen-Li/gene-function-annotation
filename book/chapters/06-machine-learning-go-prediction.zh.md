@@ -19,6 +19,10 @@
 *图：一个蛋白的生物过程 GO 有向无环图，标出各方法是否正确预测了每个条目。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 4，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
 
 
+![CAFA3 Fmax across GO ontologies](../../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
+
+*图：CAFA3 社区评测：三个 GO 本体（分子功能、生物过程和细胞组分）中表现最好的方法的 Fmax（附 bootstrap 95% 置信区间）及相应的精确率-召回率曲线，并以 Naive 和 BLAST 基线作对照。引自 Zhou et al. 2019，《Genome Biology》，图 3，[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)，CC BY 4.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [DeepGOPlus](https://github.com/bio-ontology-research-group/deepgoplus) | 备选 | 结合 CNN 与 DIAMOND 从序列预测 GO 的工具。 | [Bioinformatics 2019](https://doi.org/10.1093/bioinformatics/btz595) | Robert Hoehndorf (King Abdullah University of Science and Technology) | 标准 · 562 次 | 作者摘要原句：“DeepGOPlus can annotate around 40 protein sequences per second on common hardware, thereby making fast and accurate function predictions available for a wide range of proteins.”；GitHub 最后提交 2026-10 |

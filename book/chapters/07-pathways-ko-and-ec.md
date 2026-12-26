@@ -21,6 +21,10 @@ Pathways, KO and EC (F1+ Kofam, frame F6 MapMan, and related add-ons).
 *Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
 
 
+![Minoru Kanehisa](../../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [MapMan4 / Mercator4](https://www.plabipd.de/mercator_main.html) | alternative | Plant-specific functional bins (MapMan4) assigned by Mercator4. | [Molecular Plant 2019](https://doi.org/10.1016/j.molp.2019.01.003) | Marie Bolger (Forschungszentrum Jülich) | standard · 585 | Paper: “Here we present a redesigned and significantly enhanced MapMan4 framework, together with a revised version of the associated online Mercator annotation tool.” |

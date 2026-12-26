@@ -40,6 +40,10 @@ Protein 3D structure prediction, search and domains. “Structure” here means 
 *Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
 
 
+![AlphaFold DB structure in Mol*](../../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
+
+*Figure. An AlphaFold DB structure entry displayed in the Mol* viewer, with the structure coloured by pLDDT confidence and a measured distance of 51.24 Å. From Varadi et al. 2024, Nucleic Acids Research, Fig. 6, [doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011), CC BY 4.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [AlphaFold2](https://github.com/google-deepmind/alphafold) | alternative | Protein 3D structure prediction. | [Nature 2021](https://doi.org/10.1038/s41586-021-03819-2) | John Jumper (Google DeepMind (United Kingdom)) +1 | standard · 51454 | GitHub last push 2026-04 |

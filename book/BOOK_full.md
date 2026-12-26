@@ -66,6 +66,14 @@ Newer approaches add protein language models and 3D structure. FANTASIA, applied
 
 *Figure. A yeast network visualized in Cytoscape. Image: “Cytoscape network visualization1.png” by Keiono, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png).*
 
+![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
 ## 1.3 Vocabularies and evidence
 
 - **GO** is a resource describing the functions of genes and is updated regularly ([doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)); predictions are assessed separately for molecular function, biological process and cellular component ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)).
@@ -335,6 +343,42 @@ Sequence similarity engines used in the frame F1 homology-search step.
 
 *Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
 
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+![CAFA3 Fmax across GO ontologies](../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
+
+*Figure. CAFA3 benchmark: Fmax of the top-performing methods in the three GO ontologies (molecular function, biological process and cellular component), with bootstrap 95% confidence intervals, and the corresponding precision-recall curves; Naive and BLAST baselines are shown for comparison. From Zhou et al. 2019, Genome Biology, Fig. 3, [doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8), CC BY 4.0, unchanged.*
+
+![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
+![Christophe Dessimoz](../figures/external/P_christophedessimoz_ismbeccb2019.jpg)
+
+*Figure. Christophe Dessimoz, who works on orthology inference and the OMA orthology database and contributes to the Quest for Orthologs community. Image: “Christophe Dessimoz ISMBECCB19-108 (48722254541).jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Christophe_Dessimoz_ISMBECCB19-108_(48722254541).jpg).*
+
+![Plant transcription factor family distribution](../figures/external/GFA_10_S05_megaplanttf2026_fig1_tf_family_distribution.jpg)
+
+*Figure. Distribution of plant transcription factor families from PlantTFDB v4.0 on linear and log scales, with the construction of binary datasets for TF family classification and k-mer frequency encoding of protein sequences. From Akotenou et al. 2026, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btaf678](https://doi.org/10.1093/bioinformatics/btaf678), CC BY 4.0, unchanged.*
+
+![Wild strawberry expression atlas](../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
+
+*Figure. Wild strawberry (Fragaria vesca) expression atlas: heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages, with the tissue-specificity index (Tau) by gene category and by main tissue. From Odagiri et al. 2026, PeerJ, Fig. 2, [doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740), CC BY 4.0, unchanged.*
+
+![AlphaFold DB structure in Mol*](../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
+
+*Figure. An AlphaFold DB structure entry displayed in the Mol* viewer, with the structure coloured by pLDDT confidence and a measured distance of 51.24 Å. From Varadi et al. 2024, Nucleic Acids Research, Fig. 6, [doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011), CC BY 4.0, unchanged.*
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

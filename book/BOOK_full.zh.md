@@ -66,6 +66,14 @@
 
 *图：在 Cytoscape 中可视化的酵母网络。图片：[Cytoscape network visualization1.png](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png)，Keiono，CC BY 3.0，来自 Wikimedia Commons。*
 
+![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*图：金久实（Minoru Kanehisa），KEGG 数据库的建立者。图片来源：Minoru Kanehisa。引自 Fogg 与 Kovats 2013，《PLoS Computational Biology》，Image 3，[doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199)，CC BY 4.0。*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*图：皮尔·博克（Peer Bork），eggNOG 和 STRING 的主要开发者。图片：[Peer Bork.jpg](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
 ## 1.3 词表与证据
 
 - **GO** 是描述基因功能的资源，定期更新（[doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)）；预测按分子功能、生物过程、细胞组分三个方面分别评测（[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)）。
@@ -337,6 +345,42 @@ SignalP 6.0 能识别全部五类信号肽（[doi:10.1038/s41587-021-01156-3](ht
 
 *图：一个蛋白的生物过程 GO 有向无环图，标出各方法是否正确预测了每个条目。引自 Wang et al. 2023，《Genomics》，Proteomics & Bioinformatics，图 4，[doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001)，CC BY 4.0，未作修改。*
 
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*图：皮尔·博克（Peer Bork），eggNOG 和 STRING 的主要开发者。图片：[Peer Bork.jpg](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*图：皮尔·博克（Peer Bork），eggNOG 和 STRING 的主要开发者。图片：[Peer Bork.jpg](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*图：皮尔·博克（Peer Bork），eggNOG 和 STRING 的主要开发者。图片：[Peer Bork.jpg](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg)，Konrad Foerstner，CC BY 3.0，来自 Wikimedia Commons。*
+
+![CAFA3 Fmax across GO ontologies](../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
+
+*图：CAFA3 社区评测：三个 GO 本体（分子功能、生物过程和细胞组分）中表现最好的方法的 Fmax（附 bootstrap 95% 置信区间）及相应的精确率-召回率曲线，并以 Naive 和 BLAST 基线作对照。引自 Zhou et al. 2019，《Genome Biology》，图 3，[doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)，CC BY 4.0，未作修改。*
+
+![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*图：金久实（Minoru Kanehisa），KEGG 数据库的建立者。图片来源：Minoru Kanehisa。引自 Fogg 与 Kovats 2013，《PLoS Computational Biology》，Image 3，[doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199)，CC BY 4.0。*
+
+![Christophe Dessimoz](../figures/external/P_christophedessimoz_ismbeccb2019.jpg)
+
+*图：克里斯托夫·德西莫兹（Christophe Dessimoz），从事直系同源推断和 OMA 直系同源数据库的研究，并参与 Quest for Orthologs 社区。图片：[Christophe Dessimoz ISMBECCB19-108 (48722254541).jpg](https://commons.wikimedia.org/wiki/File:Christophe_Dessimoz_ISMBECCB19-108_(48722254541).jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Plant transcription factor family distribution](../figures/external/GFA_10_S05_megaplanttf2026_fig1_tf_family_distribution.jpg)
+
+*图：PlantTFDB v4.0 中植物转录因子家族的分布（线性尺度和对数尺度），以及用于转录因子家族分类的二分类数据集构建和蛋白序列 k-mer 频率编码。引自 Akotenou et al. 2026，《Bioinformatics》，图 1，[doi:10.1093/bioinformatics/btaf678](https://doi.org/10.1093/bioinformatics/btaf678)，CC BY 4.0，未作修改。*
+
+![Wild strawberry expression atlas](../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
+
+*图：野生草莓（Fragaria vesca）表达图谱：组织特异基因和持家基因在不同组织和发育阶段的表达热图，以及按基因类别和主要组织统计的组织特异性指数（Tau）。引自 Odagiri et al. 2026，《PeerJ》，图 2，[doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740)，CC BY 4.0，未作修改。*
+
+![AlphaFold DB structure in Mol*](../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
+
+*图：在 Mol* 查看器中显示的 AlphaFold DB 结构条目，结构按 pLDDT 置信度着色，并标出一段 51.24 Å 的测量距离。引自 Varadi et al. 2024，《Nucleic Acids Research》，图 6，[doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011)，CC BY 4.0，未作修改。*
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

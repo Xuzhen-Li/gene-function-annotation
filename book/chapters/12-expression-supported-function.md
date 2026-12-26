@@ -16,6 +16,10 @@ Expression or co-expression used to support a function hypothesis, not as experi
 *Figure. Expression Atlas heatmap of the most specific GTEx v8 marker genes across 40 human tissues. From Madrigal et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238), CC BY 4.0, unchanged.*
 
 
+![Wild strawberry expression atlas](../../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
+
+*Figure. Wild strawberry (Fragaria vesca) expression atlas: heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages, with the tissue-specificity index (Tau) by gene category and by main tissue. From Odagiri et al. 2026, PeerJ, Fig. 2, [doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740), CC BY 4.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | Grapevine Expression Atlas | resource | Organ/stage expression atlas of V. vinifera Corvina. | [The Plant Cell 2012](https://doi.org/10.1105/tpc.112.100230) | Mario Pezzotti (University of Verona) | established · 461 | Paper: “We developed a genome-wide transcriptomic atlas of grapevine (Vitis vinifera) based on 54 samples representing green and woody tissues and organs at different developmental stages as well as specialized tissues such as pollen and senescent leaves.” |

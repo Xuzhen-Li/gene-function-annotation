@@ -40,6 +40,10 @@
 *图：珍妮特·桑顿（Janet Thornton），蛋白质结构、CATH 分类和生物信息学资源的研究者。图片：[Plos thornton.jpg](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
 
 
+![AlphaFold DB structure in Mol*](../../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
+
+*图：在 Mol* 查看器中显示的 AlphaFold DB 结构条目，结构按 pLDDT 置信度着色，并标出一段 51.24 Å 的测量距离。引自 Varadi et al. 2024，《Nucleic Acids Research》，图 6，[doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011)，CC BY 4.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [AlphaFold2](https://github.com/google-deepmind/alphafold) | 备选 | 蛋白三维结构预测工具。 | [Nature 2021](https://doi.org/10.1038/s41586-021-03819-2) | John Jumper (Google DeepMind (United Kingdom)) +1 | 标准 · 51454 次 | GitHub 最后提交 2026-04 |

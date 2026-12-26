@@ -1,16 +1,18 @@
 # 第 20 章 实例：葡萄蛋白走 F1 框架加 F8 加件
 
-本章按 [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../../examples/plant_sim/01_vitis_s1_s7/plan.md) 的教学计划走一遍。蛋白来自模拟的葡萄结构发布版（Vitis_sim.v0.1，自报结构等级 L1）；重点是决策顺序，不是真实数字。
+本章依据 [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../../examples/plant_sim/01_vitis_s1_s7/plan.md) 的教学计划，逐步演练葡萄蛋白的功能注释流程。输入蛋白取自模拟的葡萄结构发布版（Vitis_sim.v0.1，自报结构等级 L1）。本例重在梳理决策顺序。所用数据仅作教学演示，不对应真实数字。
 
 ## 20.1 框架选择
 
-流程工具选 F1 框架（DIAMOND、eggNOG-mapper 和 InterProScan），加上 F8 处理 NLR 候选，目标等级 F-L1。加件是可选的，不是 F-L1 的门槛。
+本次演练以 F1 框架作为主干流程，组合运行 DIAMOND、eggNOG-mapper 和 InterProScan 三个工具，并将目标等级设为 F-L1。流程同时搭配 F8 加件，用于处理 NLR 候选。该加件属于可选配置。是否运行 F8，不构成达成 F-L1 等级的门槛。
 
 ![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
 
 *图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
 
 ## 20.2 各阶段
+
+整个演练共分七个阶段，各步之间有清晰的递进与门槛关系。流程从 F0 蛋白检查起步。若 BUSCO 蛋白模式的评估结果很差，应直接退回结构注释，暂停后续功能分析。通过前置检查后，流程运行 F1 框架下的 F1a、F1b 和 F1c 三个子阶段，分别依托相似性比对、直系同源转移和特征签名识别收集功能证据，再汇总为每个基因一行的合并表。随后可按需执行 F8 阶段筛选 NLR 候选，最后进入发布阶段生成发布目录，并对照 `docs/EVALUATION.md` 核验 F-L0 和 F-L1 门槛。下表列出各阶段的工具、产出与设计依据。
 
 | 序号 | 阶段 | 工具 | 产出 | 为什么 |
 |---|---|---|---|---|
@@ -24,7 +26,6 @@
 
 ## 20.3 要点
 
-- F1 的三个工具给出三种独立证据，这就是 F1 作为默认的原因。
-- 脚本名和框架名不同：`F2_eggnog.sh` 是 F1 框架的第 2 步，不是快速框架 F2。
-- F8 的产出是候选列表，不是人工校对的 NLR 集；可以回到结构注释做校对。
-- 另外两个例子见 `examples/plant_sim/02_oryza_s1/` 和 `examples/plant_sim/03_solanum_s11/`。
+F1 之所以被定为默认框架，在于它组合的三个工具能够给出三种相互独立的功能证据。具体执行时，脚本名与框架名各自独立。以 `F2_eggnog.sh` 为例，该脚本指代 F1 框架的第 2 步，与快速框架 F2 属于两套编号，调用与排错时应注意区分。
+
+对于 F8 模块的输出，同样需要把握其边界。该阶段产出的只是一份候选列表，不能直接等同于人工校对的 NLR 集。这些候选可回到结构注释环节继续校对。除本章的葡萄实例外，另外两个教学例子见 `examples/plant_sim/02_oryza_s1/` 和 `examples/plant_sim/03_solanum_s11/`，可供读者对照演练。

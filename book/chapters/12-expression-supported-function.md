@@ -1,24 +1,22 @@
 # Chapter 12. Expression-supported function
 
-*This chapter reproduces [README section 11](../../README.md#section-11): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Sequence similarity and protein domain scans can predict biochemical potential, yet they leave open where and when a gene actually acts inside the plant. Transcriptome expression and co-expression profiles fill in that biological context and support functional hypotheses. They do not qualify as experimental GO evidence. Detecting a transcript or measuring co-regulation provides circumstantial support without proving catalytic activity or physical interaction. Using expression data to back a functional claim requires RNA-seq data, preferably generated from the same genotype so sequence divergence and mapping bias do not distort abundance estimates. Input expectations across annotation tasks are detailed in [Data needs by scenario](../../README.md#data-needs). This chapter expands on [README section 11](../../README.md#section-11) in the repository, bringing together its section notes, benchmark notes, and full tool table with papers, labs, tiers, and evaluations.
 
-Expression or co-expression used to support a function hypothesis, not as experimental GO.
+Public repositories are the fastest starting point. Three expression atlases complement one another when checking where and when a grape gene is expressed. Grapevine Expression Atlas draws on 54 transcriptomic samples from *V. vinifera* Corvina across green and woody organs, developmental stages, pollen, and senescent leaves, giving a direct grapevine reference. Expression Atlas (2024), maintained by EMBL-EBI, aggregates baseline and differential expression across bulk and single-cell datasets, including plant experiments. At cellular resolution, scPlantDB catalogs plant cell types and marker genes. For quick guilt-by-association checks without building a network, ATTED-II v11 and CoNekT form a complementary pair of co-expression portals. Both let you inspect candidate gene neighborhoods directly, with ATTED-II v11 focused on plant coexpression retrieval and interspecies comparisons, and CoNekT offering an interactive web server for comparative expression and network analysis.
 
-**Needs:** RNA-seq (preferably from the same genotype) if using expression to support a function claim. [Data needs by scenario](../../README.md#data-needs)
+Public atlases rarely cover every target genotype, tissue series, or experimental treatment. When your own expression matrix is available, network-building tools operate as alternatives matched to data type and analytical goal. For bulk RNA-seq datasets, WGCNA remains the standard choice for partitioning transcripts into weighted co-expression modules and inferring function by guilt-by-association. For single-cell and spatial transcriptomic datasets, hdWGCNA adapts that weighted-module framework and connects directly with Seurat. When the goal shifts from undirected modules to directed transcription-factor-to-target (TF-to-target) links, GENIE3 uses tree ensembles to infer regulatory edges and pairs well with transcription factor lists from iTAK or PlantTFDB. On larger expression matrices where runtime becomes limiting, GRNBoost2 / Arboreto supplies a scalable Python implementation of GENIE3-style gene regulatory network inference.
 
-**Clusters:**
-- *Expression atlases* (complementary): Grapevine Expression Atlas, Expression Atlas (2024), scPlantDB. Show where and when a grape gene is expressed.
-- *Network building* (alternatives): WGCNA, hdWGCNA, GENIE3. Use WGCNA for bulk data, hdWGCNA for single-cell data, and GENIE3 for TF-to-target links.
-- *Co-expression portals* (complementary): ATTED-II v11, CoNekT. Provide quick guilt-by-association checks without building a network.
+Reading an expression atlas starts with separating tissue-specific markers from broadly expressed housekeeping genes. The two figures below illustrate that contrast across animal and plant datasets. The first comes from Expression Atlas and plots the most specific GTEx v8 marker genes across 40 human tissues, showing how organ-restricted expression appears across a multi-tissue panel. The second turns to wild strawberry (*Fragaria vesca*), displaying heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages alongside the tissue-specificity index (Tau) summarized by gene category and main tissue.
 
 ![Expression Atlas heatmap](../../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
 
 *Figure. Expression Atlas heatmap of the most specific GTEx v8 marker genes across 40 human tissues. From Madrigal et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238), CC BY 4.0, unchanged.*
 
-
 ![Wild strawberry expression atlas](../../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
 
 *Figure. Wild strawberry (Fragaria vesca) expression atlas: heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages, with the tissue-specificity index (Tau) by gene category and by main tissue. From Odagiri et al. 2026, PeerJ, Fig. 2, [doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740), CC BY 4.0, unchanged.*
+
+The table below summarizes all nine expression resources and network-inference tools covered in this chapter. Each entry records the tool's role, intended use case, primary paper, corresponding author and institution, maturity tier and citation count, and evaluation source notes for rapid comparison when assembling an expression-support workflow.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

@@ -1,28 +1,26 @@
 # Chapter 15. Downstream enrichment
 
-*This chapter reproduces [README section 14](../../README.md#section-14): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Downstream enrichment produces no new functional labels. Run after the annotation merge, GO/KEGG enrichment reads the finished function table directly to evaluate functional patterns across genes. Running an analysis requires two inputs: that finished function table and a clearly defined gene-set background, usually taken as all genes in the release. Specific input requirements for each workflow appear in [Data needs by scenario](../../README.md#data-needs). The material here corresponds to [README section 14](../../README.md#section-14), assembling the section notes, benchmark notes, and the full tool table (covering paper, lab, tier, and evaluation), while linking back into the repository.
 
-Downstream GO/KEGG enrichment. This uses the finished function table; it is not a source of labels.
-
-**Needs:** a finished function table plus a clearly defined gene-set background (usually all genes in the release). This is downstream of merge, not a source of labels. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Over-representation* (alternatives): topGO, GOATOOLS, clusterProfiler 4.0, GOseq, g:Profiler (2023), ShinyGO, DAVID (2025 update), agriGO v2.0. Run topGO or clusterProfiler with the grape background; use GOseq when gene length biases detection.
-- *Ranked lists* (alternatives): GSEA, clusterProfiler 4.0. When the signal is a ranking, not a gene list: GSEA, or the GSEA mode of clusterProfiler.
-- *Term reduction* (alternatives): Revigo, simplifyEnrichment. Reduce redundant terms before reporting; GOSemSim computes the semantic similarity behind such clustering and is used directly for custom comparisons.
+Over-representation analysis is the standard entry point for discrete gene sets, and eight interchangeable alternatives cover most workflows: topGO, GOATOOLS, clusterProfiler 4.0, GOseq, g:Profiler (2023), ShinyGO, DAVID (2025 update), and agriGO v2.0. When working with the grape background, run topGO or clusterProfiler. The former accounts for GO graph topology during testing, while clusterProfiler 4.0 runs in R and reads custom TERM2GENE mappings built directly from `merged_function_table.tsv`. When RNA-seq gene length biases detection, switch to GOseq to apply length-bias correction. For Python pipelines, GOATOOLS supports directed acyclic graph (DAG) propagation, GO slims, and enrichment testing. Several web servers cover browser-based workflows: g:Profiler (2023) pairs enrichment with gene ID conversion, driver-term filtering, and graph visualizations; ShinyGO incorporates plant species annotations from Ensembl/STRING; agriGO v2.0 targets agricultural species; and DAVID (2025 update) introduces DAVID Ortholog for cross-species analysis. Detection rates vary across implementations. Klopfenstein et al. (2018) compared the share of genes linked to significant GO terms recovered by GOATOOLS, DAVID, and GOstats across five gene clusters, shown below.
 
 ![Enrichment tool comparison](../../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
 
 *Figure. Share of genes linked to significant GO terms found by GOATOOLS, DAVID and GOstats across five gene clusters. From Klopfenstein et al. 2018, Scientific Reports, Fig. 4, [doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z), CC BY 4.0, unchanged.*
 
+Many biological signals do not divide cleanly at an arbitrary cutoff. When differential expression forms a continuous ranking instead of a discrete gene list, GSEA and clusterProfiler 4.0 are interchangeable alternatives, and R users can invoke the GSEA mode of clusterProfiler directly. Beyond single-method packages, several platforms unify multiple enrichment frameworks under one interface. KOBAS-i runs GO/KEGG enrichment with exploratory plots across many species through both web and command-line interfaces. WebGestalt 2024 integrates ORA, GSEA, and network analysis with plotting on the web; moving to a Rust backend cut its GSEA runtime by 95%, from 270.64 to 12.41 s, and lowered network topology-based analysis time by 89%, from 159.59 to 17.31 s. When the goal is to organize enriched GO terms and pathways into interconnected visual modules, the Cytoscape app ClueGO groups them directly into networks.
+
+Redundant terms should be pruned before reporting results. Raw GO enrichment outputs often list dozens of overlapping terms that obscure the main biological themes. For term reduction, Revigo and simplifyEnrichment are interchangeable alternatives. Revigo collapses long lists of enriched GO terms into non-redundant groups by semantic similarity and displays them through multidimensional scaling, graph views, and treemaps. In R, simplifyEnrichment clusters enriched GO terms by semantic similarity and attaches word-cloud summaries to each cluster. Underlying both approaches is semantic similarity across GO terms and genes; GOSemSim computes these scores as the backbone of term-reduction workflows and can be called directly for custom comparisons. The REVIGO scatterplot from Supek et al. (2011) below illustrates how non-redundant representative terms arrange by semantic similarity.
+
 ![REVIGO scatterplot](../../figures/external/revigo2011_fig2_scatterplot.jpg)
 
 *Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
 
+Gene Ontology terms form a directed acyclic graph (DAG). Because annotations for a single protein span linked parent and child nodes across this hierarchy, both topology-aware enrichment and post-hoc term reduction address structural dependencies built into the ontology itself. Upstream prediction accuracy at every node feeds straight into the merged function table analyzed downstream, as shown in the single-protein biological-process GO DAG from Wang et al. (2023) below. Taking the gene-set background, input signal format, and computing environment together, the full tool table following the figure compares each candidate package by role, use case, publication, corresponding laboratory, tier, citation count, and evaluation notes.
+
 ![GO directed acyclic graph](../../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
 
 *Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
-
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

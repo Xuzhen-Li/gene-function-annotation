@@ -1,6 +1,6 @@
 # Chapter 18. Choosing a frame and add-ons
 
-The repository names one whole annotation frame per release and keeps add-ons separate (README, Default route; [`docs/SCENARIOS_FUNCTIONAL.md`](../../docs/SCENARIOS_FUNCTIONAL.md)). The table restates that choice and adds the evidence behind the first tools.
+Functional annotation starts with selecting one complete frame before deciding on add-ons. Under the repository convention described in the README (Default route) and [`docs/SCENARIOS_FUNCTIONAL.md`](../../docs/SCENARIOS_FUNCTIONAL.md), every release declares a single whole annotation frame and lists add-ons separately. Keeping the two layers apart maintains a clear boundary between baseline proteome evidence and task-specific extensions such as readable names, pathway figures, or focused family classifications. The table below restates these scenario-based choices and pairs each primary tool with its published rationale and main check.
 
 | Situation | Frame or add-on | Tools | Why (source) | Main check |
 |---|---|---|---|---|
@@ -13,13 +13,17 @@ The repository names one whole annotation frame per release and keeps add-ons se
 | Disease or NLR story | F8 add-on | InterProScan filter, NLR-Annotator, NLRtracker | NLR-Annotator was built because low expression and high similarity make NLRs hard to annotate ([doi:10.1104/pp.19.01273](https://doi.org/10.1104/pp.19.01273)); NLRtracker comes with a reference set of validated plant NLRs ([doi:10.1371/journal.pbio.3001124](https://doi.org/10.1371/journal.pbio.3001124)) | An InterProScan screen is not a curated NLR set |
 | Transcription factors or kinases | F9 add-on | iTAK | Plant TF and kinase classification ([doi:10.1016/j.molp.2016.09.014](https://doi.org/10.1016/j.molp.2016.09.014)) | Only when that family is needed |
 
+Frames and add-ons carry distinct responsibilities in a release. A default paper release relies on F1, where curated similarity, orthology transfer, and signatures provide three independent lines of evidence. Other data types or timelines call for F2 as a fast first pass, F3 EnTAP or F5 Trinotate for de novo transcriptome peptides, or F7 to run F1 on OrthoFinder representatives across a multi-genome panel. Whenever those alternatives are chosen, the METHODS section must state the frame and label scope explicitly so F2 is never presented as an InterProScan run and orthogroup-representative annotations are never misread as per-gene calls. Add-ons such as F4, F6, F8, and F9 should enter the pipeline only when the paper requires them: AHRD names remain a presentation layer that does not raise the grade, and an InterProScan screen does not equal a curated NLR set. The figure below traces this decision path by data type and deadline.
+
 ![Which frame to use](../../docs/figures/guide/function_frame_decision_v2.png)
 
 *Figure. Choosing a frame from the data and the deadline, then adding only the add-ons the paper needs (the same choice as the table in book chapter 18 and `docs/ROADMAP.md`). Schematic drawn for this repository; editable SVG: [`function_frame_decision_v2.svg`](../../docs/figures/guide/function_frame_decision_v2.svg).*
 
 ## How to read the tiers
 
-The tier in every table (standard 500 or more citations, established 100 to 499, newer under 100 and published 2023 or later, niche under 100 and older) measures how widely a paper is cited. It says nothing about accuracy on your proteome. Databases and general tools (UniProt, InterPro, KEGG, Cytoscape) collect citations from every field. Community assessments are the better guide to accuracy: CAFA3 found top methods clearly better than baselines but with considerable room for improvement ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)).
+The tiers shown across the catalog tables group tools by citation count and publication date. Papers with 500 or more citations belong to the standard tier, and those with 100 to 499 citations belong to the established tier. Entries with under 100 citations are separated by age into newer tools published in 2023 or later and niche tools published earlier. These labels measure how widely a paper has been cited, and they say nothing about accuracy on your proteome. Databases and general tools such as UniProt, InterPro, KEGG, and Cytoscape collect citations from every field, so a large citation count tracks breadth of adoption without measuring annotation accuracy on a given species.
+
+Community assessments offer a much better guide to accuracy. In CAFA3, the top methods performed clearly better than baselines, yet the benchmark still showed considerable room for improvement ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)). The plot below compares publication year against citation counts across the catalog entries that have a paper; treat the tier as a measure of community reach and rely on independent benchmarks when judging accuracy.
 
 ![Publication year against citations](../../docs/figures/guide/function_catalog_year_citations_v2.png)
 
@@ -27,7 +31,6 @@ The tier in every table (standard 500 or more citations, established 100 to 499,
 
 ## Questions to ask before adding a tool
 
-1. Does it add a new kind of evidence (similarity, signature, orthology, structure, language model), or repeat one already in F1?
-2. Was it assessed independently (CAFA, Quest for Orthologs), or only by its authors?
-3. Which evidence code will its output carry? Machine predictions stay IEA (README, Cross-cutting pitfalls).
-4. Can its database version be recorded and its license allow redistribution? KEGG redistribution is still marked unconfirmed in the README.
+Before adding a new tool to an annotation workflow, evaluate both its evidentiary contribution and its validation record. First, verify whether the method supplies a new kind of evidence across similarity, signature, orthology, structure, or language model predictions, or simply duplicates a signal already covered by F1. Second, check whether the tool has been evaluated in an independent benchmark such as CAFA or Quest for Orthologs, or only by its own authors.
+
+Reporting standards and licensing constraints deserve equal scrutiny before adoption. Confirm which evidence code the tool's output will carry, keeping in mind the rule in the README (Cross-cutting pitfalls) that machine predictions stay IEA. Before integrating any reference resource into a releasable workflow, verify that its database version can be recorded explicitly and that its license permits redistribution. Where licensing status remains unresolved, as with KEGG redistribution (still marked unconfirmed in the README), check those boundaries before packaging or sharing derived outputs.

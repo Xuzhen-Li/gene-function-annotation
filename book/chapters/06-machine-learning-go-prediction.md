@@ -6,6 +6,10 @@ The ten predictors in this chapter fall into two interchangeable clusters define
 
 The second interchangeable cluster consists of structure-aware predictors, represented by DeepFRI and DPFunc. Three-dimensional protein folds often diverge more slowly than primary amino acid sequences, making structural features useful for divergent protein families where sequence similarity alone loses sensitivity. Both methods require predicted 3D structures generated in section 13. DeepFRI applies graph convolutional networks to combine 3D structure with sequence, and its scaled workflow, metagenomic-DeepFRI, extends that framework to large protein sets, while DPFunc incorporates domain guidance into 3D structural representation learning. The three benchmark figures below illustrate method performance across summary metrics, single-protein ontology graphs, and blind community evaluation.
 
+![Machine learning pipeline for Gene Ontology prediction](../../figures/external/GFA_06_S03_ml_go_prediction_pipeline.png)
+
+*Figure: Machine learning and deep learning workflow for Gene Ontology prediction. Multimodal features from protein language model embeddings, 3D structures and domains, and interaction networks feed a multi-label classifier, followed by GO DAG true-path correction enforcing P(parent) >= P(child) on the final probabilities. Schematic drawn for this book.*
+
 ![NetGO 3.0 benchmark](../../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
 
 *Figure. Fmax and Smin of NetGO 3.0 and baseline methods across the three GO aspects. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 1, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*

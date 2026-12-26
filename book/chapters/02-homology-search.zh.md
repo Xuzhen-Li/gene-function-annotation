@@ -8,6 +8,10 @@
 
 *图：DIAMOND、MMseqs2 等各搜索模式相对 BLASTP 的加速倍数与比对灵敏度（a），以及每条查询的错误数与蛋白家族覆盖度的关系（b）。原图未修改，引自 Buchfink B、Reuter K、Drost H-G（2021），Sensitive protein alignments at tree-of-life scale using DIAMOND，Nature Methods 18:366-368，Fig. 1，doi:10.1038/s41592-021-01101-x，PMC8026399，许可 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)。*
 
+![Homology search and ortholog assignment beyond E-value alone](../../figures/external/GFA_02_S07_homology_search_ortholog_coverage_rbh.png)
+
+*图：同源搜索与直系同源判定的关键指标对比。真正的全长直系同源应同时具备高序列覆盖度与双向最佳匹配（RBH）；若仅看 E 值或局部高相似度，容易把仅共享单个保守结构域（如激酶结构域）的多结构域旁系同源误判为直系同源。示意图，为本仓库绘制。*
+
 单纯依赖两两序列比对存在灵敏度上限。当两个同源蛋白分化时间较长、整体序列一致性持续走低时，单条序列之间的局部打分容易淹没在随机背景噪声中。若先将同一蛋白家族的已知成员构建为多序列比对，不同位点的进化约束差异便会清晰显现：维持蛋白折叠或功能界面的位点高度保守，其余区域则允许较多氨基酸替换与插入缺失。将这种位点特异性保守模式写成统计模型，便构成谱搜索识别远缘同源关系的方法基础。
 
 ![Multiple sequence alignment](../../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)

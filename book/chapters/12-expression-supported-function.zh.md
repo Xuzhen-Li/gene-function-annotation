@@ -6,6 +6,10 @@
 
 当公共图谱缺少目标基因型或特定处理条件的数据时，研究者需要基于自测表达矩阵自行建网。这类网络构建工具彼此可以替代。按数据形态与推断目标区分，常规 bulk 转录组数据适合用 WGCNA 构建加权基因共表达模块，以共表达关联推断基因功能；单细胞与空间转录组数据则应改用与 Seurat 直接兼容的 hdWGCNA。若要推断有向的转录因子-靶基因调控关系，可选用基于树集成算法的 GENIE3，并配合 iTAK/PlantTFDB 的转录因子列表使用；当数据规模扩大时，GRNBoost2 / Arboreto 提供了可扩展的 GENIE3 式基因调控网络推断实现。
 
+![Gene co-expression networks and guilt-by-association inference](../../figures/external/GFA_12_S02_coexpression_network_guilt_by_association.png)
+
+*图：基因共表达网络与关联推断（guilt by association）机制示意。多组织与多胁迫 RNA-seq 表达矩阵构建出共表达模块，未知基因若与已知花青素合成酶基因紧密聚集，可提出可检验的功能假说，但共表达仅反映相关性而非因果关系，仍需实验验证。示意图，为本仓库绘制。*
+
 判读表达图谱时，研究者首先要区分组织特异表达与广泛持家表达。下面两幅图展示了典型的图谱呈现方式。第一幅图取自 Expression Atlas 的 GTEx v8 数据集，展示了 40 个人体组织中特异性最强的标志基因热图，说明多组织图谱如何刻画器官特异基因的分布格局。第二幅图以野生草莓（Fragaria vesca）为例，将植物中的组织特异基因与持家基因置于多组织和多发育阶段热图中对照呈现，并辅以按基因类别和主要组织统计的组织特异性指数（Tau），便于定量衡量候选基因的表达专一程度。
 
 ![Expression Atlas heatmap](../../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)

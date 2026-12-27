@@ -2,41 +2,34 @@
 
 # Preface
 
-This book is a study guide for functional annotation of plant proteomes. It sits beside the gene-function-annotation repository and explains what each step does, why it is there, which tools exist for it, and how to judge the result. The runnable frames (F1, F2, F3, F5, F7), add-ons and acceptance levels stay in the repository ([`README.md`](../README.md), [`docs/ROADMAP.md`](../docs/ROADMAP.md), [`docs/EVALUATION.md`](../docs/EVALUATION.md)); the book does not change the default frame.
-
-## How to read it
-
-- Chapter 1 sets out the concepts: the three ways function is inferred, the vocabularies (GO, KEGG, MapMan), evidence codes, and why errors spread.
-- Chapters 2 to 16 follow the type sections of the catalog in the README, one chapter per section. Each chapter repeats the section notes from the README, lists every tool with its paper, lab, tier and a short evaluation, and ends with the benchmark evidence for that step.
-- Chapter 17 covers visualization. Chapter 18 explains how to choose a frame and add-ons, Chapter 19 collects pitfalls and quality checks, and Chapter 20 walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`.
-- Appendix A is a glossary.
-
-![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
-
-*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
-
-![Protein domain map](../figures/external/GFA_17_S02_uniprot_calretinin_domain_map.png)
-
-*Figure. Linear domain map of human calretinin (UniProt P22676), showing six EF-hand domains. Image: “UniProt-P22676 - Calretinin - protein domain map.svg” by Unknown author, data from UniProtKB/Swiss-Prot, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UniProt-P22676_-_Calretinin_-_protein_domain_map.svg).*
-
-## Sources and how claims are marked
-
-Every statement cites a paper by DOI or a file in this repository. A quote marked “Authors:” is a claim the tool authors make in their own abstract, not an independent result; independent results come from community assessments such as CAFA3 ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)) and Quest for Orthologs ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). Tiers and citation counts come from OpenAlex and were retrieved on 2026-11-25; a high count means a tool is widely used, not that it is the most accurate. Chinese teaching notes that go deeper into the repository workflow are in [`docs/zh/`](../docs/zh/README.md).
-
+This book is a companion study guide for the functional annotation of plant proteomes, written alongside the gene-function-annotation repository. Following the workflow from start to finish, it explains what each step does, why it is needed, which tools exist for it, and how to judge the output. The runnable frames (F1, F2, F3, F5, F7), add-ons, and acceptance levels remain governed by the repository itself, as specified in [`README.md`](../README.md), [`docs/ROADMAP.md`](../docs/ROADMAP.md), and [`docs/EVALUATION.md`](../docs/EVALUATION.md). The book leaves the default frame unchanged.
 
 ![Functional annotation route](../docs/figures/guide/function_route_map_v2.png)
 
 *Figure. The functional annotation route of this repository: F0 protein QC, frame F1 (DIAMOND against Swiss-Prot, eggNOG-mapper, InterProScan), merge into `merged_function_table.tsv`, function QC and release. Optional add-ons (F4, F6, F8, F9) join at merge; the other frames (F2, F3, F5) and the F7 panel entry also rejoin at merge. Schematic drawn for this repository from `docs/ROADMAP.md` and README; editable SVG: [`function_route_map_v2.svg`](../docs/figures/guide/function_route_map_v2.svg).*
 
+## How to read it
+
+The book opens with conceptual foundations. Chapter 1 introduces the three ways protein function is inferred, reviews the vocabularies (GO, KEGG, MapMan) and evidence codes, and explains why annotation errors spread. Chapters 2 to 16 track the type sections of the README catalog, one chapter per section. Each follows a consistent structure: it begins with the corresponding section notes from the README, lists every tool with its paper, lab, tier, and a short evaluation, and closes with the benchmark evidence for that step.
+
+The final four chapters move from individual steps to the complete workflow. Chapter 17 covers visualization, Chapter 18 explains how to choose a frame and add-ons, and Chapter 19 collects common pitfalls and quality checks. Chapter 20 applies the full sequence to the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`. Appendix A provides a glossary for quick reference.
+
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
+## Sources and how claims are marked
+
+Every statement in the book cites either a paper by DOI or a file in this repository. Any quotation marked “Authors:” reflects a claim made by the tool authors in their own abstract and does not constitute an independent result. Independent evidence comes from community assessments such as CAFA3 ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)) and Quest for Orthologs ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). Tool tiers and citation counts were retrieved from OpenAlex on 2026-11-25. A high citation count signals broad adoption; it does not mean a tool is the most accurate. More detailed Chinese teaching notes on the repository workflow are available in [`docs/zh/`](../docs/zh/README.md).
+
+
 # Chapter 1. Concepts and principles
-
-![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
-
-*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
 
 ## 1.1 What functional annotation produces
 
-Functional annotation attaches labels to the proteins of a structure release: readable names, Gene Ontology (GO) terms, KEGG orthologs and pathways, protein domains and families, and optional plant classes such as MapMan bins, NLR or transcription-factor families (README, Overview). The input is `proteins.faa` with one representative sequence per gene, and the product is `merged_function_table.tsv` (README, Data needed alongside the proteins). Gene finding and GFF editing happen in gene-structure-annotation, not here.
+Structural annotation defines where genes sit on a chromosome and how their exons splice, yet coordinates alone say nothing about what the encoded proteins do in the cell. Functional annotation supplies that missing layer. Starting from the protein set of a structure release, it attaches standardized biological labels: readable names, Gene Ontology (GO) terms, KEGG orthologs and pathways, protein domains and families, and optional plant classes such as MapMan bins, NLR, or transcription-factor families (see README, Overview).
+
+The input and output boundaries of this stage stay narrow by design. The workflow takes `proteins.faa`, containing one representative sequence per gene, and produces a unified table named `merged_function_table.tsv` (see README, Data needed alongside the proteins). Gene finding and GFF editing happen strictly in gene-structure-annotation; this workflow leaves gene coordinates untouched.
 
 ![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
 
@@ -48,11 +41,11 @@ Functional annotation attaches labels to the proteins of a structure release: re
 
 ## 1.2 Three ways to infer function
 
-- **Similarity to curated proteins.** A fast aligner searches the proteome against a curated set such as Swiss-Prot. The DIAMOND v2 authors report tree-of-life scale searches in hours while matching the sensitivity of BLASTP ([doi:10.1038/s41592-021-01101-x](https://doi.org/10.1038/s41592-021-01101-x)). UniProtKB adds functional data by manual curation of the literature and is moving to limit its sequences to high-quality, non-redundant reference proteomes ([doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010)).
-- **Signatures and domains.** InterPro integrates signatures from several member databases to classify sequences into families and predict domains and sites, with mappings to GO ([doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)); InterProScan runs those signatures locally on many sequences ([doi:10.1093/bioinformatics/btu031](https://doi.org/10.1093/bioinformatics/btu031)).
-- **Orthology-based transfer.** eggNOG-mapper transfers annotation through precomputed orthology assignments ([doi:10.1093/molbev/msab293](https://doi.org/10.1093/molbev/msab293)); the eggNOG 6.0 database covers 12,535 reference species ([doi:10.1093/nar/gkac1022](https://doi.org/10.1093/nar/gkac1022)).
+Experimentally characterizing every protein in a newly sequenced genome is out of reach, so computational pipelines rely on three complementary lines of evolutionary inference. The most direct route measures sequence similarity against manually curated proteins. A fast aligner searches the proteome against a curated reference set such as Swiss-Prot; the DIAMOND v2 authors report completing tree-of-life scale searches in hours while matching the sensitivity of BLASTP ([doi:10.1038/s41592-021-01101-x](https://doi.org/10.1038/s41592-021-01101-x)). Alignment speed means little without trustworthy targets, so the underlying database matters just as much. UniProtKB adds functional data through manual curation of the primary literature and is moving to limit its sequences to high-quality, non-redundant reference proteomes ([doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010)).
 
-Newer approaches add protein language models and 3D structure. FANTASIA, applied to about 1,000 animal proteomes, predicted functions for up to 50 percent of proteins left unannotated by homology methods ([doi:10.1038/s42003-025-08651-2](https://doi.org/10.1038/s42003-025-08651-2)). AlphaFold DB holds over 214 million predicted structures ([doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011)), and Foldseek searches structures four to five orders of magnitude faster than older structural aligners ([doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0)).
+Full-length similarity often fades across deep evolutionary splits even when catalytic residues or structural modules remain intact. A second route addresses that gap through sequence signatures and conserved domains. InterPro integrates signatures from several member databases to classify proteins into families, predict domains and sites, and map those matches onto GO terms ([doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082)); InterProScan executes these signatures locally across large numbers of sequences ([doi:10.1093/bioinformatics/btu031](https://doi.org/10.1093/bioinformatics/btu031)). A third route transfers labels through orthology to avoid conflating conserved single-copy genes with diverged paralogs. Using precomputed orthology assignments, eggNOG-mapper transfers functional annotations across species ([doi:10.1093/molbev/msab293](https://doi.org/10.1093/molbev/msab293)), drawing on the eggNOG 6.0 database covering 12,535 reference species ([doi:10.1093/nar/gkac1022](https://doi.org/10.1093/nar/gkac1022)).
+
+Newer approaches extend annotation past conventional sequence homology by incorporating protein language models and 3D structure. Applied to about 1,000 animal proteomes, FANTASIA predicted functions for up to 50 percent of proteins left unannotated by homology methods ([doi:10.1038/s42003-025-08651-2](https://doi.org/10.1038/s42003-025-08651-2)). Structural search has scaled just as rapidly. AlphaFold DB holds over 214 million predicted structures ([doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011)), and Foldseek queries structural databases four to five orders of magnitude faster than older structural aligners, bringing proteome-wide 3D comparison into routine use ([doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0)).
 
 ![Three F1 evidence lines merged into one row](../docs/figures/guide/function_evidence_merge_v2.png)
 
@@ -62,24 +55,15 @@ Newer approaches add protein language models and 3D structure. FANTASIA, applied
 
 *Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
-![Cytoscape network](../figures/external/GFA_17_S03_cytoscape_yeast_network_visualization.png)
-
-*Figure. A yeast network visualized in Cytoscape. Image: “Cytoscape network visualization1.png” by Keiono, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png).*
-
-![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
-
-*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
-
-![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
-
-*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
-
 ## 1.3 Vocabularies and evidence
 
-- **GO** is a resource describing the functions of genes and is updated regularly ([doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)); predictions are assessed separately for molecular function, biological process and cellular component ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)).
-- **Evidence codes.** The Evidence and Conclusion Ontology records the type of evidence behind each annotation so that provenance can be tracked ([doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)). In this repository machine-predicted GO and EC stay IEA (inferred from electronic annotation) (README, Cross-cutting pitfalls).
-- **KEGG.** Each KEGG Ortholog (KO) is a generic gene identifier, and pathway maps are networks of KO nodes ([doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)). KofamKOALA assigns KOs with profile HMMs and precomputed adaptive score thresholds ([doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)).
-- **MapMan.** MapMan4 is a protein classification framework for plants, with the Mercator tool for automated annotation ([doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)).
+Free-text descriptions cannot be queried reliably across genomes or fed directly into statistical tests, so functional annotation depends on controlled vocabularies and explicit provenance tracking. GO provides a standard resource describing the functions of genes and undergoes regular updates ([doi:10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)). Because biochemical activity, pathway membership, and physical location are distinct questions, community benchmarks assess GO predictions separately for molecular function, biological process, and cellular component ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)). Every term also needs a record of how it was inferred. The Evidence and Conclusion Ontology records the type of evidence behind each annotation so that provenance can be tracked ([doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025)). Following this rule, machine-predicted GO and EC assignments in this repository always stay IEA (inferred from electronic annotation) (see README, Cross-cutting pitfalls).
+
+![Gene Ontology DAG hierarchies and true-path propagation](../figures/external/GFA_01_S05_go_dag_three_ontologies_true_path.png)
+
+*Figure: Directed acyclic graph (DAG) organization of the three independent Gene Ontology hierarchies (Molecular Function, Biological Process, and Cellular Component). Child terms can link to multiple parents through is_a and part_of relations, and any leaf annotation propagates upward to all ancestor terms under the true-path rule. Schematic drawn for this book.*
+
+Pathway reconstruction and clade-specific biology require additional classification schemes. Within KEGG, each KEGG Ortholog (KO) is a generic gene identifier, and pathway maps organize these KO nodes into networks ([doi:10.1093/nar/gkae909](https://doi.org/10.1093/nar/gkae909)). To assign these identifiers automatically, KofamKOALA matches proteins against profile HMMs evaluated with precomputed adaptive score thresholds ([doi:10.1093/bioinformatics/btz859](https://doi.org/10.1093/bioinformatics/btz859)). For plant genomes, MapMan4 offers a dedicated protein classification framework paired with the Mercator tool for automated annotation ([doi:10.1016/j.molp.2019.01.003](https://doi.org/10.1016/j.molp.2019.01.003)).
 
 ![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
 
@@ -87,15 +71,15 @@ Newer approaches add protein language models and 3D structure. FANTASIA, applied
 
 ## 1.4 Why errors matter
 
-A study of 37 enzyme families found misannotation levels of 5 to 63 percent on average in GenBank NR, TrEMBL and KEGG, against close to 0 percent in manually curated Swiss-Prot, mostly from overprediction of molecular function ([doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605)). The CAFA3 assessment found that predictions of molecular function and biological process had only slightly improved and cellular component had not ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)). Very specific GO terms are harder to predict than general ones ([doi:10.1101/gr.280816.125](https://doi.org/10.1101/gr.280816.125)). This is why the repository keeps predicted labels marked as predictions and records database versions in METHODS.
+Automated errors rarely remain isolated in a single genome; once a mislabeled protein enters a public archive, homology transfer propagates that mistake into every downstream project that queries it. A study of 37 enzyme families found average misannotation levels of 5 to 63 percent in GenBank NR, TrEMBL, and KEGG, compared with close to 0 percent in manually curated Swiss-Prot, mostly from overprediction of molecular function ([doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605)). Blind community evaluations point to similar limits. In the CAFA3 assessment, predictions of molecular function and biological process had only slightly improved, while cellular component prediction had not ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)). Accuracy also drops down the ontology hierarchy, because very specific GO terms are harder to predict than general ones ([doi:10.1101/gr.280816.125](https://doi.org/10.1101/gr.280816.125)). For these reasons, this repository keeps predicted labels explicitly marked as predictions and records exact database versions in METHODS.
 
 ## 1.5 Structure comes first
 
-Function labels inherit every error in the gene models. Different annotation sources for the same genomes gave markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)). The repository therefore starts with F0, a protein BUSCO check, and sends a bad proteome back to structure annotation instead of fixing it here (`examples/plant_sim/01_vitis_s1_s7/plan.md`; README, Data needed).
+Function labels inherit every error embedded in the underlying gene models. Truncated reading frames, fused loci, or missing exons distort downstream searches long before any functional tool runs. Supplying different annotation sources for the same genomes gives markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)). This repository therefore enforces a strict quality gate at step F0 with a protein BUSCO check. When a proteome fails that check, the workflow sends it back to structure annotation instead of attempting to fix broken gene models here (see `examples/plant_sim/01_vitis_s1_s7/plan.md` and README, Data needed).
 
 ## 1.6 Orthology across genomes
 
-Orthology inference methods trade precision against recall; the Quest for Orthologs service benchmarked 15 methods on 20 benchmarks ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). OrthoFinder 3 reports a 7 percent relative increase in orthogroup accuracy over the previous version ([doi:10.1101/2025.07.15.664860](https://doi.org/10.1101/2025.07.15.664860)). For a genome panel the repository annotates orthogroup representatives (frame F7), not each gene (README, Cross-cutting pitfalls).
+Comparing functional repertoires across species requires separating orthologs formed by speciation from paralogs generated by gene duplication. Every orthology inference method trades precision against recall; the Quest for Orthologs service benchmarked 15 methods on 20 benchmarks and mapped out those competing trade-offs ([doi:10.1038/nmeth.3830](https://doi.org/10.1038/nmeth.3830)). Inference tools continue to gain accuracy as clustering and tree-based algorithms mature, with OrthoFinder 3 reporting a 7 percent relative increase in orthogroup accuracy over its previous version ([doi:10.1101/2025.07.15.664860](https://doi.org/10.1101/2025.07.15.664860)). Across a genome panel, running full annotation pipelines on every individual gene duplicates effort across closely related copies. This repository handles panel scale under frame F7 by annotating orthogroup representatives instead of each gene separately (see README, Cross-cutting pitfalls).
 
 ![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
 
@@ -103,37 +87,42 @@ Orthology inference methods trade precision against recall; the Quest for Orthol
 
 ## 1.7 Targeting and topology
 
-SignalP 6.0 detects all five signal peptide types ([doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)); TargetP 2.0 identifies N-terminal signals to the secretory pathway, mitochondria and chloroplasts ([doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429)); DeepLoc 2.1 predicts subcellular location and membrane protein type ([doi:10.1093/nar/gkae237](https://doi.org/10.1093/nar/gkae237)); DeepTMHMM predicts the topology of alpha-helical and beta-barrel transmembrane proteins ([doi:10.1101/2022.04.08.487609](https://doi.org/10.1101/2022.04.08.487609)).
+A protein's biological role depends as much on its cellular destination and membrane architecture as on its catalytic domains. Dedicated sequence-based predictors read those sorting cues directly from the amino acid sequence. At the N-terminus, SignalP 6.0 detects all five signal peptide types ([doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3)), while TargetP 2.0 identifies N-terminal signals directing proteins to the secretory pathway, mitochondria, and chloroplasts ([doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429)). Across the full sequence, DeepLoc 2.1 predicts subcellular location and membrane protein type ([doi:10.1093/nar/gkae237](https://doi.org/10.1093/nar/gkae237)), whereas DeepTMHMM predicts the topology of alpha-helical and beta-barrel transmembrane proteins ([doi:10.1101/2022.04.08.487609](https://doi.org/10.1101/2022.04.08.487609)).
 
 ## 1.8 Enrichment
 
-Enrichment tests ask whether a gene list carries some labels more often than a background. Standard methods are biased on RNA-seq data because long and highly expressed transcripts are detected more often ([doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)). Long GO lists are redundant and can be summarized by semantic similarity ([doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)). The background should be the full release gene set (README, Data needed).
+Once functional annotations are assembled, downstream analyses routinely turn to enrichment tests to ask whether a target gene list carries specific labels more often than a background set. Applying these tests carelessly introduces predictable statistical artifacts. On RNA-seq data, standard methods are biased because long and highly expressed transcripts are detected more often ([doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)). Even after statistical testing, long lists of significant GO terms contain heavy overlap across parent and child categories and benefit from summarization by semantic similarity ([doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)). Finally, the statistical universe matters: the background should always be the full release gene set (see README, Data needed).
 
 
 # Chapter 2. Homology search
 
-*This chapter reproduces [README section 1](../README.md#section-1): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Sequence similarity search is the entry point for functional genome annotation. In the F1 homology-search step of the annotation frame, predicted protein sequences are queried against curated reference databases to infer shared ancestry and provisional molecular function. This chapter expands on [README section 1](../README.md#section-1), bringing together its methodological notes, benchmark summaries, and the complete tool table with papers, laboratories, authority tiers, and evaluations, while keeping all links pointed back into the repository. Running stage F1 requires a local DIAMOND or BLAST protein database, typically built from Swiss-Prot or a documented equivalent of comparable curation quality. Recording the exact database version in METHODS keeps downstream annotations reproducible; project-specific storage and reference layouts are summarized under [Data needs by scenario](../README.md#data-needs).
 
-Sequence similarity engines used in the frame F1 homology-search step.
-
-**Needs:** a local DIAMOND (or BLAST) database, typically Swiss-Prot or a documented equivalent, with the version recorded in METHODS. [Data needs by scenario](../README.md#data-needs)
+Homology search engines fall into three methodological clusters: fast pairwise search, profile search, and language-model remote homology. Fast pairwise engines compare each query protein directly against target sequences in the reference database, and DIAMOND (v2), MMseqs2, and BLAST+ provide mutually replaceable options depending on workload scale. In the F1 workflow, DIAMOND (v2) is the default choice. Its high-sensitivity settings, including `--ultra-sensitive`, match the detection sensitivity of classic BLASTP while completing tree-of-life scale alignments in hours. When a project involves sequence clustering or very large protein collections, MMseqs2 offers both CPU and GPU execution; its GPU-accelerated release, MMseqs2-GPU (doi:10.1038/s41592-025-02819-8), runs on the same codebase and speeds up multiple sequence alignment generation for ColabFold. For small reference checks on limited gene sets, the NCBI BLAST+ command-line suite (`blastp` and `makeblastdb`) remains a straightforward baseline.
 
 ![DIAMOND speed and sensitivity](../docs/figures/guide/published/diamond_2021_fig1.png)
 
 *Figure. Speed-up over BLASTP against alignment sensitivity for DIAMOND, MMseqs2 and other search modes (a), and coverage of protein families against errors per query (b). Reproduced without changes from Buchfink B, Reuter K and Drost H-G (2021), Sensitive protein alignments at tree-of-life scale using DIAMOND, Nature Methods 18:366-368, Fig. 1, doi:10.1038/s41592-021-01101-x, PMC8026399, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).*
 
-**Clusters:**
-- *Fast pairwise search* (alternatives): DIAMOND (v2), MMseqs2, BLAST+. DIAMOND is the F1 default; use MMseqs2 (CPU or GPU) for clustering and very large sets, and BLAST+ for small reference checks.
-- *Profile search* (complementary): HMMER 3, HH-suite3. Use HMMER for Pfam-style HMMs and HH-suite3 for profile-profile hits on difficult cases.
-- *Language-model remote homology* (alternatives): PLMSearch, pLM-BLAST, Dense Homolog Retriever (DHR). Use only for proteins without hits after DIAMOND and HMMER; report them as a separate evidence class.
+![Homology search and ortholog assignment beyond E-value alone](../figures/external/GFA_02_S07_homology_search_ortholog_coverage_rbh.png)
+
+*Figure: Homology search criteria for distinguishing true full-length orthologs from local domain hits. True orthologs show high query and subject coverage with reciprocal best hit (RBH) support, whereas relying on E-value or local identity alone can misassign a multi-domain paralog sharing only one conserved domain. Schematic drawn for this book.*
+
+Pairwise sequence comparison loses statistical power as evolutionary divergence increases. Once sequence identity drops into low-similarity ranges, local alignment scores between individual sequences become difficult to separate from background noise. Aligning known members of a protein family into a multiple sequence alignment exposes uneven evolutionary constraints along the sequence: positions maintaining structural folding or functional interfaces remain tightly conserved, whereas peripheral regions tolerate frequent substitutions and insertions. Encoding those position-specific conservation patterns into a probabilistic model allows profile-based searches to recover distant homologs that escape pairwise scoring.
 
 ![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
 
 *Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
 
+Profile search complements fast pairwise comparison in annotation workflows and centers on HMMER 3 and HH-suite3. HMMER 3 models position-specific amino-acid frequencies and gap probabilities as profile hidden Markov models through `hmmscan`, `hmmsearch`, and `jackhmmer`, handling Pfam-style sequence-to-profile queries with substantially higher sensitivity and 100- to 1000-fold faster execution than HMMER2. For difficult proteins that still lack clear sequence-to-profile matches, HH-suite3 extends comparison to HMM-HMM profile-against-profile alignment through `HHblits` and `HHsearch`, drawing on evolutionary profiles from both query and target families to detect distant relationships. Iterative profile searches remain computationally demanding. As reference databases grow, runtimes for classic BLAST and iterative JackHMMER rise sharply, motivating hardware-accelerated approaches such as MMseqs2-GPU that cut wall-clock search times well below BLAST, JackHMMER, and CPU-only modes.
+
 ![MMseqs2-GPU runtimes](../figures/external/mmseqs2gpu2025_fig2_runtimes.jpg)
 
 *Figure. Runtimes of MMseqs2-GPU homology search compared with BLAST, JackHMMER and CPU modes. From Kallenborn et al. 2025, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02819-8](https://doi.org/10.1038/s41592-025-02819-8), CC BY 4.0, unchanged.*
+
+Even after both DIAMOND and HMMER searches finish, newly annotated genomes typically retain uncharacterized proteins without detectable sequence or profile hits. Language-model remote homology tools address this residual fraction by comparing dense representations learned by protein language models, with PLMSearch, pLM-BLAST, and Dense Homolog Retriever (DHR) forming a cluster of interchangeable alternatives. PLMSearch compares protein language-model embeddings to recover low-identity homologs missed by BLAST and DIAMOND; benchmark studies show that it searches millions of query-target pairs in seconds at speeds comparable to MMseqs2 while increasing sensitivity more than threefold to approach structure-based search methods. pLM-BLAST performs local alignment directly on per-residue language-model embeddings, detecting distant homology while locating the matching regions; its accuracy matches HHsearch across both highly similar sequences (>50% identity) and markedly divergent ones (<30% identity) at substantially faster runtimes. Dense Homolog Retriever (DHR) combines protein language models with dense retrieval techniques to balance speed and sensitivity and also builds multiple sequence alignments for structure prediction. Operationally, tools in this cluster should be applied strictly to proteins left without hits after DIAMOND and HMMER, and any resulting matches must be reported as a separate evidence class distinct from classical alignment hits.
+
+Modern high-throughput aligners rest on algorithmic foundations established by early pioneers of sequence comparison. Heuristic local alignment freed database searching from the quadratic cost of full dynamic programming through the work of David Lipman, a co-author of BLAST and former director of NCBI, alongside Gene Myers, whose research shaped both sequence alignment and genome assembly algorithms. Multiple sequence alignment gained widespread practical adoption through the Clustal programs developed by Des Higgins, creating the alignments needed to inspect conserved residues and build statistical sequence profiles. The three portraits below depict these contributors to the field.
 
 ![David Lipman](../figures/external/P_lipman_2013.jpg)
 
@@ -147,238 +136,7 @@ Sequence similarity engines used in the frame F1 homology-search step.
 
 *Figure. Gene Myers, who worked on sequence alignment and genome assembly algorithms. Image: “Gene Myers ISMB 2014.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg).*
 
-![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
-
-*Figure. InterPro coverage of UniProtKB sequences over time and of amino acid residues by category. From Blum et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
-
-![InterPro AI-generated entry](../figures/external/interpro2025_fig2_ai_entry_example.jpg)
-
-*Figure. An InterPro entry generated automatically from AI annotations and later reviewed by a curator. From Blum et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
-
-![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
-
-*Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
-
-![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
-
-*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
-
-![David Lipman](../figures/external/P_lipman_2013.jpg)
-
-*Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
-
-![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
-
-*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
-
-![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
-
-*Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
-
-![Variant on domain tracks](../figures/external/interpro2025_fig5_variant_domain_tracks.jpg)
-
-*Figure. The N345K variant on the domain tracks of human PIK3CA; it lies outside the Pfam C2 domain but inside the representative CDD C2 domain. From Blum et al. 2025, Nucleic Acids Research, Fig. 5, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
-
-![Pfam and Pfam-N coverage](../figures/external/interpro2025_fig7_pfam_pfamn_coverage.jpg)
-
-*Figure. Annotation coverage of Pfam and Pfam-N across key species and model organisms. From Blum et al. 2025, Nucleic Acids Research, Fig. 7, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
-
-![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
-
-*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
-
-![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
-
-*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
-
-![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
-
-*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
-
-![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
-
-*Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
-
-![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
-
-*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
-
-![NetGO 3.0 benchmark](../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
-
-*Figure. Fmax and Smin of NetGO 3.0 and baseline methods across the three GO aspects. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 1, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
-
-![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
-
-*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
-
-![DeepKOALA comparison](../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
-
-*Figure. DeepKOALA compared with KofamScan, GhostKOALA and BlastKOALA in annotation counts and runtime. From Yu et al. 2026, Briefings in Bioinformatics, Fig. 4, [doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445), CC BY 4.0, unchanged.*
-
-![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
-
-*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
-
-![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
-
-*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
-
-![OrthoBench comparison](../figures/external/orthofinder2026_fig2_orthobench.webp)
-
-*Figure. Orthogroup inference tools compared on OrthoBench across seven metrics, with an overall rank score. From Emms et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
-
-![Orthology tool runtime and memory](../figures/external/orthofinder2026_fig4_runtime_memory.webp)
-
-*Figure. Runtime and peak memory of orthology inference tools as the number of input proteomes grows from 2 to 1,024. From Emms et al. 2026, Nature Methods, Fig. 4, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
-
-![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
-
-*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
-
-![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
-
-*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
-
-![Des Higgins](../figures/external/P_deshiggins_ismb2015.jpg)
-
-*Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
-
-![Secretory pathway organelles](../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
-
-*Figure. Organelles of the secretory pathway, the route behind many subcellular localization predictions. Image: “Organelles of the Secretory Pathway.png” by Holly Fischer, University of Michigan, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png).*
-
-![Signal peptide types](../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
-
-*Figure. Region structure of the five signal peptide types distinguished by SignalP 6.0. From Teufel et al. 2022, Nature Biotechnology, Fig. 1, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
-
-![Transmembrane topology](../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
-
-*Figure. Predicted transmembrane topology of TMEM141, with inside and outside orientation. Image: “TMEM141 Transmembrane Diagram.png” by Doodlendoodle21, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png).*
-
-![SignalP 6.0 performance](../figures/external/signalp6_fig2_performance.jpg)
-
-*Figure. SignalP 6.0 versus SignalP 5.0 for signal peptide detection and cleavage-site prediction. From Teufel et al. 2022, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
-
-![TargetP 2.0 ROC curves](../figures/external/targetp2_fig3_roc.jpg)
-
-*Figure. ROC curves for identifying signal peptides and mitochondrial, chloroplast and luminal transit peptides with TargetP 2.0 and other methods. From Almagro Armenteros et al. 2019, Life Science Alliance, Fig. 3, [doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429), CC BY 4.0, unchanged.*
-
-![JASPAR CORE growth](../figures/external/jaspar2026_fig1_core_growth.jpg)
-
-*Figure. Growth of the JASPAR CORE collection from 2004 to the 2026 release, coloured by taxon. From Ovek Baydar et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209), CC BY 4.0, unchanged.*
-
-![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
-
-*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
-
-![Plant NLR domain structures](../figures/external/GFA_10_S03_nlr_subgroups_domain_structures_plants2023_fig1.jpg)
-
-*Figure. Plant NLR subgroups by domain composition, showing LRR, NB-ARC, CC and TIR domains. From Hao et al. 2023, Plants, Fig. 1, [doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794), CC BY 4.0, unchanged.*
-
-![iwa-miRNA report pages](../figures/external/iwamirna2022_fig3_summary_report.jpg)
-
-*Figure. iwa-miRNA summary page and the report page for ath-MIR156b. From Zhang et al. 2022, Genomics, Proteomics & Bioinformatics, Fig. 3, [doi:10.1016/j.gpb.2021.02.010](https://doi.org/10.1016/j.gpb.2021.02.010), CC BY 4.0, unchanged.*
-
-![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
-
-*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
-
-![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
-
-*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
-
-![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
-
-*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
-
-![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
-
-*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
-
-![Expression Atlas heatmap](../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
-
-*Figure. Expression Atlas heatmap of the most specific GTEx v8 marker genes across 40 human tissues. From Madrigal et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238), CC BY 4.0, unchanged.*
-
-![Grapevine gene naming decision tree](../figures/external/GFA_13_S01_grapevine_gene_naming_decision_tree_bmcgenomics2014_fig3.jpg)
-
-*Figure. Decision tree of the grapevine gene naming and renaming rules. From Grimplet et al. 2014, BMC Genomics, Fig. 3, [doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077), CC BY 4.0, unchanged.*
-
-![UniProtKB entry page](../figures/external/GFA_13_S02_uniprot_entry_page_nar2025_fig1.jpg)
-
-*Figure. A UniProtKB entry page with function text, GO annotations, keywords and the feature viewer. From The UniProt Consortium 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010), CC BY 4.0, unchanged.*
-
-![Grape Gene Reference Catalogue](../figures/external/GFA_13_S02_grape_gene_reference_catalogue_context_fps2021_fig2.jpg)
-
-*Figure. How the Grape Gene Reference Catalogue relates to published studies, transcriptome data and genome annotations. From Navarro-Payá et al. 2022, Frontiers in Plant Science, Fig. 2, [doi:10.3389/fpls.2021.803977](https://doi.org/10.3389/fpls.2021.803977), CC BY 4.0, unchanged.*
-
-![Levels of protein structure](../figures/external/SCH_GFA_05_protein_structure_levels.png)
-
-*Figure. The four levels of protein structure: primary, secondary, tertiary and quaternary. Image: “Protein structure (full).png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png).*
-
-![AlphaFold on CASP14](../figures/external/alphafold2021_fig1_casp14.jpg)
-
-*Figure. AlphaFold accuracy on CASP14, predicted versus experimental structures, and model architecture. From Jumper et al. 2021, Nature, Fig. 1, [doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2), CC BY 4.0, unchanged.*
-
-![Foldseek sensitivity and speed](../figures/external/foldseek2024_fig2_sensitivity_speed.png)
-
-*Figure. Sensitivity, precision-recall, runtime and alignment quality of Foldseek compared with structural and sequence aligners. From van Kempen et al. 2024, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0), CC BY 4.0, unchanged.*
-
-![John Jumper](../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
-
-*Figure. John Jumper of Google DeepMind, who led the development of AlphaFold. Image: “John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg” by National Academies - Earth and Life Studies, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg).*
-
-![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
-
-*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
-
-![Enrichment tool comparison](../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
-
-*Figure. Share of genes linked to significant GO terms found by GOATOOLS, DAVID and GOstats across five gene clusters. From Klopfenstein et al. 2018, Scientific Reports, Fig. 4, [doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z), CC BY 4.0, unchanged.*
-
-![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
-
-*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
-
-![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
-
-*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
-
-
-![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
-
-*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
-
-![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
-
-*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
-
-![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
-
-*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
-
-![CAFA3 Fmax across GO ontologies](../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
-
-*Figure. CAFA3 benchmark: Fmax of the top-performing methods in the three GO ontologies (molecular function, biological process and cellular component), with bootstrap 95% confidence intervals, and the corresponding precision-recall curves; Naive and BLAST baselines are shown for comparison. From Zhou et al. 2019, Genome Biology, Fig. 3, [doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8), CC BY 4.0, unchanged.*
-
-![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
-
-*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
-
-![Christophe Dessimoz](../figures/external/P_christophedessimoz_ismbeccb2019.jpg)
-
-*Figure. Christophe Dessimoz, who works on orthology inference and the OMA orthology database and contributes to the Quest for Orthologs community. Image: “Christophe Dessimoz ISMBECCB19-108 (48722254541).jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Christophe_Dessimoz_ISMBECCB19-108_(48722254541).jpg).*
-
-![Plant transcription factor family distribution](../figures/external/GFA_10_S05_megaplanttf2026_fig1_tf_family_distribution.jpg)
-
-*Figure. Distribution of plant transcription factor families from PlantTFDB v4.0 on linear and log scales, with the construction of binary datasets for TF family classification and k-mer frequency encoding of protein sequences. From Akotenou et al. 2026, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btaf678](https://doi.org/10.1093/bioinformatics/btaf678), CC BY 4.0, unchanged.*
-
-![Wild strawberry expression atlas](../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
-
-*Figure. Wild strawberry (Fragaria vesca) expression atlas: heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages, with the tissue-specificity index (Tau) by gene category and by main tissue. From Odagiri et al. 2026, PeerJ, Fig. 2, [doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740), CC BY 4.0, unchanged.*
-
-![AlphaFold DB structure in Mol*](../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
-
-*Figure. An AlphaFold DB structure entry displayed in the Mol* viewer, with the structure coloured by pLDDT confidence and a measured distance of 51.24 Å. From Varadi et al. 2024, Nucleic Acids Research, Fig. 6, [doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011), CC BY 4.0, unchanged.*
+The table below summarizes all eight homology-search tools covered in this chapter, detailing each tool's workflow role, primary use cases, foundational publication, corresponding laboratory, citation tier, and evaluation notes from the primary literature and code repositories.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -394,17 +152,43 @@ Sequence similarity engines used in the frame F1 homology-search step.
 
 # Chapter 3. Reference sequence and ontology databases
 
-*This chapter reproduces [README section 2](../README.md#section-2): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Functional annotation depends on external reference libraries. Sequence search and gene naming cannot infer biological meaning from predicted protein sequences alone; they require local copies of the database files themselves, including UniProt, GO, eggNOG, and InterPro member data, paired with explicit version records. Which specific files a pipeline requires depends on the annotation goal, as detailed in [Data needs by scenario](../README.md#data-needs). The material in this chapter corresponds to [README section 2](../README.md#section-2) and links back into the repository, organizing the section notes, benchmark notes, and the full tool table covering each resource's primary paper, corresponding lab, citation tier, and evaluation notes into three complementary groups.
 
-Reference sequence and ontology databases that the search and naming steps need.
+The first complementary group covers sequence targets: UniProt 2025, UniRef, TAIR, Ensembl Plants, and Carbon Annotation Database (CADB). Each library balances annotation trust against taxonomic breadth. In stage F1, DIAMOND searches against Swiss-Prot for high-confidence homology matches, while UniRef (clustered into UniRef100/90/50) extends coverage across wider sequence diversity and uses a sequence length overlap threshold to improve non-redundancy and intra-cluster homogeneity. Curated gene names come from TAIR and Swiss-Prot, with TAIR providing manually curated Arabidopsis gene function and nomenclature widely used in plant genome annotation. Across Swiss-Prot and TrEMBL, UniProt 2025 reflects ongoing production changes that restrict UniProtKB to high-quality, non-redundant reference proteomes; when drafting a METHODS section, cite the current Nucleic Acids Research annual update paper. For plant comparative genomics and broader eukaryotic homology searches, Ensembl Plants supplies plant genomes alongside gene trees and projected annotation, whereas Carbon Annotation Database (CADB) compiles protein-coding loci and protein sequences predicted by Carbon-A across ~48k GenBank eukaryote assemblies.
 
-**Needs:** the database files themselves (UniProt, GO, eggNOG, InterPro member data, and so on), with versions. These are not computed from the proteins alone. [Data needs by scenario](../README.md#data-needs)
+A second complementary group consists of protein signatures and family databases: Pfam (2025), InterPro 2025, and eggNOG 6. Full-length sequence alignment often misses distant homologs. Domain and signature libraries recover distant relationships by modeling conserved motifs and evolutionary families. Together, Pfam and InterPro power InterProScan. Pfam (2025) maintains a library of protein family hidden Markov models (HMMs) now hosted inside InterPro, with its 2025 update documenting AI-assisted family construction alongside earlier foundational releases such as Pfam 2021 (doi:10.1093/nar/gkaa913). InterPro 2025 (version 101.0) integrates member signature databases into a unified search platform and adds AI-curated Pfam families together with three-dimensional structure-based views. The two figures below track how InterPro's coverage of UniProtKB sequences and amino acid residues has grown over time and show an example of an AI-generated InterPro entry after curator review.
 
-**Clusters:**
-- *Sequence targets* (complementary): UniRef, UniProt 2025, TAIR, Ensembl Plants, Carbon Annotation Database (CADB). Swiss-Prot is the F1 DIAMOND target; UniRef for wider coverage; TAIR and Swiss-Prot for curated names.
-- *Signatures and families* (complementary): Pfam (2025), InterPro 2025, eggNOG 6. Pfam and InterPro power InterProScan; eggNOG 6 powers eggNOG-mapper.
-- *Ontologies, reactions and networks* (complementary): Gene Ontology knowledgebase (2026), Rhea, STRING (2025). Pin the GO release; use Rhea for exact reactions and STRING for network context.
+![InterPro coverage of UniProtKB](../figures/external/interpro2025_fig1_uniprotkb_coverage.jpg)
 
+*Figure. InterPro coverage of UniProtKB sequences over time and of amino acid residues by category. From Blum et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+![InterPro AI-generated entry](../figures/external/interpro2025_fig2_ai_entry_example.jpg)
+
+*Figure. An InterPro entry generated automatically from AI annotations and later reviewed by a curator. From Blum et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+Within the same family-based group, eggNOG 6 provides the hierarchical orthology database that powers eggNOG-mapper. Organizing sequences into nested taxonomic levels helps separate orthologs from paralogs during functional transfer. Version 6.0 expands coverage to 12 535 reference species, broadens functional annotations, and adds new analytical capabilities. The figure below compares the F-score distributions of functional orthologous groups between eggNOG v6 and v7.
+
+![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
+
+The third complementary group brings together ontologies, biochemical reactions, and interaction networks: Gene Ontology knowledgebase (2026), Rhea, and STRING (2025). Sequence and domain hits gain standardized meaning when mapped onto controlled vocabularies and pathway contexts. Because the Gene Ontology knowledgebase (2026) undergoes regular updates and revisions (its 2026 Nucleic Acids Research issue paper also carries a correction notice at doi 10.1093/nar/gkag678), pipelines should pin a specific GO release so enrichment results stay reproducible over time. When exact biochemical reactions are needed, Rhea supplies an expert-curated reaction database used by UniProt for enzyme annotation, mapping EC numbers directly to defined chemical reactions. For network context, STRING (2025) provides protein association networks across thousands of genomes, including Vitis, supporting network-based function inference and enrichment. Its latest update also improves clustered network annotations and distributes downloadable network embeddings for machine learning and cross-species transfer of protein information.
+
+Public reference databases stay reliable because dedicated research groups maintain them over decades. Three investigators closely associated with the infrastructure behind sequence search, family modeling, and association networks appear below: Alex Bateman leads Pfam and Rfam at EMBL-EBI, David Lipman co-authored BLAST and formerly directed NCBI, and Peer Bork leads the development of eggNOG and STRING.
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![David Lipman](../figures/external/P_lipman_2013.jpg)
+
+*Figure. David Lipman, a co-author of BLAST and former director of NCBI. Image: “Paul Ginsparg and David Lipman (cropped).jpg” by Brian Glanz / Open Science Federation, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Ginsparg_and_David_Lipman_(cropped).jpg).*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+The table below summarizes all 11 reference sequence and ontology resources with their links, functional roles, primary papers, corresponding labs, citation tiers, and source evaluation notes. Six databases sit in the standard tier (UniProt 2025, UniRef, InterPro 2025, TAIR, STRING (2025), and Pfam (2025)), three sit in the established tier (Gene Ontology knowledgebase (2026), eggNOG 6, and Rhea), Carbon Annotation Database (CADB) represents a newer preprint resource benchmarked across 42 genomes, and Ensembl Plants has no single representative paper listed. When reporting methods, record the exact local database release alongside the appropriate annual update citation, and consult the primary publication or website directly for entries where no abstract or repository excerpt is listed.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -423,23 +207,59 @@ Reference sequence and ontology databases that the search and naming steps need.
 
 # Chapter 4. Domain and family annotation
 
-*This chapter reproduces [README section 3](../README.md#section-3): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Domain and family annotation in the frame F1 domain step (InterProScan and related data).
-
-**Needs:** a working InterProScan install and its data; this step is slow and is part of default frame F1, but F-L1 does not require finishing IPS the same day. [Data needs by scenario](../README.md#data-needs)
-
-**Clusters:**
-- *HMM signatures* (complementary): InterProScan 6, SMART (2021 update), CDD / CD-Search (2023). InterProScan is the F1 default; use SMART and CDD for signalling and domain-architecture checks.
-- *Family-tree placement* (in order): PANTHER, TreeGrafter. TreeGrafter places proteins onto PANTHER trees for phylogenetic GO assignment.
+Proteins are often modular assemblies of independently folding domains. Even after full-length sequences diverge past the limits of pairwise alignment or undergo domain shuffling, catalytic cores and binding motifs frequently retain recognizable sequence conservation. In the frame F1 domain step, domain and family annotation relies on InterProScan and its accompanying databases to turn those local sequence signatures into standardized family memberships and functional terms. This chapter corresponds to [README section 3](../README.md#section-3), pairing methodological context and benchmark notes with the full tool table covering each resource's primary paper, laboratory, citation tier, and evaluation source. On human PIK3CA, InterPro aligns predictions from multiple member databases along the same polypeptide coordinates, making domain boundaries and overlaps directly comparable.
 
 ![InterPro PIK3CA domains](../docs/figures/catalog/04_interpro_pik3ca_domains.jpg)
 
 *InterPro domain annotation of PIK3CA (Fig. 4). Blum, Andreeva, Florentino et al. 2025, Nucleic Acids Res., Fig. 4, doi:10.1093/nar/gkae1082, PMC11701551, CC BY.*
 
+Running this step locally demands substantial compute and disk preparation. A working InterProScan install paired with its full local signature databases is required up front, and workflow-specific storage requirements are summarized in [Data needs by scenario](../README.md#data-needs). Scanning an entire proteome against tens of thousands of signature models is slow. For that reason, although the step belongs to default frame F1, F-L1 does not require finishing IPS on the same day. Software versioning also warrants careful attention: InterProScan 6 has shipped as a Nextflow workflow across 2025 and 2026 releases, whereas standard citations still reference the 2014 InterProScan 5 publication, and this repository's F1 runner targets v5, so v6 output columns should be verified before switching. Runtime measurements on a human proteome from Blum et al. (2025) illustrate the wall-clock cost of full-database scanning at proteome scale.
+
 ![InterProScan human runtime](../docs/figures/catalog/05_interproscan_human_runtime.jpg)
 
 *InterProScan runtime on a human proteome (Fig. 6). Blum, Andreeva, Florentino et al. 2025, Nucleic Acids Res., Fig. 6, doi:10.1093/nar/gkae1082, PMC11701551, CC BY.*
+
+Selective pressure varies sharply across positions within a protein family. Standard pairwise alignment applies a uniform substitution matrix and fixed gap penalties along the entire sequence, losing sensitivity once sequence identity drops into the twilight zone. A profile hidden Markov model (profile HMM) addresses this limitation by encoding each domain column as a probabilistic network of match, insert, and delete states. At strictly conserved catalytic or structural sites, the model assigns narrow amino acid emission distributions and steep insertion or deletion penalties; across variable surface loops, transition probabilities into insert and delete states remain permissive. That position-specific statistical architecture recovers remote homologs that pairwise searches miss.
+
+![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
+
+Every profile HMM draws its parameters from a curated multiple sequence alignment. Curators assemble representative homologs from a family, align conserved residues into shared columns, and estimate per-site amino acid frequencies alongside empirical insertion and deletion rates. An alignment of mammalian histones makes this positional contrast concrete: residues governing nucleosome assembly and post-translational modification remain invariant across species, while flanking positions tolerate substitutions. Seed alignment quality directly sets model boundaries. Differences in taxonomic sampling and curation rules across seed alignments explain why separate databases occasionally assign distinct coordinates to the same structural region.
+
+![Multiple sequence alignment](../figures/external/SCH_GFA_03_multiple_sequence_alignment_histone.png)
+
+*Figure. A multiple sequence alignment of mammalian histones, with conserved residues marked. Image: “Histone Alignment.png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Histone_Alignment.png).*
+
+No single signature library covers every domain boundary with equal precision. Within the complementary HMM signatures cluster, InterProScan 6, SMART (2021 update), and CDD / CD-Search (2023) divide the workload. InterProScan is the F1 default, executing member databases such as Pfam, PANTHER, SMART, CDD, and Gene3D in one pass and transferring functional annotations through InterPro2GO. Targeted checks against specialized member resources still pay off when domain boundaries or pathway context matter: SMART (2021 update) focuses on signalling and extracellular domains, while CDD / CD-Search (2023) pairs NCBI conserved-domain models with SPARCLE domain architectures. Boundary discrepancies between libraries carry real interpretive consequences. On human PIK3CA, the N345K missense variant sits outside the Pfam C2 domain coordinates yet falls inside the representative CDD C2 domain, showing why cross-checking multiple tracks prevents boundary blind spots.
+
+![Variant on domain tracks](../figures/external/interpro2025_fig5_variant_domain_tracks.jpg)
+
+*Figure. The N345K variant on the domain tracks of human PIK3CA; it lies outside the Pfam C2 domain but inside the representative CDD C2 domain. From Blum et al. 2025, Nucleic Acids Research, Fig. 5, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+Shared domain architecture does not guarantee identical molecular function. After gene duplication, paralogs inside large superfamilies often preserve the same domain layout while diverging in substrate specificity or biological role. To resolve subfamily function, the family-tree placement cluster chains PANTHER and TreeGrafter in order. PANTHER organizes phylogenetic protein families and subfamilies on reference trees with tree-inferred GO annotations, and InterProScan already reports PANTHER hits during default runs. As an optional follow-up step, TreeGrafter grafts query proteins directly onto PANTHER reference trees and propagates GO terms from the nearest annotated ancestor, achieving sharper subfamily assignment and more specific phylogenetic GO annotation than subfamily HMM scoring alone.
+
+Fast-evolving lineages and remote structural homologs still leave proteins without significant HMM or tree hits. Neural sequence models close part of that gap. By learning latent sequence patterns directly from unaligned amino acid strings, deep networks extend functional coverage beyond alignment-dependent profiles. Within InterPro, deep-learning-derived Pfam-N raises annotation coverage across key species and model organisms relative to standard Pfam models. Outside the InterProScan bundle, ProteInfer applies deep convolutional neural networks directly to unaligned sequences to predict Pfam families, Enzyme Commission (EC) numbers, and GO terms, offering a fast check for proteins that return no HMM hits.
+
+![Pfam and Pfam-N coverage](../figures/external/interpro2025_fig7_pfam_pfamn_coverage.jpg)
+
+*Figure. Annotation coverage of Pfam and Pfam-N across key species and model organisms. From Blum et al. 2025, Nucleic Acids Research, Fig. 7, [doi:10.1093/nar/gkae1082](https://doi.org/10.1093/nar/gkae1082), CC BY 4.0, unchanged.*
+
+Modern domain annotation rests on three converging curation traditions. On the sequence-model side, Alex Bateman leads Pfam and Rfam at EMBL-EBI, sustaining the curated seed-alignment and profile-HMM framework behind routine family classification. On the structural side, Janet Thornton helped establish protein structure analysis and the CATH fold classification, linking three-dimensional fold architecture to sequence-based domain repositories. On the signalling and systems side, Peer Bork led SMART alongside eggNOG and STRING, connecting modular domain analysis with orthologous groups and protein interaction networks.
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
+
+*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+The table below compiles all six tools and databases covered in this chapter. Each row summarizes the tool's role in frame F1, intended use, primary publication, corresponding laboratory, citation tier, and evaluation source for quick reference when building or auditing a domain-annotation workflow.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -453,20 +273,21 @@ Domain and family annotation in the frame F1 domain step (InterProScan and relat
 
 # Chapter 5. Orthology-based names, GO and KEGG
 
-*This chapter reproduces [README section 4](../README.md#section-4): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Structural annotation defines coding loci; functional annotation puts biological meaning on them. Using orthology assignments or sequence similarity, annotators attach gene names, Gene Ontology (GO) terms, and KEGG pathway memberships to predicted proteins. This chapter builds on [README section 4](../README.md#section-4) in the repository, consolidating the methodological context and full tool catalog across whole annotation frames: the F1 orthology step, the fast frame F2, the EnTAP frame F3, the F4 readable-name workflow, and the F5 de novo transcriptome path.
 
-Orthology or similarity-based names, GO and KEGG, including whole frames (F1 orthology step, fast frame F2, EnTAP frame F3, F4 readable names).
+Running these workflows starts with preparing local reference databases. The baseline requirement is the eggNOG-mapper database; projects that also generate readable gene descriptions add optional AHRD / PANNZER inputs, with exact input combinations listed under [Data needs by scenario](../README.md#data-needs). Regardless of alignment stringency, any GO term assigned automatically by software carries the Inferred from Electronic Annotation (IEA) evidence code and remains distinct from experimentally curated annotations.
 
-**Needs:** the eggNOG-mapper database (and, for names, optional AHRD / PANNZER inputs). Machine-assigned GO remains electronic evidence (IEA). [Data needs by scenario](../README.md#data-needs)
+Across the twelve tools in this chapter, functional roles divide cleanly into three clusters. Within the orthology and placement cluster, the three tools complement one another across distinct stages. In F1, eggNOG-mapper v2 is the default source for GO, KEGG, and EC annotations while also supplying gene names and COG classifications. OMAmer takes an alignment-free approach for quick placement into OMA hierarchical orthologous groups, resolving subfamilies rapidly and powering OMArk underneath. FANTASIA operates via protein embedding similarity across whole proteomes and applies strictly to proteins that return no homology hits. By contrast, AHRD, PANNZER2, and Sma3s v2 form a cluster of mutually interchangeable tools for readable names. AHRD is the F4 default for distilling Human Readable Descriptions from BLAST results, PANNZER2 outputs scored GO predictions alongside free-text descriptions, and Sma3s v2 searches against UniProt to assign GO terms, keywords, and metabolic pathways in an unattended run.
 
-**Clusters:**
-- *Readable names* (alternatives): AHRD, PANNZER2, Sma3s v2. AHRD is the F4 default; PANNZER2 adds scored GO predictions.
-- *All-in-one suites* (alternatives): EnTAP, Trinotate, Blast2GO, FA-nf, GOMAP, TRAPID 2.0. Alternatives to F1 rather than add-ons: EnTAP (F3), Trinotate (F5); GOMAP is plant-focused, and Blast2GO is commercial.
-- *Orthology and placement* (complementary): eggNOG-mapper v2, OMAmer, FANTASIA. eggNOG-mapper v2 is the F1 default for GO, KEGG and EC; OMAmer for quick family placement; FANTASIA only for proteins with no homology hits.
+The third cluster comprises six all-in-one suites: EnTAP, Trinotate, Blast2GO, FA-nf, GOMAP, and TRAPID 2.0. These pipelines are standalone alternatives to F1, never add-ons layered after it. EnTAP anchors the F3 frame for non-model eukaryotic de novo transcriptomes by combining sequence filtering, similarity search, contaminant flagging, eggNOG, and InterPro, although its GitHub repository has been archived since 2025-01. Trinotate anchors the F5 path for de novo transcriptome peptides, collecting BLAST, Pfam, SignalP, and GO outputs into SQLite. For plant datasets, GOMAP combines sequence similarity, domain calls, and mixed-method predictors into unified plant GO sets, whereas TRAPID 2.0 provides web-based taxonomic and functional annotation backed by PLAZA reference genomes. Rounding out the group, FA-nf chains BLAST, InterProScan, KEGG, and signal-peptide prediction inside Nextflow, while Blast2GO, long a staple of BLAST-driven GO mining, is commercial software now integrated into OmicsBox.
+
+Throughput sets a hard practical limit on genome-wide annotation. Pairwise alignment against comprehensive protein databases becomes expensive once a proteome or metagenome scales to tens or hundreds of thousands of sequences. Because eggNOG-mapper v2 maps queries onto precomputed orthologous groups and optimizes search and assignment for massive genomic and metagenomic sets, it cuts wall-clock runtime substantially compared with conventional annotators, making it the default F1 workhorse.
 
 ![eggNOG-mapper v2 runtime](../docs/figures/catalog/01_eggnogmapper_v2_runtime.jpg)
 
 *eggNOG-mapper v2 runtime compared with other annotators (Fig. 2). Cantalapiedra et al. 2021, Mol. Biol. Evol., Fig. 2, doi:10.1093/molbev/msab293, PMC8662613, CC BY.*
+
+Speed is one dimension; annotation specificity is another. InterProScan infers function from conserved domains and family signatures, which typically yield broad, conservative GO terms. By anchoring each query within a precomputed orthologous group and transferring terms exclusively from inferred orthologs, eggNOG-mapper filters out divergence introduced by distant paralogs and often recovers finer-grained GO annotations. In practice, domain-based and orthology-based calls complement each other well. The next two figures compare eggNOG-mapper directly against InterProScan and trace how GO terms are propagated step by step on a worked example.
 
 ![eggNOG-mapper versus InterProScan](../docs/figures/catalog/02_eggnogmapper_vs_interproscan.jpg)
 
@@ -475,6 +296,30 @@ Orthology or similarity-based names, GO and KEGG, including whole frames (F1 ort
 ![eggNOG-mapper GO example](../docs/figures/catalog/03_eggnogmapper_rhogap1_go.jpg)
 
 *eggNOG-mapper GO assignment on a worked example (Fig. 4). Huerta-Cepas et al. 2017, Mol. Biol. Evol., Fig. 4, doi:10.1093/molbev/msx148, PMC5850834, CC BY.*
+
+The rationale for orthology-based transfer rests on how genes diverge through evolution. Speciation splits a single ancestral locus into orthologs across descendant lineages, and those copies generally preserve the ancestral biochemical role. Gene duplication creates paralogs within a genome; freed from strict purifying selection, duplicate copies frequently undergo subfunctionalization or neofunctionalization. Analogs arise independently through convergent evolution and share function without common descent. Separating orthologs from paralogs and analogs prevents automated pipelines from transferring diverged paralogous labels onto an unrelated functional copy.
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+Any orthology-based annotator is only as reliable as its underlying reference clusters. As taxonomic sampling expands, orthologous group boundaries and functional coherence must be re-evaluated across database releases. Benchmarking F-score distributions for functional orthologous groups between eggNOG v6 and v7 quantifies how accurately and consistently functional terms map onto each cluster, giving users a concrete gauge of annotation quality across lineages.
+
+![eggNOG functional group F-scores](../figures/external/eggnogv7_fig2_functional_og_fscores.jpg)
+
+*Figure. F-score distribution of functional orthologous groups in eggNOG v6 and v7. From Hernández-Plaza et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkaf1249](https://doi.org/10.1093/nar/gkaf1249), CC BY 4.0, unchanged.*
+
+Modern orthology annotation builds on two closely linked milestones in comparative genomics. Eugene Koonin introduced the Clusters of Orthologous Groups (COG), establishing systematic cross-species orthology clustering as a practical standard for classifying gene function. Peer Bork and colleagues subsequently extended that principle through eggNOG and STRING, scaling precomputed hierarchical orthology and protein interaction networks to handle modern genomic and metagenomic volumes.
+
+![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
+
+*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
+The table below summarizes all twelve tools covered in this chapter. For each software package, it records the default or alternative role across frames, primary use case, original publication, corresponding laboratory, citation tier, and source-backed evaluation notes alongside repository maintenance dates to support side-by-side selection.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -494,16 +339,33 @@ Orthology or similarity-based names, GO and KEGG, including whole frames (F1 ort
 
 # Chapter 6. Machine-learning GO prediction
 
-*This chapter reproduces [README section 5](../README.md#section-5): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Machine-learning Gene Ontology (GO) predictors are optional add-ons applied after frame F1, and they do not replace F1. Drawn from [README section 5](../README.md#section-5), this chapter brings together the section notes, the full tool table listing papers, laboratories, authority tiers, and evaluations, and the benchmark summary, with links pointing back into the repository. When frame F1 leaves annotation gaps across a proteome, these models can propose candidate functional terms directly from protein sequence or predicted conformation. Most tools require only the protein sequences paired with their own pretrained models; complete input requirements across workflows appear under [data needs by scenario](../README.md#data-needs).
 
-Machine-learning GO prediction. Optional add-ons after frame F1, not a replacement for F1.
+The ten predictors in this chapter fall into two interchangeable clusters defined by their input representation. The first cluster covers sequence and protein language-model predictors: DeepGO-SE, GoPredSim, SPROF-GO, TALE, NetGO 3.0, ProtGO, AltereGO, and DeepGOPlus. Older architectures such as DeepGOPlus pair convolutional neural networks with DIAMOND sequence searches and are kept primarily to reproduce older tables. Newer methods rely on learned embeddings, ontology structure, or multi-source integration. GoPredSim transfers GO terms by embedding similarity using SeqVec or ProtT5, DeepGO-SE frames prediction as approximate semantic entailment over ESM2 embeddings and GO axioms, SPROF-GO combines protein language-model features with homology-based label diffusion, and TALE jointly embeds sequences and GO labels with a Transformer so it can rank rarely annotated terms. NetGO 3.0, ProtGO, and AltereGO expand this cluster through a protein language-model web server, multi-modal fusion of text, taxonomy, and the GO graph, or score-level fusion across ESM2, ProtT5, Ankh, and ProstT5-3Di. To fill annotation gaps left by F1, prefer DeepGO-SE or GoPredSim. Keep all machine-learning GO predictions in a separate evidence column so they remain distinct from F1 calls.
 
-**Needs:** usually only the proteins, plus the tool’s own models. These are optional add-ons after frame F1, not a replacement for F1. [Data needs by scenario](../README.md#data-needs)
+The second interchangeable cluster consists of structure-aware predictors, represented by DeepFRI and DPFunc. Three-dimensional protein folds often diverge more slowly than primary amino acid sequences, making structural features useful for divergent protein families where sequence similarity alone loses sensitivity. Both methods require predicted 3D structures generated in section 13. DeepFRI applies graph convolutional networks to combine 3D structure with sequence, and its scaled workflow, metagenomic-DeepFRI, extends that framework to large protein sets, while DPFunc incorporates domain guidance into 3D structural representation learning. The three benchmark figures below illustrate method performance across summary metrics, single-protein ontology graphs, and blind community evaluation.
 
-**Clusters:**
-- *Sequence and language-model predictors* (alternatives): DeepGO-SE, GoPredSim, SPROF-GO, TALE, NetGO 3.0, ProtGO, AltereGO, DeepGOPlus. Prefer DeepGO-SE or GoPredSim to fill gaps left by F1; use DeepGOPlus mainly to reproduce older tables. Keep ML GO predictions in a separate evidence column.
-- *Structure-aware predictors* (alternatives): DeepFRI, DPFunc. Require predicted structures (section 13); useful for divergent protein families.
+![Machine learning pipeline for Gene Ontology prediction](../figures/external/GFA_06_S03_ml_go_prediction_pipeline.png)
 
+*Figure: Machine learning and deep learning workflow for Gene Ontology prediction. Multimodal features from protein language model embeddings, 3D structures and domains, and interaction networks feed a multi-label classifier, followed by GO DAG true-path correction enforcing P(parent) >= P(child) on the final probabilities. Schematic drawn for this book.*
+
+![NetGO 3.0 benchmark](../figures/external/netgo3_2023_fig1_benchmark_fmax_smin.jpg)
+
+*Figure. Fmax and Smin of NetGO 3.0 and baseline methods across the three GO aspects. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 1, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
+Dataset-wide Fmax and Smin scores capture overall ranking accuracy, yet practical utility on an individual protein also depends on where predictions fall along the GO directed acyclic graph (DAG). Broad ancestor terms near the root are easier to call consistently, whereas deeper, more specific biological-process terms separate methods through false positives and missed branches.
+
+![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
+
+Benchmarks reported inside individual method papers can reflect specific train-test splits, so blind community challenges provide a stricter check on generalization to newly annotated proteins. In CAFA3, the top-performing methods are evaluated against Naive and BLAST baselines across molecular function, biological process, and cellular component using Fmax and precision-recall curves.
+
+![CAFA3 Fmax across GO ontologies](../figures/external/GFA_06_S05_cafa3_2019_fig3_fmax_top_methods.jpg)
+
+*Figure. CAFA3 benchmark: Fmax of the top-performing methods in the three GO ontologies (molecular function, biological process and cellular component), with bootstrap 95% confidence intervals, and the corresponding precision-recall curves; Naive and BLAST baselines are shown for comparison. From Zhou et al. 2019, Genome Biology, Fig. 3, [doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8), CC BY 4.0, unchanged.*
+
+The table below compiles all ten predictors alongside the CAFA3 assessment reference, detailing each tool's role, primary use case, original publication, corresponding laboratory, citation tier, and evaluation source.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -519,23 +381,46 @@ Machine-learning GO prediction. Optional add-ons after frame F1, not a replaceme
 | [TALE](https://github.com/Shen-Lab/TALE) | alternative | Transformer model that jointly embeds sequences and GO labels so it can rank rarely annotated terms. | [Bioinformatics 2021](https://doi.org/10.1093/bioinformatics/btab198) | Yang Shen (Texas A&M University) | established · 178 | Authors: “Combining TALE and a sequence similarity-based method, TALE+ outperformed competing methods when only sequence input is available.”; GitHub last push 2024-12 |
 | [CAFA3 assessment](https://biofunctionprediction.org/cafa/) | reference | Community assessment of protein function prediction methods. | [Genome biology 2019](https://doi.org/10.1186/s13059-019-1835-8) | Iddo Friedberg (Iowa State University) | standard · 561 | Authors: “We conclude that while predictions of the molecular function and biological process annotations have slightly improved over time, those of the cellular component have not.” |
 
-> Benchmark note: CAFA3: molecular-function and biological-process prediction improved slightly over earlier CAFA rounds while cellular component did not, and the top methods still leave much room for improvement (doi:10.1186/s13059-019-1835-8). Treat machine-learning GO calls as candidates.
+Community evaluation sets clear expectations for how these outputs should be used. In CAFA3, prediction accuracy for molecular function and biological process improved slightly over earlier CAFA rounds, whereas cellular component showed no gain, and even the top methods still leave much room for improvement (doi:10.1186/s13059-019-1835-8). Treat machine-learning GO calls strictly as candidate annotations, and keep them separated from frame F1 evidence so downstream enrichment and functional interpretation can filter by provenance.
 
 
 # Chapter 7. Pathways, KO and EC
 
-*This chapter reproduces [README section 6](../README.md#section-6): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Single-gene functional labels do not by themselves capture metabolic organization. This chapter covers pathway, KO (KEGG Orthology), and EC annotation across F1+ Kofam, frame F6 MapMan, and related add-ons. It expands on the section notes and benchmark notes in [README section 6](../README.md#section-6), keeping all links pointing back into the repository and compiling the full tool table with papers, labs, tiers, and evaluations at the end.
 
-Pathways, KO and EC (F1+ Kofam, frame F6 MapMan, and related add-ons).
+![Hierarchical mapping from orthologous genes to KO, EC and metabolic reaction](../figures/external/GFA_07_S03_ortholog_ko_ec_reaction_mapping.png)
 
-**Needs:** for Kofam / KO, a hidden-Markov model set and its score thresholds; for MapMan (F6), a Mercator4 result (web or local — see `docs/MERCATOR_WHEN.md`). KEGG redistribution rules are `[待确认]` and are not assumed here. [Data needs by scenario](../README.md#data-needs)
+*Figure: Hierarchical mapping from cross-species orthologous genes to a species-independent KEGG Orthology group (K00001), its four-level Enzyme Commission number (EC 1.1.1.1), and the catalyzed metabolic reaction step. Schematic drawn for this book.*
 
-**Clusters:**
-- *KO assignment* (alternatives): KofamKOALA / KofamScan, BlastKOALA / GhostKOALA, KAAS. KofamScan runs locally (F1+ optional); BlastKOALA and KAAS are web-based alternatives.
-- *Plant pathway frames and enzyme reference* (complementary): MapMan4 / Mercator4, Plant Reactome (2024), Plant Metabolic Network / E2P2, Pathway Tools, MetaCyc, KEGG (2025 NAR), BRENDA. Mercator4 (F6) for plant BINs; E2P2 predicts enzymes and Pathway Tools then builds a grape pathway database; BRENDA is the enzyme reference for checking EC calls.
-- *EC predictors* (alternatives): DeepEC, CLEAN, EZpred, ProteEC-CLA. CLEAN first for enzymes without KO; check the calls against BRENDA.
-- *Completeness and clusters* (complementary): KEGG Mapper, kegg-pathways-completeness, plantiSMASH 2.0. Assess pathway completeness from KO sets; use plantiSMASH for biosynthetic gene clusters.
+Reference inputs must be staged before annotation begins. Running Kofam / KO requires a hidden-Markov model set together with its score thresholds. Deploying MapMan (F6) depends on a Mercator4 result generated through either the web server or a local installation; criteria for choosing between them are documented in `docs/MERCATOR_WHEN.md`. KEGG redistribution rules remain `[待确认]` and are not assumed here. For a full breakdown of required files across workflows, see [Data needs by scenario](../README.md#data-needs).
 
+KO assignment tools are interchangeable alternatives that differ in search strategy and execution mode. KofamKOALA / KofamScan assigns KO numbers using adaptive-threshold profile HMMs, pairing fast execution with accuracy comparable to top-performing KO tools. Because KofamScan runs locally, it fits directly as an optional F1+ step inside batch pipelines. When browser submission is preferred, BlastKOALA / GhostKOALA and KAAS provide web-based alternatives: BlastKOALA and GhostKOALA rely on sequence similarity, whereas KAAS assigns KO numbers via bidirectional best hits and reconstructs pathway maps. Annotation counts and runtime differ substantially across these methods.
+
+![DeepKOALA comparison](../figures/external/deepkoala2026_fig4_performance_efficiency.webp)
+
+*Figure. DeepKOALA compared with KofamScan, GhostKOALA and BlastKOALA in annotation counts and runtime. From Yu et al. 2026, Briefings in Bioinformatics, Fig. 4, [doi:10.1093/bib/bbag445](https://doi.org/10.1093/bib/bbag445), CC BY 4.0, unchanged.*
+
+General KO catalogs rarely capture every plant-specific physiological process on their own. Plant pathway frames and enzyme references are therefore complementary resources. Under frame F6, MapMan4 / Mercator4 assigns genes to plant-specific functional BINs, giving finer resolution for plant biology. Plant Reactome (2024) offers curated reference pathways anchored in rice (*Oryza sativa*) and projects them through gene orthology across 129 additional species, spanning single-cell photoautotrophs, non-vascular plants, and higher plants. When a project requires a dedicated grape pathway database, Plant Metabolic Network / E2P2 and Pathway Tools work in sequence: E2P2 predicts enzymes first, and Pathway Tools then constructs the organism-specific pathway/genome database following the same PMN workflow behind PlantCyc.
+
+![Plant MapMan and Mercator4 bin hierarchy versus KO and EC catalogs](../figures/external/GFA_07_S05_mapman_mercator4_bins_vs_ko_ec.png)
+
+*Figure: Comparison of the plant-focused MapMan and Mercator4 hierarchical bin tree with general KO and EC catalogs. MapMan provides curated plant physiology bins for photosynthesis, phytohormone signaling, and cell wall biosynthesis, complementing cross-kingdom KO and EC annotations. Schematic drawn for this book.*
+
+Three cross-species reference databases backstop these plant-focused frameworks. KEGG (2025 NAR) provides the current reference citation for KO and metabolic pathway mapping within the resource founded by Minoru Kanehisa. MetaCyc curates metabolic pathways and enzymes across life, enabling pathway comparisons beyond plants. BRENDA compiles comprehensive enzyme function and EC data and is the enzyme reference for checking predicted EC calls. Each database covers a distinct layer of biochemical evidence.
+
+![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
+Candidate enzymes frequently remain without a KO assignment after homology searches. For these proteins, dedicated EC predictors offer interchangeable alternatives, including DeepEC, DeepECtransformer, CLEAN, EZpred, and ProteEC-CLA. In practice, CLEAN is the first choice for enzymes without KO hits, with all predicted calls checked against BRENDA. CLEAN relies on contrastive learning to assign EC numbers with higher accuracy, reliability, and sensitivity than BLASTp. DeepEC and DeepECtransformer likewise predict EC numbers directly from protein sequences at high throughput, using a deep-learning framework and a Transformer architecture respectively. Newer models target divergent sequences: EZpred (*Advanced Science* 2026) draws on unlabeled sequence homologs and raises the F1-score by at least 34% over earlier models on test enzymes with < 30% sequence identity to training proteins, while ProteEC-CLA pairs contrastive learning with agent attention on ESM2 to improve feature extraction and make better use of unlabeled data.
+
+Once KO sets are in hand, downstream analysis shifts from single-gene labels to pathway completeness and genomic clustering. The tools in this group are complementary, combining KEGG Mapper, kegg-pathways-completeness, and plantiSMASH 2.0. KEGG Mapper projects KO lists onto KEGG pathways, BRITE hierarchies, and modules, while kegg-pathways-completeness computes module completeness directly from KO presence or absence. Plant biosynthetic gene clusters (BGCs) fall outside standard KO mapping and are detected with plantiSMASH 2.0. Version 2.0 adds substrate prediction for selected enzyme families, promoter TF site analysis, and a built-in database of ~30k BGCs across 430 genomes, producing visual summaries that include cluster overviews, coexpression heatmaps, and hive plots.
+
+![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
+The table below summarizes every tool and reference database covered in this chapter. Each row lists the tool's role, primary use case, original publication, corresponding laboratory, citation tier, and evaluation excerpt from the source paper or repository.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -561,20 +446,55 @@ Pathways, KO and EC (F1+ Kofam, frame F6 MapMan, and related add-ons).
 
 # Chapter 8. Multi-genome orthology
 
-*This chapter reproduces [README section 7](../README.md#section-7): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Orthogroups across genomes. Frame F7 annotates orthogroup representatives, not every gene.
-
-**Needs:** protein FASTA from each genome in the panel. Frame F7 annotates orthogroup representatives, not every gene. [Data needs by scenario](../README.md#data-needs)
-
-**Clusters:**
-- *Orthogroup inference* (alternatives): OrthoFinder 3, SonicParanoid2, Broccoli, Proteinortho6, FastOMA. OrthoFinder 3 is the F7 default; use FastOMA or SonicParanoid2 for very large panels.
-- *Reference catalogues* (complementary): PLAZA 5.0, OrthoDB v12, OMA browser 2024, PhylomeDB V5, OrthoVenn3. Cross-check orthogroups against plant and tree-based references.
-- *Family evolution* (in order): OrthoFinder 3 or SonicParanoid2 or Broccoli or Proteinortho6 or FastOMA, CAFE 5. Fix orthogroups first, then estimate expansion and contraction with CAFE 5.
+Comparative studies across multiple genomes normally begin by grouping genes into cross-species orthogroups. This chapter draws together the tool descriptions, provenance records, and benchmark guidance covered in [README section 7](../README.md#section-7). Before launching an analysis, assemble a protein FASTA file for every genome in the panel, following the upstream formatting conventions summarized under [Data needs by scenario](../README.md#data-needs). In Frame F7, functional annotation targets a single representative sequence per orthogroup instead of running on every individual gene across all assemblies. That choice cuts redundant compute sharply. Under the F7 default workflow, OrthoFinder 3 takes a set of proteomes and produces orthogroups, rooted gene trees, a species tree, and inferred gene duplication events within a single run.
 
 ![OrthoFinder Chordata](../docs/figures/catalog/06_orthofinder_chordata_summary.jpg)
 
 *OrthoFinder summary for a Chordata example (Fig. 3). Emms and Kelly 2019, Genome Biol., Fig. 3, doi:10.1186/s13059-019-1832-y, PMC6857279, CC BY.*
+
+Interpreting these outputs requires keeping three distinct evolutionary categories apart. Orthologs trace back to a speciation event, so they sit in different lineages descended from a common ancestor and tend to conserve ancestral biochemical roles. Paralogs arise from gene duplication within a lineage, after which duplicate copies may diverge into new functions, partition ancestral functions, or become lost; in multi-species comparisons, paralogs often complicate the assignment of one-to-one counterparts. Analogs share no common ancestral sequence at all, acquiring similar structures or functions through convergent evolution. Sequence similarity alone cannot separate these categories. Accurate classification depends on placing duplication and speciation events onto an explicit phylogenetic tree.
+
+![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
+
+*Figure. Orthologs, paralogs and analogs, separated by gene duplication and speciation events. Image: “Ortholog paralog analog examples.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg).*
+
+Several alternative pipelines can infer orthogroups, and each reflects a different balance between phylogenetic modeling and graph-based speed. Early comparative studies relied heavily on OrthoMCL, which applies Markov clustering to sequence similarity graphs; it remains widely cited, although new projects have largely moved to OrthoFinder. Frame F7 defaults to OrthoFinder 3, whose v3.x releases adopt FAMSA multiple sequence alignment to improve both accuracy and scalability across larger datasets. Alternative tools in this group include Broccoli, which combines phylogenetic trees with network label propagation; Proteinortho6, a graph-based detector built for large datasets; SonicParanoid2, which brings machine learning and protein language models into fast orthology inference; and FastOMA, which achieves linear scaling through OMAmer placement. Teams wishing to run the OMA algorithm locally on their own genomes and transcriptomes, optionally combined with public OMA genomes, can also use OMA standalone. Group boundaries differ markedly across methods. On benchmark suites such as OrthoBench, phylogenetic and graph-based approaches strike distinct balances between precision and recall.
+
+![OrthoBench comparison](../figures/external/orthofinder2026_fig2_orthobench.webp)
+
+*Figure. Orthogroup inference tools compared on OrthoBench across seven metrics, with an overall rank score. From Emms et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+Beyond clustering accuracy, computational cost often dictates which pipeline is practical on a real project. Conventional all-versus-all sequence comparisons grow quadratically with the number of input proteomes, pushing runtime and peak memory rapidly toward cluster limits once panels expand into hundreds or a thousand genomes. Scaling bottlenecks appear quickly as taxon sampling grows. For very large panels, Frame F7 therefore switches from the default to FastOMA or SonicParanoid2. FastOMA relies on OMAmer placement for linear scaling, allowing thousands of eukaryotic genomes to be processed within a day, while SonicParanoid2 uses machine learning and language models to avoid slow all-versus-all alignments and handle proteins with complex domain architectures.
+
+![Orthology tool runtime and memory](../figures/external/orthofinder2026_fig4_runtime_memory.webp)
+
+*Figure. Runtime and peak memory of orthology inference tools as the number of input proteomes grows from 2 to 1,024. From Emms et al. 2026, Nature Methods, Fig. 4, [doi:10.1038/s41592-026-03126-6](https://doi.org/10.1038/s41592-026-03126-6), CC BY 4.0, unchanged.*
+
+Sequence similarity and single-gene trees still leave ambiguities in plant lineages shaped by repeated whole-genome duplications. Following polyploidization, differential gene fractionation and local tandem amplification frequently leave multiple paralogous copies separated by minimal sequence divergence. Positional context helps resolve those ties. Combining orthogroup clustering with chromosomal gene order lets researchers separate syntenic orthologs that occupy conserved ancestral loci from transposed copies, while directly measuring how often a reference gene model lacks a syntenic ortholog in related genomes. The riparian synteny map produced by GENESPACE across eight grass genomes shows how combining orthology with genomic collinearity sharpens cross-species comparisons.
+
+![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
+
+Local de novo orthogroups benefit from external validation against complementary reference catalogues. In plant comparative genomics, PLAZA 5.0 integrates gene families, orthology assignments, and GO or InterPro functional projections. For broader taxonomic cross-checks, OrthoDB v12 maintains hierarchical orthologs paired with functional descriptors, while OMA browser 2024 provides an updated orthology knowledgebase spanning genomes and gene families. PhylomeDB V5 supplies genome-wide catalogues of gene trees and tree-based orthology predictions, offering an independent check on clusters built from similarity graphs. When a quick browser-based analysis is preferred, OrthoVenn3 clusters and compares orthologous groups across multiple genomes with Venn diagrams, phylogenetic views, collinearity checks, and expansion or contraction summaries. External cross-checking exposes over-clustering and split families early. The practice of organizing homologous genes into curated evolutionary groups began with Eugene Koonin, whose Clusters of Orthologous Groups (COG) established the earliest classification framework for comparative functional annotation.
+
+![Eugene Koonin](../figures/external/P_koonin_2013.jpg)
+
+*Figure. Eugene Koonin, who developed the Clusters of Orthologous Groups (COG). Image: “Eugene Koonin.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eugene_Koonin.jpg).*
+
+Every orthology pipeline, whether rooted in similarity graphs or explicit gene trees, rests on dependable sequence alignment. Multiple sequence alignments govern the stability of inferred gene tree topologies and set the sensitivity ceiling for recovering distant homologs across divergent taxa. Alignment accuracy constrains every downstream step. Des Higgins created the Clustal family of multiple sequence alignment programs, whose progressive alignment strategy turned large-scale protein comparisons into a routine part of evolutionary genomics.
+
+![Des Higgins](../figures/external/P_deshiggins_ismb2015.jpg)
+
+*Figure. Des Higgins, author of the Clustal multiple sequence alignment programs. Image: “Des Higgins ISMB 2015.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Des_Higgins_ISMB_2015.jpg).*
+
+As orthology methods multiplied, standardized benchmarking became equally necessary alongside faster clustering code. Because the true evolutionary history of natural gene families is rarely known directly, and downstream tasks place very different weights on precision versus recall, ad hoc comparisons on a single dataset rarely generalize. Shared community benchmarks provide the missing yardstick. Christophe Dessimoz has contributed extensively to orthology inference and the OMA orthology database while helping build the Quest for Orthologs community, which maintains open evaluation standards across competing tools.
+
+![Christophe Dessimoz](../figures/external/P_christophedessimoz_ismbeccb2019.jpg)
+
+*Figure. Christophe Dessimoz, who works on orthology inference and the OMA orthology database and contributes to the Quest for Orthologs community. Image: “Christophe Dessimoz ISMBECCB19-108 (48722254541).jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Christophe_Dessimoz_ISMBECCB19-108_(48722254541).jpg).*
+
+Once orthogroups are fixed, the workflow moves sequentially into gene family evolution. In practice, users first infer orthogroup counts with OrthoFinder 3, SonicParanoid2, Broccoli, Proteinortho6, or FastOMA, and then pass the resulting family-size table and a species tree to downstream models that estimate branch-specific expansion and contraction. The two steps depend strictly on one another. CAFE 5 is the standard choice for this stage, adding improved multithreading, explicit modeling of among-family rate variation via gamma-distributed rate categories, and command-line flags that eliminate auxiliary wrapper scripts. Two complementary options cover related statistical formulations: Count models gene family gain, loss, and size evolution along a tree by parsimony or likelihood, and BadiRate estimates gene family birth, death, and innovation rates per branch under a likelihood framework. The table below gathers all 16 orthology inference tools, reference catalogues, family evolution packages, and benchmark resources discussed in this chapter, together with their assigned roles, original papers, corresponding laboratories, citation tiers, and source notes.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -595,22 +515,44 @@ Orthogroups across genomes. Frame F7 annotates orthogroup representatives, not e
 | [Count](https://www.iro.umontreal.ca/~csuros/gene_content/count.html) | alternative | Gene family gain/loss and size evolution on a tree by parsimony or likelihood. | [Bioinformatics 2010](https://doi.org/10.1093/bioinformatics/btq315) | Miklós Csűös (Université de Montréal) | standard · 506 | no abstract or repo text available; see paper |
 | [BadiRate](https://github.com/fgvieira/badirate) | alternative | Likelihood estimates of gene family birth, death and innovation rates per branch. | [Bioinformatics 2011](https://doi.org/10.1093/bioinformatics/btr623) | Julio Rozas (Institut de Recerca de la Biodiversitat de la Universitat de Barcelona) | established · 133 | Authors: “We have assessed the accuracy of BadiRate by computer simulations, and have also illustrated its functionality by analyzing a representative empirical dataset.”; GitHub last push 2020-08 |
 
-> Benchmark note: The Quest for Orthologs benchmark service compares orthology methods on 20 benchmarks with different precision-recall trade-offs; pick the method that does best on the benchmark closest to your use (doi:10.1038/nmeth.3830).
+Selecting a pipeline among these options should track the downstream biological question instead of a single summary score. The Quest for Orthologs benchmark service evaluates orthology inference methods across 20 benchmarks that expose distinct trade-offs between precision and recall (doi:10.1038/nmeth.3830). No single algorithm leads across every test. Projects building species trees from high-confidence single-copy orthologs should favor methods that score cleanly on precision-oriented benchmarks, whereas whole-proteome functional transfer or gene family inventories call for balancing recall with panel size and choosing the tool that performs strongest on the benchmark closest to the intended use.
 
 
 # Chapter 9. Localization and topology
 
-*This chapter reproduces [README section 8](../README.md#section-8): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Where a protein resides inside or outside the cell sets the boundaries of its biological function. Within a genome annotation pipeline, predicting signal peptides, transmembrane topology, and subcellular localization belongs to the F1+ add-on layer. The sections below expand on [README section 8](../README.md#section-8), bringing together its workflow notes, primary papers, corresponding laboratories, authority tiers, source evaluations, and benchmark observations with links back into the repository. Newly translated polypeptides carry N-terminal sorting signals or hydrophobic transmembrane segments that steer them into the endoplasmic reticulum and Golgi secretory pathway or anchor them within organelles such as plastids, mitochondria, and the nucleus. Pairing these spatial and topological calls with sequence-similarity annotations grounds functional hypotheses in actual cellular compartments and membrane architectures.
 
-Signal peptides, topology and subcellular localization (F1+ add-ons).
+Input requirements for this stage stay minimal. Running predictors such as SignalP, TargetP, and related tools normally requires only the predicted protein sequences, as summarized in [Data needs by scenario](../README.md#data-needs). Output management follows an equally strict convention: append all signal peptide, membrane topology, and compartment calls directly as F1+ add-on columns inside the primary functional annotation table, and never spin them off into a second master table. Keeping every per-gene attribute in one table prevents identifier drift and simplifies downstream filtering for secreted candidates or membrane receptors.
 
-**Needs:** usually only the proteins (SignalP, TargetP and similar). Keep these as F1+ add-on columns, not as a second master table. [Data needs by scenario](../README.md#data-needs)
+![Secretory pathway organelles](../figures/external/SCH_GFA_06_secretory_pathway_organelles.png)
 
-**Clusters:**
-- *Signal peptide and topology* (complementary): SignalP 6.0, DeepTMHMM or TMbed or TMHMM 2.0 or Phobius. SignalP 6.0 for signal peptides plus one topology tool: DeepTMHMM or TMbed by default, TMHMM 2.0 only to reproduce older tables. Phobius and TMbed also call signal peptides.
-- *Organelle targeting* (alternatives): TargetP 2.0, LOCALIZER, DeepLoc 2.1, WoLF PSORT. Use TargetP 2.0 for plastid and mitochondrial targeting, and DeepLoc 2.1 for multi-compartment calls.
-- *Plant secretome* (in order): SignalP 6.0, ApoplastP. After SignalP, ApoplastP separates apoplastic proteins.
+*Figure. Organelles of the secretory pathway, the route behind many subcellular localization predictions. Image: “Organelles of the Secretory Pathway.png” by Holly Fischer, University of Michigan, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Organelles_of_the_Secretory_Pathway.png).*
 
+Across the secretory pathway and cellular membrane systems, localization tools fall into three operational clusters: signal peptide and transmembrane topology, organelle targeting, and plant secretome refinement. Signal peptide detection and transmembrane topology work best as a complementary pair. The hydrophobic core of an N-terminal signal peptide closely resembles a first transmembrane alpha-helix, so running one predictor in isolation risks misclassifying a secreted protein as a single-pass membrane protein. Standard practice therefore pairs SignalP 6.0 for default signal peptide prediction with one dedicated topology predictor to resolve membrane spans and orientation. Built on a protein language model, SignalP 6.0 identifies all five signal peptide types along with their cleavage sites and extends cleanly to metagenomic datasets.
+
+![Signal peptide types](../figures/external/GFA_09_S04_signalp6_five_signal_peptide_types_fig1.jpg)
+
+*Figure. Region structure of the five signal peptide types distinguished by SignalP 6.0. From Teufel et al. 2022, Nature Biotechnology, Fig. 1, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+For transmembrane topology prediction, DeepTMHMM and TMbed are the two default choices. DeepTMHMM applies a deep-learning protein language model to detect and predict the topology of both alpha-helical and beta-barrel membrane proteins, resolving inside and outside segment orientations across the lipid bilayer. TMbed draws on ProtT5 embeddings to predict transmembrane helices, beta-barrels, and signal peptides simultaneously; it processes whole proteomes within hours on a single consumer-grade desktop machine while matching or surpassing methods that rely on evolutionary information from multiple sequence alignments (MSAs). Among alternatives, Phobius jointly predicts transmembrane topology and signal peptides within a combined framework, whereas the classic HMM-based TMHMM 2.0 should be restricted to reproducing legacy annotation tables.
+
+![Transmembrane topology](../figures/external/GFA_09_S04_transmembrane_topology_tmem141.png)
+
+*Figure. Predicted transmembrane topology of TMEM141, with inside and outside orientation. Image: “TMEM141 Transmembrane Diagram.png” by Doodlendoodle21, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TMEM141_Transmembrane_Diagram.png).*
+
+Methodologically, this cluster reflects a clear transition from hidden Markov models and earlier neural networks toward pretrained protein language models. Large-scale sequence pretraining captures broad evolutionary and structural context directly from single amino acid sequences without costly alignment steps. Comparing SignalP 6.0 against SignalP 5.0 shows concrete gains in both signal peptide detection and cleavage-site prediction, supporting the choice of SignalP 6.0 as the default signal peptide predictor in current annotation pipelines.
+
+![SignalP 6.0 performance](../figures/external/signalp6_fig2_performance.jpg)
+
+*Figure. SignalP 6.0 versus SignalP 5.0 for signal peptide detection and cleavage-site prediction. From Teufel et al. 2022, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3), CC BY 4.0, unchanged.*
+
+The second cluster covers organelle and whole-cell subcellular localization through four interchangeable alternatives: TargetP 2.0, LOCALIZER, DeepLoc 2.1, and WoLF PSORT. Selection depends on the compartments of interest. When a study needs multi-compartment assignments together with membrane protein type classification, DeepLoc 2.1 applies protein language models across eukaryotic compartments, with its larger ProtT5 variant holding a small edge over ESM-1B. For plant proteins and pathogen effectors, LOCALIZER targets chloroplast, mitochondrial, and nuclear localization and achieved higher chloroplast and mitochondrial accuracy than competing methods on a benchmark of 652 plant proteins; WoLF PSORT remains a traditional alternative with a built-in plant model, while plant predictions in Arabidopsis and related species can be cross-checked against SUBA3, which merges experimental records with computational calls. When plastid and mitochondrial targeting are the primary focus, TargetP 2.0 is the recommended choice: it identifies N-terminal sorting signals that separate secretory signal peptides from mitochondrial, chloroplast or other plastid, and thylakoid luminal transit peptides, as shown in the ROC comparison below.
+
+![TargetP 2.0 ROC curves](../figures/external/targetp2_fig3_roc.jpg)
+
+*Figure. ROC curves for identifying signal peptides and mitochondrial, chloroplast and luminal transit peptides with TargetP 2.0 and other methods. From Almagro Armenteros et al. 2019, Life Science Alliance, Fig. 3, [doi:10.26508/lsa.201900429](https://doi.org/10.26508/lsa.201900429), CC BY 4.0, unchanged.*
+
+The third cluster addresses plant secretome definition through an ordered two-step workflow combining SignalP 6.0 and ApoplastP. Detecting an N-terminal signal peptide alone does not establish extracellular secretion, because many signal-bearing plant proteins remain retained within endomembrane compartments. Running ApoplastP after SignalP separates proteins and pathogen effectors destined for the extracellular apoplast, reaching 75% sensitivity at a 5% false positive rate on effectors and improving accuracy over cysteine-rich classifiers by more than 13%. The reference table below consolidates all eleven localization and topology tools covered in this chapter, listing each tool's role, use case, original publication, corresponding laboratory, authority tier, citation count, and source evaluation.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -629,18 +571,37 @@ Signal peptides, topology and subcellular localization (F1+ add-ons).
 
 # Chapter 10. Plant gene families
 
-*This chapter reproduces [README section 9](../README.md#section-9): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+General homology searches classify most conserved proteins reliably, yet they struggle with plant-specific gene families shaped by rapid lineage expansion and strict multi-domain rules. Corresponding to [README section 9](../README.md#section-9) of the repository, this chapter reviews dedicated plant gene-family classifiers organized around two analytical frames, frame F8 for NLR immune receptors and frame F9 for transcription factors (TFs) and protein kinases, together with the full reference table of papers, research groups, maturity tiers, and evaluation notes. The two frames have distinct input requirements. Frame F8 requires InterProScan domain annotations as input and accepts optional HRP window lists; projects without a disease-resistance or NLR component can skip F8 altogether. Frame F9 requires iTAK or a documented equivalent for TF and kinase classification, with full scenario-level input specifications listed under [Data needs by scenario](../README.md#data-needs).
 
-Plant gene-family classifiers (frame F8 NLR, frame F9 TF/kinase).
+Analysis of plant transcription factors and protein kinases divides into two complementary stages: whole-proteome family assignment and cis-regulatory binding-motif annotation. Family classification relies on iTAK or TAPscan v4. Whereas iTAK identifies and classifies both plant transcription factors and protein kinases under one standard scheme, TAPscan v4 applies curated family rules to detect transcription-associated proteins against a streptophyte-wide species database. Once family membership is established, motif discovery and regulatory mapping turn to PlantTFDB / PlantRegMap, PlantPAN (latest), and JASPAR 2026. PlantTFDB / PlantRegMap integrates plant TF families, binding motifs, and regulatory networks, while PlantPAN (latest) provides promoter and TF-binding site navigation across experimental condition clusters. JASPAR 2026 supplies an open, curated collection of transcription-factor binding profiles that lets analysts inspect the underlying motif matrices behind PlantTFDB and PlantPAN predictions. Across plant genomes, TF family sizes span several orders of magnitude, a skewed distribution that directly shapes binary training datasets and k-mer sequence encoding, while steady expansion of the JASPAR CORE collection between 2004 and 2026 has broadened taxonomic coverage for motif scanning.
 
-**Needs:** for NLR (F8), InterProScan output and optional HRP window lists; for TF / kinase (F9), iTAK (or a documented equivalent). Skip F8 if there is no disease / NLR story. [Data needs by scenario](../README.md#data-needs)
+![Plant transcription factor family distribution](../figures/external/GFA_10_S05_megaplanttf2026_fig1_tf_family_distribution.jpg)
 
-**Clusters:**
-- *Transcription factors and kinases* (complementary): iTAK, TAPscan v4, PlantTFDB / PlantRegMap, PlantPAN (latest), JASPAR 2026. Use iTAK or TAPscan for family classification, and PlantTFDB, PlantPAN and JASPAR for binding motifs.
-- *NLR calls on proteins* (alternatives): NLRtracker + RefPlantNLR, Resistify, NLRexpress, RGAugury. F8: NLRtracker works on InterProScan output; Resistify works directly on protein sequences; compare the two. PRGdb 4.0 is the reference database for resistance genes.
-- *NLR loci on the genome* (alternatives): NLR-Annotator, NLRSeek. Pick one; either complements the protein calls, because many NLRs are missed by gene annotation. NLR-Annotator alone finds NLR loci on the genome without gene models (structure layer); NLRSeek already runs NLR-Annotator and adds targeted re-annotation and NLRtracker.
-- *Enzyme and transporter classes* (complementary): dbCAN3, CAZy, MEROPS, TCDB (2021). dbCAN3 assigns CAZy families; use MEROPS for proteases and TCDB for transporters.
+*Figure. Distribution of plant transcription factor families from PlantTFDB v4.0 on linear and log scales, with the construction of binary datasets for TF family classification and k-mer frequency encoding of protein sequences. From Akotenou et al. 2026, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btaf678](https://doi.org/10.1093/bioinformatics/btaf678), CC BY 4.0, unchanged.*
 
+![JASPAR CORE growth](../figures/external/jaspar2026_fig1_core_growth.jpg)
+
+*Figure. Growth of the JASPAR CORE collection from 2004 to the 2026 release, coloured by taxon. From Ovek Baydar et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1209](https://doi.org/10.1093/nar/gkaf1209), CC BY 4.0, unchanged.*
+
+![Plant transcription factor architecture and TF versus TR distinction](../figures/external/GFA_10_S04_plant_tf_architecture_tf_vs_tr.png)
+
+*Figure: Modular architecture and mechanism of plant transcription factors (TFs) versus transcriptional regulators (TRs). TFs bind promoter cis-elements directly through a sequence-specific DNA-binding domain to recruit Mediator and RNA Polymerase II, whereas TRs lack a sequence-specific DBD and require multi-domain rule sets to avoid misclassification. Schematic drawn for this book.*
+
+Plant nucleotide-binding leucine-rich repeat (NLR) receptors mediate intracellular immune recognition and separate into distinct subgroups defined by combinations of LRR, NB-ARC, CC, and TIR domains. At the proteome level, several alternative tools can call and classify these receptors, including NLRtracker + RefPlantNLR, Resistify, NLRexpress, and RGAugury. Under frame F8, running NLRtracker alongside Resistify and comparing their calls provides a practical cross-check. The two tools follow different routes: NLRtracker draws on features from the experimentally validated RefPlantNLR reference set and operates on InterProScan output, whereas Resistify reads protein sequences directly and applies machine-learning predictions from NLRexpress for CC, TIR, NB-ARC, and LRR motifs. Comparing both outputs helps flag borderline domain calls and atypical architectures. When a study extends to broader resistance gene analogs covering NBS, RLK, and RLP classes, RGAugury offers a unified alternative, while the MEME-motif tool NLR-Parser provides a rapid first-pass screen ahead of NLR-Annotator or NLRtracker. Across these workflows, PRGdb 4.0 remains the reference database for plant resistance genes and includes the automated DRAGO3 prediction pipeline.
+
+Protein-level calls alone systematically underestimate the true NLR repertoire of a plant genome. Because plant NLR genes frequently occur in tandem clusters with high sequence similarity, structural rearrangements, and frequent pseudogenization, standard gene-prediction pipelines miss a substantial fraction of loci. Scanning the genomic sequence directly therefore complements proteome-based annotation, and selecting either NLR-Annotator or NLRSeek is sufficient. Used on its own, NLR-Annotator locates NLR loci directly on genomic assemblies at the structure layer, requiring neither gene models nor transcript support. NLRSeek wraps NLR-Annotator into a single genome-reannotation pipeline that pairs locus discovery with targeted re-annotation and NLRtracker classification, recovering NLR models absent from the initial proteome.
+
+![Plant NLR domain structures](../figures/external/GFA_10_S03_nlr_subgroups_domain_structures_plants2023_fig1.jpg)
+
+*Figure. Plant NLR subgroups by domain composition, showing LRR, NB-ARC, CC and TIR domains. From Hao et al. 2023, Plants, Fig. 1, [doi:10.3390/plants12152794](https://doi.org/10.3390/plants12152794), CC BY 4.0, unchanged.*
+
+Beyond transcription factors and immune receptors, specialized metabolic enzymes and membrane transporters rely on dedicated classification systems whose tools complement one another across functional categories. For carbohydrate-active enzymes (CAZymes), CAZy defines the reference family taxonomy, while dbCAN3 performs family assignment and subfamily-level substrate prediction using profile hidden Markov models; CUPP offers a conserved peptide-pattern alternative to dbCAN HMM searches. Peptidase and protease-inhibitor families are organized through MEROPS, which couples family assignments with curated substrate records for building protease gene-family tables. Membrane transporters are classified primarily with TCDB (2021), which assigns TC families to targets such as sugar and ion transporters in berries. Automated whole-genome transporter annotation can draw on TransportDB 2.0 and its TransAAP pipeline, whereas ARAMEMNON remains a standard reference for consensus topology and subcellular localization predictions of Arabidopsis membrane proteins. In specialized plant metabolism, catalytic enzyme genes also frequently colocalize into biosynthetic gene clusters; tools such as plantiSMASH extend single-family enzyme calls to pathway-level discovery by combining cluster overviews, coexpression heatmaps, and hive plots.
+
+![plantiSMASH outputs](../figures/external/plantismash2017_fig2_outputs.jpg)
+
+*Figure. Visual outputs of plantiSMASH for plant biosynthetic gene clusters, including cluster overview, coexpression heatmap and hive plot. From Kautsar et al. 2017, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkx305](https://doi.org/10.1093/nar/gkx305), CC BY 4.0, unchanged.*
+
+The table below compiles all 20 gene-family classifiers and reference databases covered in this chapter, summarizing each tool's role, scope of use, primary publication, corresponding laboratory, authority tier, citation count, and evaluation notes to guide selection by maintenance status and taxonomic fit.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -668,17 +629,37 @@ Plant gene-family classifiers (frame F8 NLR, frame F9 TF/kinase).
 
 # Chapter 11. Non-coding RNA function resources
 
-*This chapter reproduces [README section 10](../README.md#section-10): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Functional annotation of a plant genome cannot stop at protein-coding genes. Transcription branches into two productive routes: DNA can be transcribed into mRNA and translated into protein, or transcribed directly into a functional non-coding RNA (ncRNA). A protein table alone cannot resolve these loci. Annotating ncRNA function therefore requires transcriptome data or previously identified ncRNA loci as input. Structural gene prediction and repeat cataloging remain separate stages, so gene finders and transposable element libraries stay in the structure and TE-Lib repositories; the complete input requirements across workflows are cataloged in [Data needs by scenario](../README.md#data-needs). This chapter expands the material from [README section 10](../README.md#section-10), integrating the section notes, practical selection guidance, and benchmark notes into the discussion below while preserving the full tool table with original papers, laboratories, authority tiers, and source evaluations at the end, with links pointing back into the repository.
 
-Resources for non-coding RNA function. These usually need transcriptome or known ncRNA loci, not the protein table alone.
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
 
-**Needs:** transcriptome or known ncRNA loci — not the protein table alone. Gene finders and TE libraries stay in the structure / TE-Lib repos. [Data needs by scenario](../README.md#data-needs)
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
-**Clusters:**
-- *miRNA references* (complementary): miRBase, PmiREN 2.0, sRNAanno. Name miRNAs against miRBase and PmiREN; use sRNAanno for phasiRNA loci.
-- *Targets* (in order): psRNATarget (2017 release) or psRobot, TarDB. Predict with psRNATarget or psRobot, then check degradome support in TarDB.
-- *lncRNA and circRNA catalogues* (complementary): PLncDB V2.0, GreeNC 2.0, CANTATAdb 3.0, PlantCircRNA, ncPlantDB. Use for lookups only; they do not assign function on their own.
+Broad cross-species RNA family databases such as Rfamseq 15 track conserved structural RNAs across cellular organisms, yet plant genome projects still depend on plant-specific resources for functional interpretation. Plant small RNAs follow distinct biogenesis pathways and target-pairing rules, and plant long non-coding RNAs exhibit limited sequence conservation across lineages. General family models miss much of this biology. For practical annotation, the 11 tools and databases assembled here fall into three functional clusters: complementary miRNA reference repositories, a sequential pipeline for small-RNA target prediction and degradome validation, and complementary lookup catalogues for lncRNAs and circRNAs.
 
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+Once candidate small-RNA loci are identified, assigning consistent family names requires three complementary references: miRBase, PmiREN 2.0, and sRNAanno. miRBase remains the standard reference database for microRNA sequences and nomenclature, and its updated release expanded quality indicators for microRNA gene annotations alongside records of their cellular functions. For plant genomes, PmiREN 2.0 provides a dedicated plant miRNA encyclopedia that added 19 363 miRNA entries across 91 plant species, doubling the size of its first release. When naming plant miRNAs, cross-checking candidates against both miRBase and PmiREN 2.0 guards against outdated or missing plant families. When an analysis extends to secondary small interfering RNAs, and especially to phasiRNA loci, sRNAanno is the targeted reference, offering uniformly annotated miRNA, phasiRNA, and hc-siRNA loci across many plant species, including grape. Each repository covers a distinct scope. At the reporting stage, plant miRNA workflows typically separate genome-wide summaries from individual locus inspections, as shown in the iwa-miRNA summary view and its single-locus report page for ath-MIR156b.
+
+![iwa-miRNA report pages](../figures/external/iwamirna2022_fig3_summary_report.jpg)
+
+*Figure. iwa-miRNA summary page and the report page for ath-MIR156b. From Zhang et al. 2022, Genomics, Proteomics & Bioinformatics, Fig. 3, [doi:10.1016/j.gpb.2021.02.010](https://doi.org/10.1016/j.gpb.2021.02.010), CC BY 4.0, unchanged.*
+
+Naming a small RNA does not reveal which transcripts it regulates. Because mature microRNAs guide silencing complexes to complementary target mRNAs after biogenesis, functional inference proceeds in a strict two-step order: computational target prediction first, empirical verification second. For the prediction step, choose between two alternative tools, psRNATarget (2017 release) and psRobot. The psRNATarget (2017 release) server applies an updated scoring schema designed to discover miRNA-mRNA interactions at higher recall rates without markedly inflating total prediction output, while psRobot pairs plant small-RNA meta-analysis with target prediction. Sequence complementarity alone still yields false positives. To filter candidate pairs before biological interpretation, follow prediction with a check in TarDB, which compiles cross-species conserved miRNA targets alongside plant miRNA targets and miRNA-triggered phasiRNAs backed by degradome and PARE (Parallel Analysis of RNA Ends) sequencing.
+
+![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+
+Long non-coding RNAs and circular RNAs pose a different annotation problem because their primary sequences evolve rapidly and rarely carry a single conserved mechanistic signature. Before querying reference catalogues, lncRNAs are typically grouped by genomic position relative to neighboring coding genes as intergenic, intronic, sense, antisense, or bidirectional transcripts. Five complementary repositories support cross-species lookup for these RNA classes: PLncDB V2.0, GreeNC 2.0, CANTATAdb 3.0, PlantCircRNA, and ncPlantDB. For lncRNAs, PLncDB V2.0 compiles a broad plant lncRNA encyclopedia, GreeNC 2.0 annotates more than 495 000 lncRNAs after updating 16 species and adding 78 new ones, and CANTATAdb 3.0 offers an updated plant lncRNA repository. PlantCircRNA focuses specifically on plant circular RNAs. Taking a broader scope, ncPlantDB integrates 353 140 ncRNAs, 3799 potential ncRNA-encoded peptides (ncPEPs), and 4 647 071 interactions across 43 plant species, including cell-type interaction records. Treat every one of these five catalogues strictly as a lookup reference. A database match confirms prior observation in another dataset or species, yet these catalogues do not assign biological function on their own; functional claims still depend on expression patterns, co-expression context, or experimental perturbation.
+
+![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
+
+The table below gathers all 11 resources with their role, intended use, original publication, corresponding laboratory, citation tier, and source evaluation notes. Interpret the citation tiers alongside publication year. Long-standing references such as miRBase, psRNATarget (2017 release), and psRobot occupy the standard tier after years of community adoption, while PmiREN 2.0, sRNAanno, and PLncDB V2.0 represent established plant-focused resources. TarDB and GreeNC 2.0 carry niche tiers because they address specialized validation or cataloging tasks, whereas ncPlantDB, CANTATAdb 3.0, and PlantCircRNA appear in the newer tier primarily because they were published in 2024 and have had less time to accumulate citations despite offering recent species coverage. Weigh mature citation history alongside database recency when selecting resources for a plant genome project.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -697,17 +678,27 @@ Resources for non-coding RNA function. These usually need transcriptome or known
 
 # Chapter 12. Expression-supported function
 
-*This chapter reproduces [README section 11](../README.md#section-11): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Sequence similarity and protein domain scans can predict biochemical potential, yet they leave open where and when a gene actually acts inside the plant. Transcriptome expression and co-expression profiles fill in that biological context and support functional hypotheses. They do not qualify as experimental GO evidence. Detecting a transcript or measuring co-regulation provides circumstantial support without proving catalytic activity or physical interaction. Using expression data to back a functional claim requires RNA-seq data, preferably generated from the same genotype so sequence divergence and mapping bias do not distort abundance estimates. Input expectations across annotation tasks are detailed in [Data needs by scenario](../README.md#data-needs). This chapter expands on [README section 11](../README.md#section-11) in the repository, bringing together its section notes, benchmark notes, and full tool table with papers, labs, tiers, and evaluations.
 
-Expression or co-expression used to support a function hypothesis, not as experimental GO.
+Public repositories are the fastest starting point. Three expression atlases complement one another when checking where and when a grape gene is expressed. Grapevine Expression Atlas draws on 54 transcriptomic samples from *V. vinifera* Corvina across green and woody organs, developmental stages, pollen, and senescent leaves, giving a direct grapevine reference. Expression Atlas (2024), maintained by EMBL-EBI, aggregates baseline and differential expression across bulk and single-cell datasets, including plant experiments. At cellular resolution, scPlantDB catalogs plant cell types and marker genes. For quick guilt-by-association checks without building a network, ATTED-II v11 and CoNekT form a complementary pair of co-expression portals. Both let you inspect candidate gene neighborhoods directly, with ATTED-II v11 focused on plant coexpression retrieval and interspecies comparisons, and CoNekT offering an interactive web server for comparative expression and network analysis.
 
-**Needs:** RNA-seq (preferably from the same genotype) if using expression to support a function claim. [Data needs by scenario](../README.md#data-needs)
+Public atlases rarely cover every target genotype, tissue series, or experimental treatment. When your own expression matrix is available, network-building tools operate as alternatives matched to data type and analytical goal. For bulk RNA-seq datasets, WGCNA remains the standard choice for partitioning transcripts into weighted co-expression modules and inferring function by guilt-by-association. For single-cell and spatial transcriptomic datasets, hdWGCNA adapts that weighted-module framework and connects directly with Seurat. When the goal shifts from undirected modules to directed transcription-factor-to-target (TF-to-target) links, GENIE3 uses tree ensembles to infer regulatory edges and pairs well with transcription factor lists from iTAK or PlantTFDB. On larger expression matrices where runtime becomes limiting, GRNBoost2 / Arboreto supplies a scalable Python implementation of GENIE3-style gene regulatory network inference.
 
-**Clusters:**
-- *Expression atlases* (complementary): Grapevine Expression Atlas, Expression Atlas (2024), scPlantDB. Show where and when a grape gene is expressed.
-- *Network building* (alternatives): WGCNA, hdWGCNA, GENIE3. Use WGCNA for bulk data, hdWGCNA for single-cell data, and GENIE3 for TF-to-target links.
-- *Co-expression portals* (complementary): ATTED-II v11, CoNekT. Provide quick guilt-by-association checks without building a network.
+![Gene co-expression networks and guilt-by-association inference](../figures/external/GFA_12_S02_coexpression_network_guilt_by_association.png)
 
+*Figure: Co-expression network construction and guilt-by-association functional inference. A multi-tissue and stress RNA-seq matrix identifies co-expression modules where an uncharacterized gene clustering tightly with known anthocyanin enzymes yields a testable hypothesis; correlation does not prove causation and requires experimental validation. Schematic drawn for this book.*
+
+Reading an expression atlas starts with separating tissue-specific markers from broadly expressed housekeeping genes. The two figures below illustrate that contrast across animal and plant datasets. The first comes from Expression Atlas and plots the most specific GTEx v8 marker genes across 40 human tissues, showing how organ-restricted expression appears across a multi-tissue panel. The second turns to wild strawberry (*Fragaria vesca*), displaying heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages alongside the tissue-specificity index (Tau) summarized by gene category and main tissue.
+
+![Expression Atlas heatmap](../figures/external/expressionatlas2026_fig1_gtex_heatmap.jpg)
+
+*Figure. Expression Atlas heatmap of the most specific GTEx v8 marker genes across 40 human tissues. From Madrigal et al. 2026, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkaf1238](https://doi.org/10.1093/nar/gkaf1238), CC BY 4.0, unchanged.*
+
+![Wild strawberry expression atlas](../figures/external/GFA_12_S03_strawberry_atlas2026_fig2_expression_heatmap.jpg)
+
+*Figure. Wild strawberry (Fragaria vesca) expression atlas: heatmaps of tissue-specific and housekeeping genes across tissues and developmental stages, with the tissue-specificity index (Tau) by gene category and by main tissue. From Odagiri et al. 2026, PeerJ, Fig. 2, [doi:10.7717/peerj.20740](https://doi.org/10.7717/peerj.20740), CC BY 4.0, unchanged.*
+
+The table below summarizes all nine expression resources and network-inference tools covered in this chapter. Each entry records the tool's role, intended use case, primary paper, corresponding author and institution, maturity tier and citation count, and evaluation source notes for rapid comparison when assembling an expression-support workflow.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -724,15 +715,27 @@ Expression or co-expression used to support a function hypothesis, not as experi
 
 # Chapter 13. Community catalogues and naming
 
-*This chapter reproduces [README section 12](../README.md#section-12): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Consistent gene naming is the first practical hurdle after structural prediction and functional annotation. Independent studies routinely assign incompatible aliases to the same locus, and gene identifiers shift across successive reference assemblies. Cross-study integration stalls quickly under those conditions. Corresponding to [README section 12](../README.md#section-12) in the main repository, this chapter brings together curated community catalogues and naming sources, followed by the full reference table listing primary papers, corresponding-author laboratories, authority tiers, citation counts, and evaluation notes. Using these references requires direct access to the named community catalogue together with an explicit record of its release version or access date; scenario-specific prerequisites are catalogued under [Data needs by scenario](../README.md#data-needs).
 
-Curated community catalogues and naming sources.
+For grape naming, three reference sources work in sequence: The grapevine gene nomenclature system, the Grapedia Grapevine Reference Gene Catalogue, and the PN40024 reference annotation (PN_T2T / v5). Order matters. Researchers first map legacy gene IDs to the current PN_T2T version and then assign standardized gene symbols from the Grapedia catalogue according to the community nomenclature rules. Although PN40024 derives from nine generations of selfing, the genome still retains nine genomic hotspots of heterozygous sites linked to processes such as oxidation-reduction and protein phosphorylation. Reference gene IDs have changed across earlier releases, from VCost.v3 on 12X.v2 and v4 to PN_T2T (v5), so reconciling gene names and IDs against the current assembly before publication prevents broken cross-references. For sequenced genomes, a coordinated naming framework lets the international community build cleanly on published findings, and Grimplet et al. (2014) codified the naming and renaming logic in the decision tree below.
 
-**Needs:** access to the named community catalogue (and its version or date). [Data needs by scenario](../README.md#data-needs)
+![Grapevine gene naming decision tree](../figures/external/GFA_13_S01_grapevine_gene_naming_decision_tree_bmcgenomics2014_fig3.jpg)
 
-**Clusters:**
-- *Grape naming* (in order): The grapevine gene nomenclature system, Grapedia Grapevine Reference Gene Catalogue, PN40024 reference annotation (PN_T2T / v5). Map IDs to the current PN_T2T version, then assign symbols from the Grapedia catalogue following the nomenclature rules.
+*Figure. Decision tree of the grapevine gene naming and renaming rules. From Grimplet et al. 2014, BMC Genomics, Fig. 3, [doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077), CC BY 4.0, unchanged.*
 
+Species-specific catalogues typically cover well-characterized loci first, leaving large sets of newly predicted proteins dependent on cross-species reference databases for naming and functional context. Manual curation cannot keep pace with genome sequencing output. A UniProtKB entry page consolidates functional descriptions, GO annotations, keywords, and a feature viewer so analysts can inspect functional claims alongside sequence features. For unreviewed entries lacking manual curation, UniProt applies ProtNLM (UniProt names), a Google protein-naming model that proposes names paired with an automatic evidence tag. Retaining those evidence tags in downstream tables separates model-inferred labels from manually reviewed records.
+
+![UniProtKB entry page](../figures/external/GFA_13_S02_uniprot_entry_page_nar2025_fig1.jpg)
+
+*Figure. A UniProtKB entry page with function text, GO annotations, keywords and the feature viewer. From The UniProt Consortium 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1010](https://doi.org/10.1093/nar/gkae1010), CC BY 4.0, unchanged.*
+
+Within the grapevine community, curated locus-to-symbol mappings are maintained in the Grapedia Grapevine Reference Gene Catalogue, first described as the Grape Gene Reference Catalogue (Navarro-Payá et al. 2022). Each entry pairs a *V. vinifera* gene ID with a curated gene symbol, functional notes, literature links, and a confidence level. The catalogue tracks reference genome updates continuously. As of version v3.1 (Nov 2025), entries are aligned to the T2T v5.1 annotation. As shown below, the catalogue connects published studies, transcriptome datasets, and genome annotations within a single shared reference frame so independent research groups can compare gene lists without symbol ambiguity.
+
+![Grape Gene Reference Catalogue](../figures/external/GFA_13_S02_grape_gene_reference_catalogue_context_fps2021_fig2.jpg)
+
+*Figure. How the Grape Gene Reference Catalogue relates to published studies, transcriptome data and genome annotations. From Navarro-Payá et al. 2022, Frontiers in Plant Science, Fig. 2, [doi:10.3389/fpls.2021.803977](https://doi.org/10.3389/fpls.2021.803977), CC BY 4.0, unchanged.*
+
+The table below summarizes all four community catalogues and naming sources covered in this chapter by role, scope, primary publication, corresponding-author laboratory, citation tier, and evaluation source. Selection depends on species scope and curation status. For grapevine datasets, anchor coordinates on the PN40024 reference annotation (PN_T2T / v5) and assign symbols through The grapevine gene nomenclature system and the Grapedia Grapevine Reference Gene Catalogue. For unreviewed cross-species proteins, rely on UniProt entries with ProtNLM names while keeping automatic evidence tags intact, and record the exact catalogue version or access date in the methods section.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -744,25 +747,53 @@ Curated community catalogues and naming sources.
 
 # Chapter 14. Protein 3D structure
 
-*This chapter reproduces [README section 13](../README.md#section-13): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+This chapter expands on [README section 13](../README.md#section-13), covering protein 3D structure prediction, structural similarity search, and structure-based domain definition, followed at the end by the full tool table with papers, laboratories, authority tiers, evaluation sources, and benchmark notes. In functional annotation, the term structure refers specifically to the three-dimensional spatial fold of a polypeptide, distinct from exon-intron gene models. Any workflow in this chapter starts with protein sequences. Because structural homology searches compare query models against large reference sets, several tools also require AlphaFold or PDB style structure libraries, as itemized in [Data needs by scenario](../README.md#data-needs).
 
-Protein 3D structure prediction, search and domains. “Structure” here means 3D structure, not gene models.
-
-**Needs:** the proteins; some tools also need AlphaFold / PDB style libraries. “Structure” here means protein 3D structure, not gene models. [Data needs by scenario](../README.md#data-needs)
+Sequence comparison has long driven genome annotation, yet amino acid identity erodes steadily over deep evolutionary time. Three-dimensional folds diverge far more slowly than primary sequences. Remote homologs with little recognizable sequence similarity often keep nearly identical structural cores. Encoding local backbone geometry into discrete structural alphabets broke the speed barrier of coordinate-based alignment. Foldseek translates each residue and its spatial neighborhood into a 3Di token, letting fast k-mer prefiltering and sequence-style alignment scan hundreds of millions of structures.
 
 ![Foldseek workflow](../docs/figures/guide/published/foldseek_2024_fig1.png)
 
 *Figure. Foldseek: query and target structures are turned into 3Di sequences, prefiltered by double k-mer matches on a diagonal, then aligned without and with gaps (a); the 3Di state of each residue is learned from features of that residue and its nearest neighbour in space (b). Reproduced without changes from van Kempen M, Kim SS, Tumescheit C, Mirdita M, Lee J, Gilchrist CLM, Söding J and Steinegger M (2024), Fast and accurate protein structure search with Foldseek, Nature Biotechnology 42:243-246, Fig. 1, doi:10.1038/s41587-023-01773-0, PMC10869269, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).*
 
-**Clusters:**
-- *Whole-proteome monomers* (alternatives): ColabFold, ESMFold / ESM-2, AlphaFold2. ColabFold (AlphaFold2 with fast MSAs) or ESMFold for whole proteomes; AlphaFold2 itself has open code and weights.
-- *Complexes* (alternatives): AlphaFold 3, RoseTTAFold All-Atom, Boltz-1. Only for complexes with proteins, nucleic acids or ligands; AlphaFold 3 weights are non-commercial and released on request.
-- *Structure search then confirmation* (in order): Foldseek or TM-Vec 2s or AlphaFind v2 or DALI, TM-align or US-align. Search first (Foldseek against AFDB by default), then confirm a hit pairwise with TM-align, or US-align for complexes.
-- *Structure target databases* (complementary): AlphaFold Protein Structure Database (2024), AFDB clusters (Foldseek). Search targets, not tools: AFDB clusters for a fast first pass, the full AFDB for detail.
-- *Domains from structures* (complementary): TED (The Encyclopedia of Domains), CATH (2021), Merizo. Merizo segments custom structural models; TED and CATH provide reference domain definitions.
-- *Embeddings* (complementary): ProtTrans (ProtT5), ESM3, ProstT5. Provide feature representations for the language-model tools in sections 1, 5 and 8.
-- *Sites and pockets* (complementary): PARSE, WASP. Predict functional sites from structure; use for follow-up analysis only.
+Organizing annotation tasks around the structural hierarchy of proteins clarifies how the tools in this chapter fit together. Primary amino acid sequences fold into local secondary-structure elements, which pack into autonomous tertiary domains and, in many cases, assemble with additional protein chains or non-protein molecules into quaternary complexes. Each level asks a different computational question. Grouped by workflow relationship, the software and resources below divide into interchangeable prediction suites, a two-stage sequential search and confirmation pipeline, and complementary databases, domain classifiers, language-model embeddings, and functional-site predictors.
 
+![Levels of protein structure](../figures/external/SCH_GFA_05_protein_structure_levels.png)
+
+*Figure. The four levels of protein structure: primary, secondary, tertiary and quaternary. Image: “Protein structure (full).png” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Protein_structure_(full).png).*
+
+Generating 3D models for a target proteome begins with choosing the right scope, separating routine single-chain prediction from multi-component assembly modeling. For whole-proteome monomer prediction, ColabFold, ESMFold / ESM-2, and AlphaFold2 are interchangeable alternatives. AlphaFold2 brought single-chain de novo modeling close to experimental accuracy on CASP14, and both its code and model weights remain open for benchmarking and local deployment. Whole-proteome annotation puts heavy pressure on runtime. Running standard multiple sequence alignments across an entire proteome is often slow, so bulk proteome pipelines usually turn to ColabFold or ESMFold. ColabFold accelerates AlphaFold2 by generating MSAs with MMseqs2, running 40 to 60 times faster and reaching close to 1,000 structures per day on a single-GPU server. ESMFold predicts 3D coordinates directly from single sequences via the ESM-2 protein language model, bypassing MSAs altogether for orphan or poorly sampled proteins. When close experimental templates already exist, the template-based homology modeling server SWISS-MODEL remains a fast option.
+
+![AlphaFold on CASP14](../figures/external/alphafold2021_fig1_casp14.jpg)
+
+*Figure. AlphaFold accuracy on CASP14, predicted versus experimental structures, and model architecture. From Jumper et al. 2021, Nature, Fig. 1, [doi:10.1038/s41586-021-03819-2](https://doi.org/10.1038/s41586-021-03819-2), CC BY 4.0, unchanged.*
+
+Once predicted or experimental models are in hand, structural homology search and pairwise confirmation run sequentially. The first stage screens large structural archives to recover remote homologs missed by sequence methods, using Foldseek against AFDB by default. By encoding tertiary geometry in its 3Di alphabet, Foldseek cuts runtime by four to five orders of magnitude while reaching 86%, 88%, and 133% of the sensitivities of DALI, TM-align, and CE, respectively. Depending on the query setup, alternative search tools at this stage include TM-Vec 2s for embedding-based remote homology and TM-score prediction, AlphaFind v2 for searching across AlphaFold DB and TED domains, and the established DALI web server. Fast database hits still require strict verification. The second stage confirms candidate matches pairwise using rigorous structural alignment: TM-align evaluates monomer pairs through TM-score, while US-align handles multi-chain complexes and nucleic acid assemblies.
+
+![Foldseek sensitivity and speed](../figures/external/foldseek2024_fig2_sensitivity_speed.png)
+
+*Figure. Sensitivity, precision-recall, runtime and alignment quality of Foldseek compared with structural and sequence aligners. From van Kempen et al. 2024, Nature Biotechnology, Fig. 2, [doi:10.1038/s41587-023-01773-0](https://doi.org/10.1038/s41587-023-01773-0), CC BY 4.0, unchanged.*
+
+When biological interpretation requires modeling interactions among multiple proteins, nucleic acids, small-molecule ligands, modifications, or ions, analysis shifts to dedicated complex predictors. AlphaFold 3, RoseTTAFold All-Atom, and Boltz-1 are interchangeable alternatives for this task and should be reserved for multi-molecule complexes instead of bulk monomer prediction. Building on the single-chain framework pioneered under John Jumper at Google DeepMind, AlphaFold 3 extended prediction to joint biomolecular assemblies with substantial accuracy gains on protein-ligand and protein-nucleic acid interfaces. Licensing terms shape practical adoption. AlphaFold 3 model weights are restricted to non-commercial use and released only on request. Projects needing unrestricted local execution or commercial compatibility can rely on open-source RoseTTAFold All-Atom or MIT-licensed Boltz-1, which approaches AlphaFold 3 accuracy without those weight restrictions.
+
+![John Jumper](../figures/external/GFA_14_S06_john_jumper_national_academies_2024.jpg)
+
+*Figure. John Jumper of Google DeepMind, who led the development of AlphaFold. Image: “John M Jumper Google DeepMind (14 Sep 2024) - img 03.jpg” by National Academies - Earth and Life Studies, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_M_Jumper_Google_DeepMind_(14_Sep_2024)_-_img_03.jpg).*
+
+Full-length structural comparison often blurs function in multi-domain proteins, where independent catalytic or binding modules evolve and recombine separately. Partitioning predicted coordinates into structural domains isolates each conserved folding unit for targeted annotation. Three complementary resources cover this step: Merizo, TED (The Encyclopedia of Domains), and CATH (2021). When working with newly predicted or custom structural models, Merizo segments the chain from the bottom up by clustering residues into distinct domains. Boundaries alone do not assign fold families. Reference domain hierarchies come from CATH (2021), which organizes experimental 3D domains within a long-standing structural taxonomy shaped by Janet Thornton and colleagues, alongside TED (The Encyclopedia of Domains), which extends structure-based domain segmentation across AlphaFold DB.
+
+![Janet Thornton](../figures/external/P_janetthornton_plos.jpg)
+
+*Figure. Janet Thornton, who worked on protein structure, the CATH classification and bioinformatics resources. Image: “Plos thornton.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_thornton.jpg).*
+
+Large-scale structural annotation also depends on distinguishing search software from the underlying reference archives. AlphaFold Protein Structure Database (2024) and AFDB clusters (Foldseek) are complementary search target databases, providing the reference repositories queried by alignment tools. A two-tier search strategy saves substantial compute. Scanning the structure-clustered AFDB clusters (Foldseek) first delivers a fast initial pass and connects unannotated dark protein families to known folds without redundant comparisons. Once a candidate cluster looks informative, inspecting the corresponding entries in the full AlphaFold Protein Structure Database (2024) reveals UniProt-scale structural detail, per-residue pLDDT confidence coloring, and Predicted Aligned Error maps for assessing domain packing reliability.
+
+![AlphaFold DB structure in Mol*](../figures/external/GFA_14_S07_alphafolddb2024_fig6_molstar_plddt_coloring.jpg)
+
+*Figure. An AlphaFold DB structure entry displayed in the Mol* viewer, with the structure coloured by pLDDT confidence and a measured distance of 51.24 Å. From Varadi et al. 2024, Nucleic Acids Research, Fig. 6, [doi:10.1093/nar/gkad1011](https://doi.org/10.1093/nar/gkad1011), CC BY 4.0, unchanged.*
+
+Beyond explicit atomic coordinates, numerical representations learned by pretrained protein language models supply compact inputs linking sequence and structure. ProtTrans (ProtT5), ESM3, and ProstT5 form a complementary set of embedding models that feed feature representations into the language-model tools introduced in sections 1, 5, and 8. Each model fills a distinct role. ProtTrans (ProtT5) generates per-residue and per-protein embeddings used downstream by goPredSim, TMbed, ProstT5, and several other catalog tools. ProstT5 translates amino acid sequences directly into 3Di tokens, speeding up 3Di derivation by three orders of magnitude and allowing Foldseek searches to run without predicting 3D coordinates first. ESM3 integrates sequence, structure, and function modalities in a single framework, offering an open small model for feature extraction and protein design.
+
+After structure modeling, fold retrieval, and domain partitioning narrow down candidate homologs, deeper follow-up can map active pockets and catalytic residues directly onto the 3D fold. PARSE and WASP provide complementary capabilities at this stage. Both tools belong in targeted follow-up analysis. PARSE uses local 3D-structure embeddings to predict enzyme catalysis while pinpointing the specific functional residues involved, whereas WASP runs Foldseek against AlphaFold DB to transfer whole-proteome annotations spanning GO, Pfam, PANTHER, CATH, Rhea, and EC terms. The table below gathers all 23 tools and databases covered in this chapter, listing their roles, practical scope, original papers, corresponding laboratories, authority tiers, and published evaluation sources.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -793,17 +824,31 @@ Protein 3D structure prediction, search and domains. “Structure” here means 
 
 # Chapter 15. Downstream enrichment
 
-*This chapter reproduces [README section 14](../README.md#section-14): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Downstream enrichment produces no new functional labels. Run after the annotation merge, GO/KEGG enrichment reads the finished function table directly to evaluate functional patterns across genes. Running an analysis requires two inputs: that finished function table and a clearly defined gene-set background, usually taken as all genes in the release. Specific input requirements for each workflow appear in [Data needs by scenario](../README.md#data-needs). The material here corresponds to [README section 14](../README.md#section-14), assembling the section notes, benchmark notes, and the full tool table (covering paper, lab, tier, and evaluation), while linking back into the repository.
 
-Downstream GO/KEGG enrichment. This uses the finished function table; it is not a source of labels.
+Over-representation analysis is the standard entry point for discrete gene sets, and eight interchangeable alternatives cover most workflows: topGO, GOATOOLS, clusterProfiler 4.0, GOseq, g:Profiler (2023), ShinyGO, DAVID (2025 update), and agriGO v2.0. When working with the grape background, run topGO or clusterProfiler. The former accounts for GO graph topology during testing, while clusterProfiler 4.0 runs in R and reads custom TERM2GENE mappings built directly from `merged_function_table.tsv`. When RNA-seq gene length biases detection, switch to GOseq to apply length-bias correction. For Python pipelines, GOATOOLS supports directed acyclic graph (DAG) propagation, GO slims, and enrichment testing. Several web servers cover browser-based workflows: g:Profiler (2023) pairs enrichment with gene ID conversion, driver-term filtering, and graph visualizations; ShinyGO incorporates plant species annotations from Ensembl/STRING; agriGO v2.0 targets agricultural species; and DAVID (2025 update) introduces DAVID Ortholog for cross-species analysis. Detection rates vary across implementations. Klopfenstein et al. (2018) compared the share of genes linked to significant GO terms recovered by GOATOOLS, DAVID, and GOstats across five gene clusters, shown below.
 
-**Needs:** a finished function table plus a clearly defined gene-set background (usually all genes in the release). This is downstream of merge, not a source of labels. [Data needs by scenario](../README.md#data-needs)
+![Enrichment tool comparison](../figures/external/goatools2018_fig4_enrichment_tool_comparison.jpg)
 
-**Clusters:**
-- *Over-representation* (alternatives): topGO, GOATOOLS, clusterProfiler 4.0, GOseq, g:Profiler (2023), ShinyGO, DAVID (2025 update), agriGO v2.0. Run topGO or clusterProfiler with the grape background; use GOseq when gene length biases detection.
-- *Ranked lists* (alternatives): GSEA, clusterProfiler 4.0. When the signal is a ranking, not a gene list: GSEA, or the GSEA mode of clusterProfiler.
-- *Term reduction* (alternatives): Revigo, simplifyEnrichment. Reduce redundant terms before reporting; GOSemSim computes the semantic similarity behind such clustering and is used directly for custom comparisons.
+*Figure. Share of genes linked to significant GO terms found by GOATOOLS, DAVID and GOstats across five gene clusters. From Klopfenstein et al. 2018, Scientific Reports, Fig. 4, [doi:10.1038/s41598-018-28948-z](https://doi.org/10.1038/s41598-018-28948-z), CC BY 4.0, unchanged.*
 
+Many biological signals do not divide cleanly at an arbitrary cutoff. When differential expression forms a continuous ranking instead of a discrete gene list, GSEA and clusterProfiler 4.0 are interchangeable alternatives, and R users can invoke the GSEA mode of clusterProfiler directly. Beyond single-method packages, several platforms unify multiple enrichment frameworks under one interface. KOBAS-i runs GO/KEGG enrichment with exploratory plots across many species through both web and command-line interfaces. WebGestalt 2024 integrates ORA, GSEA, and network analysis with plotting on the web; moving to a Rust backend cut its GSEA runtime by 95%, from 270.64 to 12.41 s, and lowered network topology-based analysis time by 89%, from 159.59 to 17.31 s. When the goal is to organize enriched GO terms and pathways into interconnected visual modules, the Cytoscape app ClueGO groups them directly into networks.
+
+![Over-representation analysis versus GSEA](../figures/external/GFA_15_S04_ora_vs_gsea_enrichment.png)
+
+*Figure: Comparison of over-representation analysis (ORA) and Gene Set Enrichment Analysis (GSEA). ORA applies a hard significance cutoff before testing list overlap with hypergeometric or Fisher's exact tests, whereas GSEA uses a continuous genome-wide ranked list and running enrichment score (ES) to detect coordinated moderate shifts across pathways. Schematic drawn for this book.*
+
+Redundant terms should be pruned before reporting results. Raw GO enrichment outputs often list dozens of overlapping terms that obscure the main biological themes. For term reduction, Revigo and simplifyEnrichment are interchangeable alternatives. Revigo collapses long lists of enriched GO terms into non-redundant groups by semantic similarity and displays them through multidimensional scaling, graph views, and treemaps. In R, simplifyEnrichment clusters enriched GO terms by semantic similarity and attaches word-cloud summaries to each cluster. Underlying both approaches is semantic similarity across GO terms and genes; GOSemSim computes these scores as the backbone of term-reduction workflows and can be called directly for custom comparisons. The REVIGO scatterplot from Supek et al. (2011) below illustrates how non-redundant representative terms arrange by semantic similarity.
+
+![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
+
+Gene Ontology terms form a directed acyclic graph (DAG). Because annotations for a single protein span linked parent and child nodes across this hierarchy, both topology-aware enrichment and post-hoc term reduction address structural dependencies built into the ontology itself. Upstream prediction accuracy at every node feeds straight into the merged function table analyzed downstream, as shown in the single-protein biological-process GO DAG from Wang et al. (2023) below. Taking the gene-set background, input signal format, and computing environment together, the full tool table following the figure compares each candidate package by role, use case, publication, corresponding laboratory, tier, citation count, and evaluation notes.
+
+![GO directed acyclic graph](../figures/external/netgo3_2023_fig4_go_dag_example.jpg)
+
+*Figure. Biological-process GO directed acyclic graph for one protein, with tags showing which methods predicted each term. From Wang et al. 2023, Genomics, Proteomics & Bioinformatics, Fig. 4, [doi:10.1016/j.gpb.2023.04.001](https://doi.org/10.1016/j.gpb.2023.04.001), CC BY 4.0, unchanged.*
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -826,21 +871,17 @@ Downstream GO/KEGG enrichment. This uses the finished function table; it is not 
 
 # Chapter 16. Ideas, formats and merge rules
 
-*This chapter reproduces [README section 15](../README.md#section-15): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Ideas, formats and merge rules. The merge product remains `merged_function_table.tsv`. Nothing here changes frame F1 until tested.
-
-**Needs:** depends on the idea; the merge product remains `merged_function_table.tsv`. Nothing here changes frame F1 until tested. [Data needs by scenario](../README.md#data-needs)
+This chapter gathers the conceptual proposals, annotation standards, and aggregation rules corresponding to [README section 15](../README.md#section-15), together with its benchmark notes and the reference table listing each entry's publication, laboratory, tier, and evaluation. Required input files depend on the specific proposal being tested, and the corresponding prerequisites are cataloged under [Data needs by scenario](../README.md#data-needs). Nothing discussed here alters frame F1 until verified by benchmarking. Regardless of which upstream methods or formats are evaluated, the final aggregation output remains `merged_function_table.tsv`, where every GO term retains the source that supplied it and machine predictions remain flagged as IEA, as illustrated below.
 
 ![Three F1 evidence lines merged into one row](../docs/figures/guide/function_evidence_merge_v2.png)
 
 *Figure. How the three F1 evidence lines for one protein become one row of `merged_function_table.tsv`: each GO term keeps the source that gave it, and machine predictions stay IEA. Values are the simulated test row FAKE_g0001 in `testdata/function_aggregate/expected/merged_function_table.tsv`, not a real gene; schematic drawn for this repository.*
 
-**Clusters:**
-- *Formats and evidence* (complementary): Evidence & Conclusion Ontology (ECO, 2022), GO Annotation File (GAF 2.2) format, GO-CAM. Every GO row carries an ECO code; use GAF for releases and GO-CAM for curated pathways.
-- *Error and specificity* (complementary): GO specificity balance (Genome Res 2026), CAFA lessons (idea), Misannotation in enzyme superfamilies. Explain why transferred labels fail and how to choose appropriate term specificity.
-- *LLM agents* (alternatives): GeneAgent, LLM-assisted Reactome annotation, Agentic AI for gene function across genomes. Proposals only; keep a human check.
+Reproducible functional annotation relies on consistent evidence encoding and file schemas, covered by three complementary standards: Evidence & Conclusion Ontology (ECO, 2022), GO Annotation File (GAF 2.2) format, and GO-CAM. Every GO row must carry an ECO code so that the evidence type behind each assertion remains traceable and maps directly to GO evidence codes. For public releases, the standard tab-delimited GAF 2.2 format records gene-to-GO associations together with those evidence codes. Flat tables cannot capture causal order across molecular activities. For curated pathways, particularly curated grape pathways, GO-CAM moves beyond flat GAF tables by linking GO annotations into structured causal activity models.
 
+Insisting on explicit evidence codes reflects a well-documented empirical problem: automated label transfer fails frequently. Three complementary resources examine why transferred annotations break down and how to choose appropriate term specificity. Misannotation in enzyme superfamilies quantifies error rates when molecular-function labels are propagated across homologous family members, motivating both the retention of evidence codes and a clear preference for manually curated sources. CAFA lessons (idea) distills recurring results from community function-prediction benchmarks, showing that GO inference remains difficult for proteins with partial knowledge and that machine-learning predictions must be published strictly as electronic evidence (IEA). Controlling error also requires calibrating annotation granularity. Addressing this trade-off directly, GO specificity balance (Genome Res 2026) investigates how to balance GO term specificity in predictions produced by sequence language models.
+
+Alongside classical homology transfer and sequence models, three alternative proposals explore large language model agents for functional annotation: GeneAgent, LLM-assisted Reactome annotation, and Agentic AI for gene function across genomes. Each workflow pairs language-model generation with external verification or structural constraints to curb hallucination. GeneAgent uses domain databases to self-verify gene-set analyses, LLM-assisted Reactome annotation relies on LLM/RAG drafts of pathway annotations for curator review, and Agentic AI for gene function across genomes outlines a GO curator workflow built around constrained schemas and validators. All three remain proposals only. Any practical deployment must retain a human check before annotations enter a release. The table below summarizes all nine entries, including their publications, corresponding laboratories, authority tiers, and source evaluations.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -852,25 +893,39 @@ Ideas, formats and merge rules. The merge product remains `merged_function_table
 | LLM-assisted Reactome annotation | idea | LLM/RAG proposals of pathway annotations for curator check (preprint). | [bioRxiv (Cold Spring Harbor Laboratory) 2025](https://doi.org/10.64898/2025.12.20.695723) | Guanming Wu (Oregon Health & Science University) | newer · 4 | Paper: “We developed an LLM workflow that can assist curators in adding new genes to existing pathways and refining the functional annotations of existing ones.” |
 | Agentic AI for gene function across genomes | idea | GO curators' agent workflow with constrained schemas and validators (Zenodo record). | [Zenodo (CERN European Organization for Nuclear Research) 2026](https://doi.org/10.5281/zenodo.18904049) | Chris Mungall (Lawrence Berkeley National Laboratory) | newer · 0 | no abstract or repo text available; see paper |
 | Misannotation in enzyme superfamilies | idea | Quantifies error rates in transferred molecular-function labels; motivates retaining evidence codes and preferring curated sources. | [PLoS Computational Biology 2009](https://doi.org/10.1371/journal.pcbi.1000605) | Patricia Clement Babbitt (QB3) | standard · 842 | no abstract or repo text available; see paper |
-| [GO-CAM](https://geneontology.org/docs/gocam-overview/) | idea | Links GO annotations into structured causal activity models; serves as a target format for curated grape pathways beyond flat GAF tables. | [Nature Genetics 2019](https://doi.org/10.1038/s41588-019-0500-1) | Paul D. Thomas (University of Southern California) | established · 148 | no abstract or repo text available; see paper |
+| [GO-CAM](https://geneontology.org/docs/gocam-overview/) | idea | Links GO annotations into structured causal activity models; provides a target format for curated grape pathways beyond flat GAF tables. | [Nature Genetics 2019](https://doi.org/10.1038/s41588-019-0500-1) | Paul D. Thomas (University of Southern California) | established · 148 | no abstract or repo text available; see paper |
 
 
 # Chapter 17. Visualization tools
 
-*This chapter reproduces [README section Visualization tools](../README.md#visualization): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Functional annotation pipelines output dense tab-delimited tables, gene models, and ontology lists that are difficult to audit line by line. Visual inspection exposes annotation errors quickly. This chapter builds on [README section Visualization tools](../README.md#visualization), gathering tools used to inspect gene models and prepare publication figures across five analytical scales: domain and motif diagrams, GO and enrichment plots, pathway maps, biological networks, and 3D structure viewers. Each section pairs explanatory context with the full repository tool table, covering original papers, corresponding laboratories, adoption tiers with citation counts, source-backed evaluations, and benchmark notes, with links pointing back into the repository.
 
-Tools for looking at gene models and for figures. Rows marked general-purpose are not specific to annotation. Rows that already appear in a type section are listed again here with a pointer and are not counted twice.
+Two table conventions deserve attention before selecting a tool. Entries labeled `general-purpose` come from broader bioinformatics plotting or structural biology workflows and are not limited to functional annotation. Several tools already covered in earlier type-specific sections, including section 6 and section 14, appear again here with explicit pointers so plotting options can be compared in one place; these repeated entries are not counted twice in the overall catalog.
 
 <a id="viz-1"></a>
 ## Domain and motif diagrams
+
+Linear domain diagrams place conserved motifs, repeat units, and functional domains along a shared sequence coordinate axis, making them practical for inspecting single genes or comparing paralogs within a gene family. Interactive editing and scripted rendering fit different stages of a project. IBS 2.0 handles both protein and nucleotide sequence layouts in a graphical interface, suiting small sets of candidate loci where spacing, labels, and color palettes require manual adjustment. When an analysis runs inside R and the target proteins already carry UniProt annotations, drawProteins pulls UniProt feature records directly to draw reproducible domain-architecture figures within a Bioconductor workflow.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [IBS 2.0](https://ibs.renlab.org/) | alternative, general-purpose | Draws protein domain and motif diagrams for figures. | [Nucleic Acids Research 2022](https://doi.org/10.1093/nar/gkac373) | Jian Min Ren (Sun Yat-sen University) | established · 279 | Paper: “Here, we present a professional tool called IBS 2.0 for illustrating the organization of both protein and nucleotide sequences.” |
 | [drawProteins](https://bioconductor.org/packages/drawProteins/) | alternative | R/Bioconductor domain-architecture diagrams from UniProt features. | [F1000Research 2018](https://doi.org/10.12688/f1000research.14541.1) | Paul Brennan (Cardiff University) | niche · 66 | no abstract or repo text available; see paper |
 
+The linear map of human calretinin (UniProt P22676) below shows how this layout works in practice. Six EF-hand domains sit proportionally along the polypeptide backbone, making repeat boundaries and inter-domain distances immediately readable when checking domain gain or loss across homologs.
+
+![Protein domain map](../figures/external/GFA_17_S02_uniprot_calretinin_domain_map.png)
+
+*Figure. Linear domain map of human calretinin (UniProt P22676), showing six EF-hand domains. Image: “UniProt-P22676 - Calretinin - protein domain map.svg” by Unknown author, data from UniProtKB/Swiss-Prot, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UniProt-P22676_-_Calretinin_-_protein_domain_map.svg).*
+
 <a id="viz-2"></a>
 ## GO and enrichment plots
+
+Gene Ontology organizes biological terms into a directed acyclic graph in which parent and child nodes share large numbers of genes. Genome-wide or differential-expression enrichment tests therefore often return hundreds of overlapping terms. Plotting enrichment output has two separate goals: encoding statistical significance, gene ratios, and expression direction in compact figures, and collapsing semantic redundancy before drawing summaries.
+
+In R workflows, clusterProfiler 4.0 computes enrichment directly from custom TERM2GENE tables built out of `merged_function_table.tsv`, which makes it practical for non-model genomes that lack prebuilt annotation packages. Its companion package enrichplot converts those result objects into dot plots, bar plots, gene-concept networks (`cnet`), and enrichment maps (`emap`); both repositories remain actively maintained, with GitHub commits recorded in November 2026. When enrichment statistics need to be paired with fold-change values in chord or circle layouts, GOplot extends ggplot2 for that purpose, though its repository has seen no updates since December 2016 and warrants compatibility checks under current R versions.
+
+Long lists of enriched GO terms usually require semantic condensation before they become legible. Three tools cross-referenced from section 14 approach this step differently. Revigo collapses redundant GO lists by semantic similarity and displays representative terms through multidimensional scaling scatterplots, graphs, or treemaps. Inside R, simplifyEnrichment clusters the semantic similarity matrix directly and labels each cluster with a keyword word cloud. ClueGO takes a network route inside Cytoscape, organizing enriched GO terms and pathways into grouped functional networks.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -881,8 +936,18 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [clusterProfiler 4.0](https://github.com/YuLab-SMU/clusterProfiler) | alternative | R enrichment with custom TERM2GENE from merged_function_table.tsv. (see section 14) | [The Innovation 2021](https://doi.org/10.1016/j.xinn.2021.100141) | Xiaochen Bo (Beijing Radiation Center) +1 | standard · 17017 | Paper: “To meet these requirements, we present here an updated version of our popular Bioconductor package, clusterProfiler 4.0.”; GitHub last push 2026-11 |
 | [ClueGO](https://apps.cytoscape.org/apps/cluego) | alternative | Cytoscape app that groups enriched GO terms and pathways into networks. (see section 14) | [Bioinformatics 2009](https://doi.org/10.1093/bioinformatics/btp101) | Jérôme Galon (Inserm) | standard · 6926 | Authors: “We have developed ClueGO, an easy to use Cytoscape plug-in that strongly improves biological interpretation of large lists of genes.” |
 
+In the REVIGO scatterplot reproduced below, non-redundant representative GO terms are positioned in two dimensions according to semantic similarity. Spatial proximity reflects functional relatedness, letting readers scan broad biological themes without sorting through dozens of nested child terms.
+
+![REVIGO scatterplot](../figures/external/revigo2011_fig2_scatterplot.jpg)
+
+*Figure. The REVIGO scatterplot view of non-redundant GO terms, placed by semantic similarity. From Supek et al. 2011, PLoS ONE, Fig. 2, [doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800), CC BY 4.0, unchanged.*
+
 <a id="viz-3"></a>
 ## Pathway maps
+
+Enrichment plots summarize statistical over-representation across functional categories, whereas pathway maps project gene identifiers, ortholog assignments, or quantitative measurements directly onto biochemical reaction topology. Tool selection depends on spatial scale and taxonomic focus. When KO lists have been generated through KOALA or related annotation workflows from section 6, KEGG Mapper projects those identifiers online onto KEGG metabolic pathways, BRITE hierarchies, and functional modules. For programmatic rendering in R, Pathview paints continuous gene expression or compound measurements directly onto individual KEGG pathway diagrams.
+
+Single-pathway views become restrictive when comparing global metabolic capacity across genomes or environmental samples. Whole-metabolism overview maps fill that gap. iPath3.0 offers interactive metabolic overviews in which KO or EC collections can be colored across the full network to inspect pathway completeness. Plant genomics introduces an additional consideration because general metabolic databases under-represent plant-specific secondary metabolism and hormone pathways; MapMan (viewer) pairs with Mercator4 functional bins to paint plant omics datasets onto dedicated plant pathway diagrams.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -891,16 +956,38 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [MapMan (viewer)](https://mapman.gabipd.org/) | alternative | Paints plant omics data onto MapMan pathway diagrams; pairs with Mercator4 bins. | [The Plant Journal 2004](https://doi.org/10.1111/j.1365-313X.2004.02016.x) | Mark Stitt (Max Planck Society) | standard · 3804 | no abstract or repo text available; see paper |
 | [KEGG Mapper](https://www.kegg.jp/kegg/mapper/) | alternative | Maps KO lists onto KEGG pathways, BRITE and modules. (see section 6) | [Protein Science 2019](https://doi.org/10.1002/pro.3711) | Minoru I. Kanehisa (Kyoto University Institute for Chemical Research) | standard · 1339 | Paper: “Here we report a new version of KEGG Mapper, a suite of KEGG mapping tools available at the KEGG website (https://www.kegg.jp/ or https://www.genome.jp/kegg/), together with the KOALA family tools for automatic assignment of KO (KEGG Orthology) identifiers …” |
 
+Pathway visualization tools rest on curated reference databases maintained over decades. The two researchers pictured below led the development of KEGG, eggNOG, and STRING, the reference resources behind tools such as KEGG Mapper and iPath3.0.
+
+![Minoru Kanehisa](../figures/external/P_minorukanehisa_pcbi2013.jpg)
+
+*Figure. Minoru Kanehisa, who developed the KEGG database. Image credit: Minoru Kanehisa. From Fogg and Kovats 2013, PLoS Computational Biology, Image 3, [doi:10.1371/journal.pcbi.1003199](https://doi.org/10.1371/journal.pcbi.1003199), CC BY 4.0.*
+
+![Peer Bork](../figures/external/P_peerbork_commons_2013.jpg)
+
+*Figure. Peer Bork, who leads the development of eggNOG and STRING. Image: “Peer Bork.jpg” by Konrad Foerstner, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peer_Bork.jpg).*
+
 <a id="viz-4"></a>
 ## Networks
+
+Many functional relationships extend beyond fixed biochemical pathways, including gene co-expression modules, protein-protein interactions, and gene-sharing patterns across enriched categories. Network graphs handle these structures flexibly. Nodes represent genes, proteins, or functional terms, while edges encode correlation strength, physical binding, or shared gene membership; node size, shape, and color can display statistical metrics simultaneously. Cytoscape is the standard general-purpose desktop platform for biological network layout and styling, backed by an extensive collection of apps. ClueGO, cross-referenced from section 14, runs inside Cytoscape to assemble enriched GO terms and pathways into grouped functional networks that expose cross-pathway connections.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [Cytoscape](https://cytoscape.org/) | alternative, general-purpose | Network visualization platform for co-expression, PPI and enrichment maps. | [Genome Research 2003](https://doi.org/10.1101/gr.1239303) | Trey Ideker (University of California San Diego) | standard · 57947 | no abstract or repo text available; see paper |
 | [ClueGO](https://apps.cytoscape.org/apps/cluego) | alternative | Cytoscape app that groups enriched GO terms and pathways into networks. (see section 14) | [Bioinformatics 2009](https://doi.org/10.1093/bioinformatics/btp101) | Jérôme Galon (Inserm) | standard · 6926 | Authors: “We have developed ClueGO, an easy to use Cytoscape plug-in that strongly improves biological interpretation of large lists of genes.” |
 
+The yeast network below illustrates how Cytoscape organizes dense interaction data. Topological layout and attribute coloring separate tightly connected clusters and high-degree hub nodes from surrounding edges, aiding candidate prioritization.
+
+![Cytoscape network](../figures/external/GFA_17_S03_cytoscape_yeast_network_visualization.png)
+
+*Figure. A yeast network visualized in Cytoscape. Image: “Cytoscape network visualization1.png” by Keiono, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cytoscape_network_visualization1.png).*
+
 <a id="viz-5"></a>
 ## 3D structure viewers
+
+As predicted protein models enter standard annotation workflows, one-dimensional sequence similarity is no longer sufficient to evaluate remote homologs or lineage-specific genes. Three-dimensional inspection provides a direct structural check. When examining predicted structures, analysts color models by per-residue confidence (pLDDT) to separate folded globular domains from disordered regions, then superpose candidate models onto experimentally solved structures to compare active-site geometry and conserved binding pockets.
+
+Both tools listed below are general-purpose 3D viewers suited to different working environments. UCSF ChimeraX runs as a desktop application with high-performance graphics and deep analysis routines, making it a strong choice for local pLDDT coloring, structural superposition, and publication rendering. Mol* Viewer operates directly inside a web browser with no local installation and powers the built-in molecular views of RCSB PDB and the AlphaFold DB, fitting rapid online inspection and web-based sharing.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -910,7 +997,7 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 
 # Chapter 18. Choosing a frame and add-ons
 
-The repository names one whole annotation frame per release and keeps add-ons separate (README, Default route; [`docs/SCENARIOS_FUNCTIONAL.md`](../docs/SCENARIOS_FUNCTIONAL.md)). The table restates that choice and adds the evidence behind the first tools.
+Functional annotation starts with selecting one complete frame before deciding on add-ons. Under the repository convention described in the README (Default route) and [`docs/SCENARIOS_FUNCTIONAL.md`](../docs/SCENARIOS_FUNCTIONAL.md), every release declares a single whole annotation frame and lists add-ons separately. Keeping the two layers apart maintains a clear boundary between baseline proteome evidence and task-specific extensions such as readable names, pathway figures, or focused family classifications. The table below restates these scenario-based choices and pairs each primary tool with its published rationale and main check.
 
 | Situation | Frame or add-on | Tools | Why (source) | Main check |
 |---|---|---|---|---|
@@ -923,13 +1010,17 @@ The repository names one whole annotation frame per release and keeps add-ons se
 | Disease or NLR story | F8 add-on | InterProScan filter, NLR-Annotator, NLRtracker | NLR-Annotator was built because low expression and high similarity make NLRs hard to annotate ([doi:10.1104/pp.19.01273](https://doi.org/10.1104/pp.19.01273)); NLRtracker comes with a reference set of validated plant NLRs ([doi:10.1371/journal.pbio.3001124](https://doi.org/10.1371/journal.pbio.3001124)) | An InterProScan screen is not a curated NLR set |
 | Transcription factors or kinases | F9 add-on | iTAK | Plant TF and kinase classification ([doi:10.1016/j.molp.2016.09.014](https://doi.org/10.1016/j.molp.2016.09.014)) | Only when that family is needed |
 
+Frames and add-ons carry distinct responsibilities in a release. A default paper release relies on F1, where curated similarity, orthology transfer, and signatures provide three independent lines of evidence. Other data types or timelines call for F2 as a fast first pass, F3 EnTAP or F5 Trinotate for de novo transcriptome peptides, or F7 to run F1 on OrthoFinder representatives across a multi-genome panel. Whenever those alternatives are chosen, the METHODS section must state the frame and label scope explicitly so F2 is never presented as an InterProScan run and orthogroup-representative annotations are never misread as per-gene calls. Add-ons such as F4, F6, F8, and F9 should enter the pipeline only when the paper requires them: AHRD names remain a presentation layer that does not raise the grade, and an InterProScan screen does not equal a curated NLR set. The figure below traces this decision path by data type and deadline.
+
 ![Which frame to use](../docs/figures/guide/function_frame_decision_v2.png)
 
 *Figure. Choosing a frame from the data and the deadline, then adding only the add-ons the paper needs (the same choice as the table in book chapter 18 and `docs/ROADMAP.md`). Schematic drawn for this repository; editable SVG: [`function_frame_decision_v2.svg`](../docs/figures/guide/function_frame_decision_v2.svg).*
 
 ## How to read the tiers
 
-The tier in every table (standard 500 or more citations, established 100 to 499, newer under 100 and published 2023 or later, niche under 100 and older) measures how widely a paper is cited. It says nothing about accuracy on your proteome. Databases and general tools (UniProt, InterPro, KEGG, Cytoscape) collect citations from every field. Community assessments are the better guide to accuracy: CAFA3 found top methods clearly better than baselines but with considerable room for improvement ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)).
+The tiers shown across the catalog tables group tools by citation count and publication date. Papers with 500 or more citations belong to the standard tier, and those with 100 to 499 citations belong to the established tier. Entries with under 100 citations are separated by age into newer tools published in 2023 or later and niche tools published earlier. These labels measure how widely a paper has been cited, and they say nothing about accuracy on your proteome. Databases and general tools such as UniProt, InterPro, KEGG, and Cytoscape collect citations from every field, so a large citation count tracks breadth of adoption without measuring annotation accuracy on a given species.
+
+Community assessments offer a much better guide to accuracy. In CAFA3, the top methods performed clearly better than baselines, yet the benchmark still showed considerable room for improvement ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)). The plot below compares publication year against citation counts across the catalog entries that have a paper; treat the tier as a measure of community reach and rely on independent benchmarks when judging accuracy.
 
 ![Publication year against citations](../docs/figures/guide/function_catalog_year_citations_v2.png)
 
@@ -937,41 +1028,42 @@ The tier in every table (standard 500 or more citations, established 100 to 499,
 
 ## Questions to ask before adding a tool
 
-1. Does it add a new kind of evidence (similarity, signature, orthology, structure, language model), or repeat one already in F1?
-2. Was it assessed independently (CAFA, Quest for Orthologs), or only by its authors?
-3. Which evidence code will its output carry? Machine predictions stay IEA (README, Cross-cutting pitfalls).
-4. Can its database version be recorded and its license allow redistribution? KEGG redistribution is still marked unconfirmed in the README.
+Before adding a new tool to an annotation workflow, evaluate both its evidentiary contribution and its validation record. First, verify whether the method supplies a new kind of evidence across similarity, signature, orthology, structure, or language model predictions, or simply duplicates a signal already covered by F1. Second, check whether the tool has been evaluated in an independent benchmark such as CAFA or Quest for Orthologs, or only by its own authors.
+
+Reporting standards and licensing constraints deserve equal scrutiny before adoption. Confirm which evidence code the tool's output will carry, keeping in mind the rule in the README (Cross-cutting pitfalls) that machine predictions stay IEA. Before integrating any reference resource into a releasable workflow, verify that its database version can be recorded explicitly and that its license permits redistribution. Where licensing status remains unresolved, as with KEGG redistribution (still marked unconfirmed in the README), check those boundaries before packaging or sharing derived outputs.
 
 
 # Chapter 19. Pitfalls and quality control
 
+Functional annotation sits at the downstream end of a genome analysis pipeline, where upstream sequence defects, mismatched database releases, and flawed statistical assumptions compound into misleading biological claims. Quality control belongs at every stage. This chapter first clarifies the scope boundaries and internal identifiers used in this repository, then reviews recurring errors documented in the literature, and concludes with a six-point verification checklist.
+
 ## 19.1 Pitfalls the repository already names
 
-These come from the README section Data needed alongside the proteins and from `docs/EVALUATION.md`.
+The most common misreadings of this repository are documented in the README section Data needed alongside the proteins and in `docs/EVALUATION.md`. Scope comes first. No gene finding, soft-masking, TE library construction, or GFF editing takes place here; those upstream tasks belong to gene-structure-annotation or TE-Lib. Separating those roles also resolves a frequent naming ambiguity. Whenever Foldseek, DeepFRI, or AlphaFold DB refer to structure, the term denotes protein 3D structure and has no connection to genomic gene structure.
 
-- No gene finding, soft-masking, TE library or GFF editing happens here; those belong to gene-structure-annotation or TE-Lib.
-- Four ID sets must stay distinct in METHODS: frame (F1, F2, F3, F5), script file (`F2_eggnog.sh` is a step inside frame F1), tool card (F1a, F1b, F1c) and gate (Gate-F1 to F7).
-- The merge product is `merged_function_table.tsv`; machine-predicted GO and EC stay IEA.
-- Frame F7 annotates orthogroup representatives, not each gene.
-- Structure in Foldseek, DeepFRI or AlphaFold DB means protein 3D structure.
-- InterProScan is part of default F1 but slow; F-L1 is an acceptance bar, not a deadline.
-- Optional plant add-ons (F4, F6, F8, F9) do not raise the grade by themselves.
-- Enrichment needs a defined background, normally the full release gene set.
+Reading METHODS requires keeping four ID sets strictly distinct: frames (F1, F2, F3, F5), script files, tool cards (F1a, F1b, F1c), and gates (Gate-F1 to F7). Script names do not map one-to-one onto frame labels; `F2_eggnog.sh`, for instance, runs as a step inside frame F1. InterProScan is part of default F1, though it runs slowly. At review time, F-L1 is an acceptance bar, not a deadline, and optional plant add-ons (F4, F6, F8, F9) do not raise the grade by themselves.
+
+Three further rules govern output consolidation and downstream analysis. The merge product is `merged_function_table.tsv`, and all machine-predicted GO and EC terms in it must stay marked IEA so automated inferences remain distinguishable from curated entries. When frame F7 is used, annotation targets orthogroup representatives, not each gene. Downstream enrichment analysis likewise requires a defined background, normally the full release gene set.
 
 ## 19.2 Pitfalls from the literature
 
-- **Overprediction.** Transferring a specific molecular function from a weak hit is the most common error type in enzyme superfamilies; curated Swiss-Prot had near 0 percent errors while NR, TrEMBL and KEGG averaged 5 to 63 percent ([doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605)). Prefer curated hits and keep evidence codes.
-- **Cellular component is hard.** CAFA3 saw no improvement for cellular component predictions ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)); use dedicated targeting tools (SignalP, TargetP, DeepLoc) for location claims.
-- **Specific terms are rare.** GO term specificity is imbalanced, so general terms are predicted far more easily than specific ones ([doi:10.1101/gr.280816.125](https://doi.org/10.1101/gr.280816.125)).
-- **Upstream annotation changes results.** Orthology results differ markedly between annotation sources ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)); record the structure release tag.
-- **RNA-seq enrichment bias.** Long and highly expressed genes are detected as differentially expressed more often; correct for it ([doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)).
-- **Redundant GO lists.** Summarize them instead of reporting hundreds of overlapping terms ([doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)).
+Overprediction is the primary hazard in automated functional transfer. Across enzyme superfamilies, transferring a specific molecular function from a weak hit represents the most common error type: curated Swiss-Prot records showed near 0 percent errors, whereas NR, TrEMBL, and KEGG averaged 5 to 63 percent ([doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605)). Analysts should therefore prefer curated hits and keep evidence codes intact throughout merging. General-purpose predictors also struggle with subcellular localization. The CAFA3 benchmark recorded no improvement in cellular component predictions ([doi:10.1186/s13059-019-1835-8](https://doi.org/10.1186/s13059-019-1835-8)), meaning location claims should rely on dedicated targeting tools such as SignalP, TargetP, and DeepLoc. In addition, GO term specificity is imbalanced, leaving general terms far easier to predict than specific ones and making granular functional assignments comparatively scarce ([doi:10.1101/gr.280816.125](https://doi.org/10.1101/gr.280816.125)).
+
+![Error propagation in functional annotation and QC checkpoints](../figures/external/GFA_19_S02_error_propagation_qc_checkpoints.png)
+
+*Figure: Error propagation chain in functional annotation and key QC checkpoints. Upstream structural errors or legacy database misannotations amplify across genomes through uncurated automated homology transfer (IEA) and distort downstream enrichment, requiring interception via model auditing, evidence-code and domain-coverage filtering, and manual inspection of driving genes. Schematic drawn for this book.*
+
+Statistical bias and ontology redundancy create separate problems at the enrichment stage. In RNA-seq analyses, long and highly expressed genes are detected as differentially expressed more often, so downstream enrichment tests must correct for this bias ([doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14)). Raw enrichment outputs also tend to accumulate redundant GO terms across hierarchical levels. Results should be summarized instead of reporting hundreds of overlapping terms ([doi:10.1371/journal.pone.0021800](https://doi.org/10.1371/journal.pone.0021800)).
+
+Upstream structural annotation also shapes downstream comparative inferences. Orthology results differ markedly between annotation sources ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)), which makes recording the exact structure release tag mandatory for reproducibility. When an input proteome contains incomplete models, erroneous sequences, fragments, or gene fusions, those defects carry straight into functional assignment and should be audited up front. The figure below shows how OMArk evaluates simulated proteome defects alongside BUSCO completeness benchmarks.
 
 ![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
 
 *Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
 
 ## 19.3 A quality-control checklist
+
+The checklist below organizes six routine verification steps across the workflow, from input proteome screening and table merging to version tracking, evidence codes, and enrichment backgrounds. Each row pairs a check with its tool, failure signature, and primary reference.
 
 | Check | Tool | What a problem looks like | Source |
 |---|---|---|---|
@@ -982,22 +1074,24 @@ These come from the README section Data needed alongside the proteins and from `
 | Evidence codes | merged table | Predicted GO not marked IEA | [doi:10.1093/nar/gkab1025](https://doi.org/10.1093/nar/gkab1025); README |
 | Enrichment background | clusterProfiler or GOseq | Subset background without a note; length bias untreated | [doi:10.1186/gb-2010-11-2-r14](https://doi.org/10.1186/gb-2010-11-2-r14) |
 
-Acceptance levels and gates are defined in [`docs/EVALUATION.md`](../docs/EVALUATION.md) and [`docs/EVALUATION_CHECKLIST.md`](../docs/EVALUATION_CHECKLIST.md).
+Once these checks pass, final grading proceeds against the repository acceptance framework. Full definitions of acceptance levels and gates appear in [`docs/EVALUATION.md`](../docs/EVALUATION.md) and [`docs/EVALUATION_CHECKLIST.md`](../docs/EVALUATION_CHECKLIST.md).
 
 
 # Chapter 20. Worked example: grapevine proteins through frame F1 and add-on F8
 
-This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../examples/plant_sim/01_vitis_s1_s7/plan.md). The proteins come from a simulated grapevine structure release (Vitis_sim.v0.1, self-declared structure grade L1); the point is the order of decisions, not real numbers.
+This chapter follows the teaching plan in [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../examples/plant_sim/01_vitis_s1_s7/plan.md) to trace a full functional annotation run on grapevine proteins. The input proteins come from a simulated grapevine structure release (Vitis_sim.v0.1, self-declared structure grade L1). The exercise focuses on the order of decisions. Because the dataset is simulated, the outputs demonstrate workflow logic and do not represent real numbers.
 
 ## 20.1 The chooser decision
 
-The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 for NLR candidates, and targets grade F-L1. Add-ons are optional and are not F-L1 gates.
+For this run, the flow tool selects frame F1 as the primary pipeline, combining DIAMOND, eggNOG-mapper, and InterProScan toward a target grade of F-L1. It pairs that core pipeline with add-on F8 to screen for NLR candidates. Add-ons remain optional. They are not F-L1 gates, so omitting F8 leaves grade eligibility unchanged.
 
 ![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
 
 *Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
 
 ## 20.2 The stages
+
+The workflow proceeds through seven ordered stages governed by clear checkpoints. Execution opens with F0 protein sanity, running BUSCO in protein mode on the input sequences; a catastrophic result stops downstream annotation and sends the dataset back to structure. After the protein set clears that check, frame F1 collects evidence across three tracks (F1a similarity, F1b orthology, and F1c signatures) and merges them into a single table with one row per gene. When enabled, stage F8 filters candidate NLR loci for disease-gene windows, and the final release stage packages the finished files against the F-L0 and F-L1 gates specified in `docs/EVALUATION.md`. The table below lists the tools, outputs, and rationale for each stage.
 
 | No. | Stage | Tools | Output | Why |
 |---|---|---|---|---|
@@ -1011,13 +1105,14 @@ The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 
 
 ## 20.3 What to take away
 
-- The three F1 tools give three independent kinds of evidence, which is why F1 is the default.
-- Script names and frame names differ: `F2_eggnog.sh` is step 2 of frame F1, not the fast frame F2.
-- The F8 output is a candidate list, not a curated NLR set; it can loop back to structure curation.
-- Two more examples are in `examples/plant_sim/02_oryza_s1/` and `examples/plant_sim/03_solanum_s11/`.
+Frame F1 is the default choice because its three tools supply three independent lines of evidence. In practice, script names and frame names follow separate numbering schemes. Specifically, `F2_eggnog.sh` runs step 2 of frame F1, whereas the fast frame F2 is a separate workflow.
+
+The output of add-on F8 carries a clear interpretive boundary. That stage produces a candidate list, distinct from a curated NLR set, and its entries can loop back into structure curation. Two more examples are located in `examples/plant_sim/02_oryza_s1/` and `examples/plant_sim/03_solanum_s11/`.
 
 
 # Appendix A. Glossary
+
+Genome functional annotation spans sequence feature prediction, ontological classification, homology inference, and enrichment testing, so a single report routinely combines abbreviations drawn from distinct databases and tools. This appendix compiles the recurring terms used across the book alongside their definitions and primary sources, covering proteome completeness checks, manually curated reference sets, functional ontologies and pathway identifiers, evidence codes, domain signatures and signal peptides, plant immune receptors, and cross-genome orthology grouping. Each resource defines its boundaries differently. When interpreting annotation outputs, check both the source database and the evidence level so manually curated records remain distinct from automated predictions.
 
 | Term | Meaning | Source |
 |---|---|---|
@@ -1034,6 +1129,8 @@ The flow tool picks frame F1 (DIAMOND, eggNOG-mapper and InterProScan), adds F8 
 | Orthogroup | A group of genes across the compared genomes inferred by OrthoFinder; frame F7 annotates one representative per orthogroup. | `docs/SCENARIOS_FUNCTIONAL.md (frame F7)` |
 | Signal peptide | A short N-terminal sequence that controls protein secretion and translocation. | [doi:10.1038/s41587-021-01156-3](https://doi.org/10.1038/s41587-021-01156-3) |
 | Swiss-Prot | The manually curated part of UniProtKB. | [doi:10.1371/journal.pcbi.1000605](https://doi.org/10.1371/journal.pcbi.1000605) |
+
+Several entries in the table above depend on accurate evolutionary classification. BUSCO (protein mode) measures proteome completeness against conserved single-copy orthologs of a lineage, KO links genes to pathway maps through orthology, and an orthogroup is a set of homologous genes inferred across compared genomes by OrthoFinder, where frame F7 annotates one representative per orthogroup. Interpreting these outputs requires distinguishing orthologs, paralogs, and analogs. Their evolutionary histories differ. Orthologs descend from a common ancestral gene and diverge at speciation events, making them the usual basis for cross-species functional transfer. Paralogs arise through gene duplication, after which duplicate copies frequently diverge in function or persist with partial redundancy. Analogs share no common ancestor and acquire similar functions independently, so sequence-homology searches cannot detect them. The figure below distinguishes these three relationships through gene duplication, speciation, and independent evolution.
 
 ![Orthologs, paralogs and analogs](../figures/external/SCH_GFA_02_ortholog_paralog_analog.png)
 

@@ -1,7 +1,47 @@
 # gene-function-annotation
-[中文](README.zh.md)
+English | [中文](README.zh.md)
 
 A knowledge base on functional annotation of plant proteins: what names, GO terms, pathways and domains mean, which software and databases exist for each step, how to check a function table, and one reference route with small example scripts. Grapevine (*Vitis*) is the running example; the material applies to other plant proteomes.
+
+## Usage
+
+The commands below are reference code for the steps explained in the book. They are tested on toy data and are not a maintained software package. Which page is authoritative for the step order is stated in [`docs/workflow/README.md`](docs/workflow/README.md).
+
+You must already have proteins. If not, run the structure pipeline's `flow_tool` first to get the GFF and `proteins.faa`. Refer to [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md).
+
+Auto-plan the FA frame:
+
+```bash
+git clone https://github.com/Xuzhen-Li/gene-function-annotation.git
+cd gene-function-annotation
+cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
+# edit: prefer_fast? plant add-ons?
+python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_fa_plan.md
+```
+
+For the initial setup, finish `my_fa_plan.md` and list DB disk paths. InterProScan is not required at this stage. Check concepts at [Wiki Concepts](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Concepts) or offline at [`docs/zh/02_和结构注释的关系.md`](docs/zh/02_和结构注释的关系.md). Write `grade=` and `status=` as separate fields: `grade` is F-L0 or F-L1, and `status` is provisional or qualified (see [`docs/EVALUATION.md`](docs/EVALUATION.md)). Do not write `status=F-L1`.
+
+For cluster execution, proceed only after the [Done when](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Start-tonight#done-when) checklist is completed and `python3 pipeline/print_qc_commands.py` exits 0 with no `[STOP]`. Otherwise do not set `RUN=1`. Browsing with `--env config/example.env` will show `[STOP]` as expected. Required fields in METHODS must be draftable per [Wiki Evaluate-release](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Evaluate-release).
+
+Follow [`docs/INSTALL_FUNCTIONAL.md`](docs/INSTALL_FUNCTIONAL.md) and [`docs/DB_INSTALL_CHECKLIST.md`](docs/DB_INSTALL_CHECKLIST.md). Then set `RUN=1` for framework F1 and complete [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md). F-L1 is the acceptance bar, not a requirement to finish IPS immediately.
+
+```bash
+cp config/example.env config/local.env
+# set PROTEINS_FA to your structure release proteins (one representative per gene)
+# set DIAMOND_DB, EGGNOG_*, INTERPROSCAN_HOME, BUSCO_LINEAGE_PROTEIN, …
+```
+
+<details>
+<summary>Namespace details</summary>
+
+Four namespaces exist and should remain distinct in METHODS.
+Framework: F1 / F2 / F3 / F5 indicates the whole annotation frame. Default F1 is DIAMOND+eggNOG+IPS.
+Script filenames: `F1_diamond.sh`, `F2_eggnog.sh`, `F3_interproscan.sh` are steps inside framework F1.
+TOOLS cards: F1a / F1b / F1c map to the three literacy pages.
+Gates: Gate-F1 to Gate-F7 are release hard checks covering provenance, BUSCO, versions, and row counts.
+
+The Chinese reference is [`docs/zh/FAQ_入门.md`](docs/zh/FAQ_入门.md).
+</details>
 
 ## How this repository is organised
 
@@ -90,46 +130,6 @@ Start: [`docs/START_HERE.md`](docs/START_HERE.md) in English, or [`docs/zh/READM
 
 
 The full methods catalogue is in [`catalog/METHODS_CATALOG.md`](catalog/METHODS_CATALOG.md); a summary is under [Methods catalog](#methods-catalog) below.
-
-## Usage
-
-The commands below are reference code for the steps explained in the book. They are tested on toy data and are not a maintained software package. Which page is authoritative for the step order is stated in [`docs/workflow/README.md`](docs/workflow/README.md).
-
-You must already have proteins. If not, run the structure pipeline's `flow_tool` first to get the GFF and `proteins.faa`. Refer to [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md).
-
-Auto-plan the FA frame:
-
-```bash
-git clone https://github.com/Xuzhen-Li/gene-function-annotation.git
-cd gene-function-annotation
-cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
-# edit: prefer_fast? plant add-ons?
-python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_fa_plan.md
-```
-
-For the initial setup, finish `my_fa_plan.md` and list DB disk paths. InterProScan is not required at this stage. Check concepts at [Wiki Concepts](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Concepts) or offline at [`docs/zh/02_和结构注释的关系.md`](docs/zh/02_和结构注释的关系.md). Write `grade=` and `status=` as separate fields: `grade` is F-L0 or F-L1, and `status` is provisional or qualified (see [`docs/EVALUATION.md`](docs/EVALUATION.md)). Do not write `status=F-L1`.
-
-For cluster execution, proceed only after the [Done when](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Start-tonight#done-when) checklist is completed and `python3 pipeline/print_qc_commands.py` exits 0 with no `[STOP]`. Otherwise do not set `RUN=1`. Browsing with `--env config/example.env` will show `[STOP]` as expected. Required fields in METHODS must be draftable per [Wiki Evaluate-release](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Evaluate-release).
-
-Follow [`docs/INSTALL_FUNCTIONAL.md`](docs/INSTALL_FUNCTIONAL.md) and [`docs/DB_INSTALL_CHECKLIST.md`](docs/DB_INSTALL_CHECKLIST.md). Then set `RUN=1` for framework F1 and complete [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md). F-L1 is the acceptance bar, not a requirement to finish IPS immediately.
-
-```bash
-cp config/example.env config/local.env
-# set PROTEINS_FA to your structure release proteins (one representative per gene)
-# set DIAMOND_DB, EGGNOG_*, INTERPROSCAN_HOME, BUSCO_LINEAGE_PROTEIN, …
-```
-
-<details>
-<summary>Namespace details</summary>
-
-Four namespaces exist and should remain distinct in METHODS.
-Framework: F1 / F2 / F3 / F5 indicates the whole annotation frame. Default F1 is DIAMOND+eggNOG+IPS.
-Script filenames: `F1_diamond.sh`, `F2_eggnog.sh`, `F3_interproscan.sh` are steps inside framework F1.
-TOOLS cards: F1a / F1b / F1c map to the three literacy pages.
-Gates: Gate-F1 to Gate-F7 are release hard checks covering provenance, BUSCO, versions, and row counts.
-
-The Chinese reference is [`docs/zh/FAQ_入门.md`](docs/zh/FAQ_入门.md).
-</details>
 
 ## Documentation
 

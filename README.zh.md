@@ -1,9 +1,49 @@
 # gene-function-annotation
-[English](README.md)
+[English](README.md) | 中文
 
 本仓库是关于植物蛋白功能注释的知识库：名称、GO、通路和结构域各是什么意思，每一步有哪些软件和数据库，怎样检查一张功能表，以及一条带小型示例脚本的参考路线。以葡萄（*Vitis*）贯穿举例，内容同样适用于其他植物蛋白组。
 
 本页是英文首页 [`README.md`](README.md) 的平行译本，结构相同。
+
+## Usage
+
+下面的命令是书中各步的参考代码，在玩具数据上测试过，不是维护中的软件。步骤顺序以哪一页为准，见 [`docs/workflow/README.zh.md`](docs/workflow/README.zh.md)。
+
+你必须已经具备蛋白质序列。如果没有，请先用结构注释仓库的 `flow_tool` 跑完，得到 GFF 和 `proteins.faa`。参考 [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md)。
+
+自动规划 FA 框架：
+
+```bash
+git clone https://github.com/Xuzhen-Li/gene-function-annotation.git
+cd gene-function-annotation
+cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
+# edit: prefer_fast? plant add-ons?
+python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_fa_plan.md
+```
+
+初始设置时，完成 `my_fa_plan.md` 并列出数据库磁盘路径。此时不需要 InterProScan。在 [Wiki Concepts](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Concepts) 或离线文件 [`docs/zh/02_和结构注释的关系.md`](docs/zh/02_和结构注释的关系.md) 检查概念。把 `grade=` 和 `status=` 作为两个单独的字段填写：`grade` 取 F-L0 或 F-L1，`status` 取 provisional 或 qualified（见 [`docs/EVALUATION.md`](docs/EVALUATION.md)）。不要写成 `status=F-L1`。
+
+在集群执行时，必须在勾选 [Done when](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Start-tonight#done-when) 且 `python3 pipeline/print_qc_commands.py` 退出码为 0 并无 `[STOP]` 时才可继续。否则不要设置 `RUN=1`。使用 `--env config/example.env` 浏览时会显示 `[STOP]`，这是预期行为。METHODS 必填字段必须能够起草，见 [Wiki Evaluate-release](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Evaluate-release)。
+
+按照 [`docs/INSTALL_FUNCTIONAL.md`](docs/INSTALL_FUNCTIONAL.md) 和 [`docs/DB_INSTALL_CHECKLIST.md`](docs/DB_INSTALL_CHECKLIST.md) 安装。然后对 F1 框架设置 `RUN=1` 并勾选 [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md)。F-L1 是验收标准，而不是要求今晚必须完成 IPS。
+
+```bash
+cp config/example.env config/local.env
+# set PROTEINS_FA to your structure release proteins (one representative per gene)
+# set DIAMOND_DB, EGGNOG_*, INTERPROSCAN_HOME, BUSCO_LINEAGE_PROTEIN, …
+```
+
+<details>
+<summary>Namespace details</summary>
+
+存在四个命名空间，在 METHODS 中不要混淆。
+框架：F1 / F2 / F3 / F5 指代完整的注释框架。默认 F1 为 DIAMOND+eggNOG+IPS。
+脚本文件名：`F1_diamond.sh`、`F2_eggnog.sh`、`F3_interproscan.sh` 是 F1 框架内的步骤。
+工具卡片：F1a / F1b / F1c 映射到三个知识页面。
+门控：Gate-F1 至 Gate-F7 是涵盖数据来源、BUSCO、版本和行数等发布的硬性检查点。
+
+中文参考见 [`docs/zh/FAQ_入门.md`](docs/zh/FAQ_入门.md)。
+</details>
 
 ## 本仓库怎么组织
 
@@ -92,46 +132,6 @@
 
 
 完整方法目录见 [`catalog/METHODS_CATALOG.zh.md`](catalog/METHODS_CATALOG.zh.md)，概要见下文[方法目录](#方法目录)。
-
-## Usage
-
-下面的命令是书中各步的参考代码，在玩具数据上测试过，不是维护中的软件。步骤顺序以哪一页为准，见 [`docs/workflow/README.zh.md`](docs/workflow/README.zh.md)。
-
-你必须已经具备蛋白质序列。如果没有，请先用结构注释仓库的 `flow_tool` 跑完，得到 GFF 和 `proteins.faa`。参考 [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md)。
-
-自动规划 FA 框架：
-
-```bash
-git clone https://github.com/Xuzhen-Li/gene-function-annotation.git
-cd gene-function-annotation
-cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
-# edit: prefer_fast? plant add-ons?
-python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_fa_plan.md
-```
-
-初始设置时，完成 `my_fa_plan.md` 并列出数据库磁盘路径。此时不需要 InterProScan。在 [Wiki Concepts](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Concepts) 或离线文件 [`docs/zh/02_和结构注释的关系.md`](docs/zh/02_和结构注释的关系.md) 检查概念。把 `grade=` 和 `status=` 作为两个单独的字段填写：`grade` 取 F-L0 或 F-L1，`status` 取 provisional 或 qualified（见 [`docs/EVALUATION.md`](docs/EVALUATION.md)）。不要写成 `status=F-L1`。
-
-在集群执行时，必须在勾选 [Done when](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Start-tonight#done-when) 且 `python3 pipeline/print_qc_commands.py` 退出码为 0 并无 `[STOP]` 时才可继续。否则不要设置 `RUN=1`。使用 `--env config/example.env` 浏览时会显示 `[STOP]`，这是预期行为。METHODS 必填字段必须能够起草，见 [Wiki Evaluate-release](https://github.com/Xuzhen-Li/gene-function-annotation/wiki/Evaluate-release)。
-
-按照 [`docs/INSTALL_FUNCTIONAL.md`](docs/INSTALL_FUNCTIONAL.md) 和 [`docs/DB_INSTALL_CHECKLIST.md`](docs/DB_INSTALL_CHECKLIST.md) 安装。然后对 F1 框架设置 `RUN=1` 并勾选 [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md)。F-L1 是验收标准，而不是要求今晚必须完成 IPS。
-
-```bash
-cp config/example.env config/local.env
-# set PROTEINS_FA to your structure release proteins (one representative per gene)
-# set DIAMOND_DB, EGGNOG_*, INTERPROSCAN_HOME, BUSCO_LINEAGE_PROTEIN, …
-```
-
-<details>
-<summary>Namespace details</summary>
-
-存在四个命名空间，在 METHODS 中不要混淆。
-框架：F1 / F2 / F3 / F5 指代完整的注释框架。默认 F1 为 DIAMOND+eggNOG+IPS。
-脚本文件名：`F1_diamond.sh`、`F2_eggnog.sh`、`F3_interproscan.sh` 是 F1 框架内的步骤。
-工具卡片：F1a / F1b / F1c 映射到三个知识页面。
-门控：Gate-F1 至 Gate-F7 是涵盖数据来源、BUSCO、版本和行数等发布的硬性检查点。
-
-中文参考见 [`docs/zh/FAQ_入门.md`](docs/zh/FAQ_入门.md)。
-</details>
 
 ## Documentation
 
